@@ -67,6 +67,8 @@ main{margin-top:clamp(-70px,-6vw,-46px);position:relative}
 .bk.set .cv{box-shadow:inset 5px 0 0 rgb(0 0 0/.13),5px -5px 0 -1px var(--card),5px -5px 0 0 color-mix(in srgb,var(--c,#7486ec) 55%,#fff),10px -10px 0 -1px var(--card),10px -10px 0 0 color-mix(in srgb,var(--c,#7486ec) 35%,#fff),0 6px 14px rgb(60 50 120/.18);margin:10px 10px 0 0;width:auto}
 .bk.set .ba{color:var(--cob2);font-weight:600}
 .cvres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}.cvres button{all:unset;cursor:pointer;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--track);box-shadow:0 3px 8px rgb(60 50 120/.15)}.cvres img{width:100%;height:100%;object-fit:cover;display:block}
+.cvz{display:block;font-size:13px;color:var(--mute);margin:0}.cvz input{width:100%;margin-top:2px;padding:0;accent-color:var(--cob)}
+.bkf .cvb img{touch-action:none;cursor:grab}
 .tagc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tagc button{min-height:30px;padding:0 10px;border-radius:999px;font-size:13px}.tagc button[aria-pressed="true"]{background:var(--cob);color:#fff;border-color:var(--cob)}
 .bk.new .cv{background:none;box-shadow:none;border:2px dashed color-mix(in srgb,var(--cob) 45%,var(--line));display:grid;place-items:center;color:var(--cob);font-size:30px;font-weight:300;box-sizing:border-box}
 .bkf{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}.bkf .cvb{all:unset;cursor:pointer;display:block}.bkf label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}.bkf input{display:block;width:100%;margin-top:4px;color:var(--ink)}
@@ -657,7 +659,8 @@ function applyTheme(){const r=document.documentElement.style,cur=THEMES[S.theme]
   const el=$('thm');if(el)el.innerHTML=Object.entries(THEMES).map(([k,v])=>`<button data-thm="${k}" aria-pressed="${k===cur}"><i style="background:linear-gradient(135deg,${v[1]?v[1].cob:v[2]} 50%,${v[1]?v[1].tom:v[3]} 50%)"></i>${v[0]}</button>`).join('')}
 const BKC=['#7486ec','#ec7aa6','#3fae80','#e0a21a','#8a6fd6','#4fb3d9','#f08a5d','#5b6b8c'];
 let bkEd=null;
-const cvHtml=(x)=>x.cover?`<span class="cv"><img src="${esc(x.cover)}" alt=""></span>`:`<span class="cv gen" style="--c:${esc(x.color||BKC[0])}"><b>${esc(x.title||'')}</b></span>`;
+const cvSt=x=>{const p=x.cp||[50,50],z=x.cz||1;return `object-position:${p[0]}% ${p[1]}%;${z>1?`transform:scale(${z});transform-origin:${p[0]}% ${p[1]}%`:''}`};
+const cvHtml=(x)=>x.cover?`<span class="cv"><img src="${esc(x.cover)}" alt="" style="${cvSt(x)}"></span>`:`<span class="cv gen" style="--c:${esc(x.color||BKC[0])}"><b>${esc(x.title||'')}</b></span>`;
 let shelfF='',shelfSet=null;
 const bkTags=()=>{const c={};for(const b of S.books||[])for(const t of b.tags||[])c[t]=(c[t]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,'zh-Hant'))};
 const bkSets=()=>[...new Set((S.books||[]).map(b=>(b.set||'').trim()).filter(Boolean))];
@@ -678,9 +681,9 @@ function renderBooks(){const el=$('shelf');if(!el)return;
     out.push(`<button class="bk set" data-bset="${esc(st)}" style="--c:${esc(cvb.color||BKC[0])}">${cvHtml(cvb.cover?cvb:{title:st,color:cvb.color,cover:''}).replace(/<\/span>$/,rc?`<i class="rc${td?' td':''}">${rc}</i></span>`:'</span>')}<span class="bt">${esc(st)}</span><span class="ba">${M.length} 本</span></button>`)}
   el.innerHTML=bar+out.join('')+(shelfF?'':addT)}
 function renderBookDlg(){const x=bkEd;if(!x)return;$('bookH').textContent=x.id?'編輯書本':'新增書本';
-  $('bookBody').innerHTML=`<div class="bkf"><div><button class="cvb" id="bookCv" aria-label="選擇封面照片">${cvHtml(x)}</button><div class="row2" style="margin-top:8px;flex-direction:column;gap:6px"><button id="bookPic" style="font-size:14px;padding:0 8px">${x.cover?'換封面':'封面照片'}</button><button id="cvFind" style="font-size:14px;padding:0 8px">找封面</button>${x.cover?'<button id="bookPicX" style="font-size:14px;padding:0 8px">移除照片</button>':''}</div></div><div id="cvRes" style="grid-column:1/-1"></div>
+  $('bookBody').innerHTML=`<div class="bkf"><div><button class="cvb" id="bookCv" aria-label="選擇封面照片">${cvHtml(x)}</button><div class="row2" style="margin-top:8px;flex-direction:column;gap:6px"><button id="bookPic" style="font-size:14px;padding:0 8px">${x.cover?'換封面':'封面照片'}</button>${x.cover?`<label class="cvz">放大<input type="range" id="cvZ" min="1" max="3" step="0.05" value="${x.cz||1}"></label>`:''}<button id="cvFind" style="font-size:14px;padding:0 8px">找封面</button>${x.cover?'<button id="bookPicX" style="font-size:14px;padding:0 8px">移除照片</button>':''}</div></div>
   <div><label>書名<input id="bookTi" maxlength="80"></label><label>作者<input id="bookAu" maxlength="60"></label><label>套書<input id="bookSet" maxlength="60" list="setList"></label><datalist id="setList">${bkSets().map(t=>`<option value="${esc(t)}">`).join('')}</datalist><label>標籤<input id="bookTg" maxlength="120" placeholder="例如 繪本、睡前"></label>${bkTags().length?`<div class="tagc">${bkTags().map(t=>`<button data-tgt="${esc(t)}" aria-pressed="${(x.tags||[]).includes(t)}">${esc(t)}</button>`).join('')}</div>`:''}${x.cover?'':`<div class="bkc">${BKC.map(c=>`<button data-bkc="${c}" style="--c:${c}" aria-label="顏色" aria-pressed="${c===x.color}"></button>`).join('')}</div>`}</div></div>
-  ${x.id?bookReads(x.id):''}<p class="msg" id="bookMsg"></p><div class="row2" style="margin-top:10px"><button class="go" id="bookOk">${x.id?'儲存':'放進書櫃'}</button>${x.id?'<button class="danger" id="bookDel">刪除這本書</button>':''}</div>`;
+  <div id="cvRes"></div>${x.id?bookReads(x.id):''}<p class="msg" id="bookMsg"></p><div class="row2" style="margin-top:10px"><button class="go" id="bookOk">${x.id?'儲存':'放進書櫃'}</button>${x.id?'<button class="danger" id="bookDel">刪除這本書</button>':''}</div>`;
   $('bookTi').value=x.title||'';$('bookAu').value=x.author||'';$('bookSet').value=x.set||'';$('bookTg').value=(x.tags||[]).join('、')}
 let bkRm=null;
 function bookReads(id){const R=(S.blog||[]).filter(e=>e.b===id).sort((a,b)=>(b.d+b.ts).localeCompare(a.d+a.ts));
@@ -701,8 +704,14 @@ async function pickCover(u){try{const r=await fetch(u);if(!r.ok)throw 0;const bl
 function openBook(id){bkRm=null;const o=id&&(S.books||[]).find(b=>b.id===id);bkEd=o?Object.assign({},o):{id:null,title:'',author:'',cover:'',color:BKC[(S.books||[]).length%BKC.length],set:shelfSet||''};renderBookDlg();$('bookDlg').showModal()}
 function shrinkImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const k=Math.min(1,300/im.width,450/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 {const d=$('bookDlg');$('bookX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
- d.addEventListener('input',e=>{if(!bkEd)return;if(e.target.id==='bookTi'){bkEd.title=e.target.value;if(!bkEd.cover){const b=d.querySelector('.cv.gen b');if(b)b.textContent=bkEd.title}}if(e.target.id==='bookAu')bkEd.author=e.target.value;if(e.target.id==='bookSet')bkEd.set=e.target.value;if(e.target.id==='bookTg'){bkEd.tags=parseTags(e.target.value);d.querySelectorAll('[data-tgt]').forEach(b=>b.setAttribute('aria-pressed',bkEd.tags.includes(b.dataset.tgt)))}});
- $('bookFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!bkEd)return;$('bookMsg').textContent='上傳中…';shrinkImg(f).then(upCover).then(u=>{bkEd.cover=u;$('bookMsg').textContent='';renderBookDlg()}).catch(()=>{$('bookMsg').textContent='讀不到這張照片'})})}
+ d.addEventListener('input',e=>{if(!bkEd)return;if(e.target.id==='bookTi'){bkEd.title=e.target.value;if(!bkEd.cover){const b=d.querySelector('.cv.gen b');if(b)b.textContent=bkEd.title}}if(e.target.id==='cvZ'){bkEd.cz=+e.target.value;const im=d.querySelector('#bookCv img');if(im)im.style.cssText=cvSt(bkEd);return}if(e.target.id==='bookAu')bkEd.author=e.target.value;if(e.target.id==='bookSet')bkEd.set=e.target.value;if(e.target.id==='bookTg'){bkEd.tags=parseTags(e.target.value);d.querySelectorAll('[data-tgt]').forEach(b=>b.setAttribute('aria-pressed',bkEd.tags.includes(b.dataset.tgt)))}});
+ {let dr=null,moved=false;
+  d.addEventListener('pointerdown',e=>{const im=e.target.closest('#bookCv img');if(!im||!bkEd||!bkEd.cover)return;moved=false;const p=bkEd.cp||[50,50];dr={x:e.clientX,y:e.clientY,p0:p.slice(),w:im.clientWidth,h:im.clientHeight,im};im.setPointerCapture(e.pointerId)});
+  d.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;const k=1/(bkEd.cz||1);
+    bkEd.cp=[Math.max(0,Math.min(100,Math.round(dr.p0[0]-dx/dr.w*100*k))),Math.max(0,Math.min(100,Math.round(dr.p0[1]-dy/dr.h*100*k)))];dr.im.style.cssText=cvSt(bkEd)});
+  const end=()=>{dr=null};d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
+  d.addEventListener('click',e=>{if(moved&&e.target.closest('#bookCv')){e.preventDefault();e.stopPropagation();moved=false}},true)}
+ $('bookFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!bkEd)return;$('bookMsg').textContent='上傳中…';shrinkImg(f).then(upCover).then(u=>{bkEd.cover=u;bkEd.cp=null;bkEd.cz=1;$('bookMsg').textContent='';renderBookDlg()}).catch(()=>{$('bookMsg').textContent='讀不到這張照片'})})}
 function bookClick(b){
   if(b.id==='bookAdd'){openBook(null);return true}
   if(b.id==='bookBulk'){openBulk();return true}
@@ -717,11 +726,11 @@ function bookClick(b){
   if(b.id==='cvFind'&&bkEd){const t=(bkEd.title||'').trim();const el=$('cvRes');if(!t){$('bookMsg').textContent='請先輸入書名';return true}
     el.innerHTML='<p class="msg">搜尋中…</p>';const au=(bkEd.author||'').trim(),q=t+(au&&!/^[A-Z]*[.\d]+$/i.test(au)?' '+au:'');
     findCovers(q).then(L=>{if(!bkEd)return;el.innerHTML=L.length?`<div class="cvres">${L.map(u=>`<button data-cvu="${esc(u)}" aria-label="選這個封面"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('')}</div>`:'<p class="msg">找不到，可以改書名再試，或自己拍</p>'});return true}
-  if(b.dataset.cvu&&bkEd){const ed=bkEd;$('cvRes').innerHTML='<p class="msg">套用中…</p>';pickCover(b.dataset.cvu).then(u=>{ed.cover=u;if(bkEd===ed)renderBookDlg()});return true}
-  if(b.id==='bookPicX'){bkEd.cover='';renderBookDlg();return true}
+  if(b.dataset.cvu&&bkEd){const ed=bkEd;$('cvRes').innerHTML='<p class="msg">套用中…</p>';pickCover(b.dataset.cvu).then(u=>{ed.cover=u;ed.cp=null;ed.cz=1;if(bkEd===ed)renderBookDlg()});return true}
+  if(b.id==='bookPicX'){bkEd.cover='';bkEd.cp=null;bkEd.cz=1;renderBookDlg();return true}
   if(b.dataset.bkc){bkEd.color=b.dataset.bkc;renderBookDlg();return true}
   if(b.id==='bookOk'){const t=(bkEd.title||'').trim();if(!t){$('bookMsg').textContent='請輸入書名';$('bookTi').focus();return true}
-    S.books=S.books||[];const o={id:bkEd.id||'b'+uid(),title:t,author:(bkEd.author||'').trim(),cover:bkEd.cover||'',color:bkEd.color||BKC[0],added:bkEd.added||todayS()};{const st=(bkEd.set||'').trim();if(st)o.set=st;const tg=parseTags(($('bookTg')||{}).value);if(tg.length)o.tags=tg}
+    S.books=S.books||[];const o={id:bkEd.id||'b'+uid(),title:t,author:(bkEd.author||'').trim(),cover:bkEd.cover||'',color:bkEd.color||BKC[0],added:bkEd.added||todayS()};if(o.cover&&bkEd.cp&&(bkEd.cp[0]!==50||bkEd.cp[1]!==50))o.cp=bkEd.cp;if(o.cover&&bkEd.cz>1)o.cz=bkEd.cz;{const st=(bkEd.set||'').trim();if(st)o.set=st;const tg=parseTags(($('bookTg')||{}).value);if(tg.length)o.tags=tg}
     const i=S.books.findIndex(x=>x.id===o.id);if(i>=0)S.books[i]=o;else S.books.push(o);bkEd=null;$('bookDlg').close();change();return true}
   if(b.id==='bookRead'&&bkEd&&bkEd.id){const v=$('bookD').value,t=todayS(),d=v&&v<=t?v:t;S.blog=S.blog||[];S.blog.push({id:uid(),b:bkEd.id,d,t:d===t?now():'補',ts:Date.now()});checkIn(d);bkRm=null;change();renderBookDlg();$('bookMsg').textContent='已打卡 ✓';return true}
   if(b.dataset.bkrm){const id=b.dataset.bkrm;if(bkRm!==id){bkRm=id;renderBookDlg();return true}const e=(S.blog||[]).find(x=>x.id===id);bkRm=null;if(e){S.blog=S.blog.filter(x=>x!==e);unDay(e.d);change()}renderBookDlg();return true}
