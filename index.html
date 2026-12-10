@@ -69,6 +69,13 @@ main{margin-top:clamp(-70px,-6vw,-46px);position:relative}
 .cvres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}.cvres button{all:unset;cursor:pointer;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--track);box-shadow:0 3px 8px rgb(60 50 120/.15)}.cvres img{width:100%;height:100%;object-fit:cover;display:block}
 .cvz{display:block;font-size:13px;color:var(--mute);margin:0}.cvz input{width:100%;margin-top:2px;padding:0;accent-color:var(--cob)}
 .bkf .cvb img{touch-action:none;cursor:grab}
+.shtool{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.shtool input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink)}
+.shtool select{font:inherit;font-size:14px;padding:9px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.shauto{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}.shauto button{min-height:34px;padding:0 14px;border-radius:999px;font-size:14px}
+.bk{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.bk.lp .cv{transform:scale(.94);transition:transform .45s}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:997;background:var(--ink);color:var(--card);border-radius:999px;padding:10px 10px 10px 18px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:var(--sh);max-width:calc(100vw - 32px)}
+#toast[hidden]{display:none}#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{min-height:32px;padding:0 12px;border-radius:999px;font-size:14px;background:transparent;color:var(--sun);border:1px solid color-mix(in srgb,var(--sun) 60%,transparent)}
 .tagc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tagc button{min-height:30px;padding:0 10px;border-radius:999px;font-size:13px}.tagc button[aria-pressed="true"]{background:var(--cob);color:#fff;border-color:var(--cob)}
 .bk.new .cv{background:none;box-shadow:none;border:2px dashed color-mix(in srgb,var(--cob) 45%,var(--line));display:grid;place-items:center;color:var(--cob);font-size:30px;font-weight:300;box-sizing:border-box}
 .bkf{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}.bkf .cvb{all:unset;cursor:pointer;display:block}.bkf label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}.bkf input{display:block;width:100%;margin-top:4px;color:var(--ink)}
@@ -283,6 +290,7 @@ html.gated body{overflow:hidden}
 <div class="gl"><button type="button" id="gUp">註冊新帳號</button><button type="button" id="gFg">忘記密碼</button><button type="button" id="gBack" hidden>← 返回登入</button></div>
 </div></form>
 <div id="impBox" hidden style="position:fixed;left:12px;right:12px;bottom:16px;z-index:998;background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh);border:1px solid var(--line)"><p id="impTxt" style="margin:0 0 10px"></p><div class="row2"><button id="impGo" class="go">搬進來</button><button id="impNo">不用</button></div></div>
+<div id="toast" hidden role="status"><span id="toastT"></span><button id="toastU">撤回</button></div>
 <main class="band" style="padding-top:0"><div class="wrap">
   <section class="card" id="achievements" aria-label="今日打卡與成就">
     <div class="ck">
@@ -660,7 +668,7 @@ const BKC=['#7486ec','#ec7aa6','#3fae80','#e0a21a','#8a6fd6','#4fb3d9','#f08a5d'
 let bkEd=null;
 const cvSt=x=>{const p=x.cp||[50,50],z=x.cz||1;return `object-position:${p[0]}% ${p[1]}%;${z>1?`transform:scale(${z});transform-origin:${p[0]}% ${p[1]}%`:''}`};
 const cvHtml=(x)=>x.cover?`<span class="cv"><img src="${esc(x.cover)}" alt="" style="${cvSt(x)}"></span>`:`<span class="cv gen" style="--c:${esc(x.color||BKC[0])}"><b>${esc(x.title||'')}</b></span>`;
-let shelfF='',shelfSet=null;
+let shelfF='',shelfSet=null,shelfQ='',shelfSort=(()=>{try{return localStorage.getItem('dwe-shelf-sort')||'new'}catch(e){return 'new'}})(),autoCv=null;
 const bkTags=()=>{const c={};for(const b of S.books||[])for(const t of b.tags||[])c[t]=(c[t]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,'zh-Hant'))};
 const bkSets=()=>[...new Set((S.books||[]).map(b=>(b.set||'').trim()).filter(Boolean))];
 const parseTags=v=>[...new Set(String(v||'').split(/[,，、;；\s]+/).map(t=>t.trim()).filter(Boolean))].slice(0,12);
@@ -670,15 +678,25 @@ function renderBooks(){const el=$('shelf');if(!el)return;
   const addT=`<button class="bk new" id="bookAdd" aria-label="新增書本"><span class="cv">＋</span><span class="bt" style="color:var(--mute);font-weight:600">新增書本</span></button><button class="bk new" id="bookBulk" aria-label="一次加很多本"><span class="cv">＋＋</span><span class="bt" style="color:var(--mute);font-weight:600">一次加很多本</span></button>`;
   const all=S.books||[];
   if(shelfSet!==null){const L=all.filter(b=>(b.set||'').trim()===shelfSet);if(!L.length)shelfSet=null;else{
-    el.innerHTML=`<div class="shbar"><button id="setBack">← 書櫃</button><span class="sn">${esc(shelfSet)}</span><span class="sc">${L.length} 本</span><button id="setRen">改名</button></div>`+L.map(tile).join('')+addT;return}}
+    const nc=L.filter(b=>!b.cover).length;el.innerHTML=`<div class="shbar"><button id="setBack">← 書櫃</button><span class="sn">${esc(shelfSet)}</span><span class="sc">${L.length} 本</span><button id="setRen">改名</button></div>`+(autoCv?`<div class="shauto">配封面中 ${autoCv.done}/${autoCv.total}…<button id="cvAutoStop">停止</button></div>`:nc?`<div class="shauto"><button id="cvAuto">自動配封面（${nc} 本沒有封面）</button></div>`:'')+L.map(tile).join('')+addT;return}}
   const T=bkTags();if(shelfF&&!T.includes(shelfF))shelfF='';
+  const LR={};for(const e of S.blog||[])if(!LR[e.b]||e.d>LR[e.b])LR[e.b]=e.d;
+  const tool=all.length?`<div class="shtool"><input id="shQ" type="search" placeholder="找書" value="${esc(shelfQ)}"><select id="shSort" aria-label="排序">${[['new','最新加入'],['read','最近讀過'],['most','讀最多次'],['name','書名']].map(([k,v])=>`<option value="${k}"${k===shelfSort?' selected':''}>${v}</option>`).join('')}</select></div>`:'';
+  const noCv=all.filter(b=>!b.cover).length;
+  const auto=autoCv?`<div class="shauto">配封面中 ${autoCv.done}/${autoCv.total}…<button id="cvAutoStop">停止</button></div>`:noCv?`<div class="shauto"><button id="cvAuto">自動配封面（${noCv} 本沒有封面）</button></div>`:'';
   const bar=T.length?`<div class="shbar"><button data-shf="" aria-pressed="${!shelfF}">全部</button>${T.map(t=>`<button data-shf="${esc(t)}" aria-pressed="${t===shelfF}">${esc(t)}</button>`).join('')}</div>`:'';
-  const L=all.filter(b=>!shelfF||(b.tags||[]).includes(shelfF)).slice().reverse();const seen=new Set(),out=[];
-  for(const x of L){const st=(x.set||'').trim();if(!st){out.push(tile(x));continue}if(seen.has(st))continue;seen.add(st);
-    const M=L.filter(b=>(b.set||'').trim()===st),cvb=M.slice().reverse().find(b=>b.cover)||{title:st,color:M[M.length-1].color,cover:''};
+  const q=shelfQ.trim().toLowerCase();
+  let L=all.filter(b=>!shelfF||(b.tags||[]).includes(shelfF));
+  if(q)L=L.filter(b=>[b.title,b.author,b.set,...(b.tags||[])].some(v=>v&&String(v).toLowerCase().includes(q)));
+  const idx=new Map(all.map((b,i)=>[b.id,i]));
+  const key={new:b=>idx.get(b.id),read:b=>LR[b.id]||'',most:b=>RC[b.id]||0}[shelfSort];
+  L=L.slice();if(shelfSort==='name')L.sort((a,b)=>a.title.localeCompare(b.title,'zh-Hant',{numeric:true}));else L.sort((a,b)=>{const x=key(a),y=key(b);return x<y?1:x>y?-1:idx.get(b.id)-idx.get(a.id)});
+  const seen=new Set(),out=[];
+  for(const x of L){const st=(x.set||'').trim();if(!st||q){out.push(tile(x));continue}if(seen.has(st))continue;seen.add(st);
+    const M=all.filter(b=>(b.set||'').trim()===st&&(!shelfF||(b.tags||[]).includes(shelfF))),cvb=M.find(b=>b.cover)||{title:st,color:M[0].color,cover:''};
     const rc=M.reduce((n,b)=>n+(RC[b.id]||0),0),td=M.some(b=>TD[b.id]);
     out.push(`<button class="bk set" data-bset="${esc(st)}" style="--c:${esc(cvb.color||BKC[0])}">${cvHtml(cvb.cover?cvb:{title:st,color:cvb.color,cover:''}).replace(/<\/span>$/,rc?`<i class="rc${td?' td':''}">${rc}</i></span>`:'</span>')}<span class="bt">${esc(st)}</span><span class="ba">${M.length} 本</span></button>`)}
-  el.innerHTML=bar+out.join('')+(shelfF?'':addT)}
+  el.innerHTML=tool+auto+bar+(out.length?out.join(''):(q?'<p class="msg" style="grid-column:1/-1">找不到</p>':''))+(shelfF||q?'':addT)}
 function renderBookDlg(){const x=bkEd;if(!x)return;$('bookH').textContent=x.id?'編輯書本':'新增書本';
   $('bookBody').innerHTML=`<div class="bkf"><div><button class="cvb" id="bookCv" aria-label="選擇封面照片">${cvHtml(x)}</button><div class="row2" style="margin-top:8px;flex-direction:column;gap:6px"><button id="bookPic" style="font-size:14px;padding:0 8px">${x.cover?'換封面':'封面照片'}</button>${x.cover?`<label class="cvz">放大<input type="range" id="cvZ" min="1" max="3" step="0.05" value="${x.cz||1}"></label>`:''}<button id="cvFind" style="font-size:14px;padding:0 8px">找封面</button>${x.cover?'<button id="bookPicX" style="font-size:14px;padding:0 8px">移除照片</button>':''}</div></div>
   <div><label>書名<input id="bookTi" maxlength="80"></label><label>作者<input id="bookAu" maxlength="60"></label><label>套書<input id="bookSet" maxlength="60" list="setList"></label><datalist id="setList">${bkSets().map(t=>`<option value="${esc(t)}">`).join('')}</datalist><label>標籤<input id="bookTg" maxlength="120" placeholder="例如 繪本、睡前"></label>${bkTags().length?`<div class="tagc">${bkTags().map(t=>`<button data-tgt="${esc(t)}" aria-pressed="${(x.tags||[]).includes(t)}">${esc(t)}</button>`).join('')}</div>`:''}${x.cover?'':`<div class="bkc">${BKC.map(c=>`<button data-bkc="${c}" style="--c:${c}" aria-label="顏色" aria-pressed="${c===x.color}"></button>`).join('')}</div>`}</div></div>
@@ -699,6 +717,28 @@ async function findCovers(q){const qq=encodeURIComponent(q),gb=st=>fetch('https:
   const ol=fetch('https://openlibrary.org/search.json?limit=60&fields=cover_i&q='+qq).then(r=>r.json()).then(j=>(j.docs||[]).filter(d=>d.cover_i).map(d=>'https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg')).catch(()=>[]);
   const[g1,o,g2]=await Promise.all([gb(0),ol,gb(40)]);return[...new Set([...g1,...o,...g2])].slice(0,100)}
 async function pickCover(u){try{const r=await fetch(u);if(!r.ok)throw 0;const bl=await r.blob();if(!/^image\//.test(bl.type)||bl.size<1500)throw 0;return await shrinkImg(bl).then(upCover)}catch(e){return u}}
+async function runAutoCv(){const list=(S.books||[]).filter(b=>!b.cover&&(shelfSet===null||(b.set||'').trim()===shelfSet));if(!list.length)return;
+  const job={done:0,total:list.length,stop:false,hit:0};autoCv=job;renderBooks();
+  const one=async b=>{if(job.stop)return;const au=(b.author||'').trim(),st=(b.set||'').trim();
+    const q=b.title+(au&&!/^[A-Z]*[.\d]+$/i.test(au)?' '+au:'')+(st&&/^[A-Z]*[.\d]+$/i.test(au)?' '+st:'');
+    try{const L=await findCovers(q);if(L.length&&!job.stop){const u=await pickCover(L[0]);const x=(S.books||[]).find(y=>y.id===b.id);if(x&&!x.cover){x.cover=u;delete x.cp;delete x.cz;job.hit++}}}catch(e){}
+    job.done++;if(autoCv===job)renderBooks()};
+  const q=list.slice();await Promise.all([0,1,2].map(async()=>{while(q.length&&!job.stop)await one(q.shift())}));
+  autoCv=null;change();showToast(`已配好 ${job.hit} 本封面`+(job.total-job.hit&&!job.stop?`，${job.total-job.hit} 本找不到`:''),null)}
+let toastT=null,toastUndo=null;
+function showToast(t,undo){$('toastT').textContent=t;$('toastU').hidden=!undo;toastUndo=undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;toastUndo=null},undo?5000:3500)}
+$('toastU').addEventListener('click',()=>{if(toastUndo)toastUndo();toastUndo=null;$('toast').hidden=true});
+function quickRead(id){const x=(S.books||[]).find(b=>b.id===id);if(!x)return;const d=todayS(),e={id:uid(),b:id,d,t:now(),ts:Date.now()};S.blog=S.blog||[];S.blog.push(e);checkIn(d);change();
+  if(navigator.vibrate)navigator.vibrate(30);showToast(`《${x.title}》已打卡 ✓`,()=>{S.blog=(S.blog||[]).filter(y=>y.id!==e.id);unDay(d);change()})}
+{let lpT=null,lpB=null,lpDone=false,lpX=0,lpY=0;const sh=$('shelf');
+  sh.addEventListener('pointerdown',e=>{const b=e.target.closest('.bk[data-book]');if(!b)return;lpDone=false;lpB=b;lpX=e.clientX;lpY=e.clientY;b.classList.add('lp');lpT=setTimeout(()=>{lpDone=true;b.classList.remove('lp');quickRead(b.dataset.book)},550)});
+  const cancel=()=>{clearTimeout(lpT);if(lpB)lpB.classList.remove('lp');lpB=null};
+  sh.addEventListener('pointermove',e=>{if(lpB&&Math.hypot(e.clientX-lpX,e.clientY-lpY)>10)cancel()});
+  sh.addEventListener('pointerup',cancel);sh.addEventListener('pointercancel',cancel);sh.addEventListener('pointerleave',cancel);
+  sh.addEventListener('contextmenu',e=>{if(e.target.closest('.bk'))e.preventDefault()});
+  sh.addEventListener('click',e=>{if(lpDone&&e.target.closest('.bk')){e.preventDefault();e.stopPropagation();lpDone=false}},true);
+  const shIn=e=>{if(e.target.id==='shQ'&&!e.isComposing){shelfQ=e.target.value;const pos=e.target.selectionStart;renderBooks();const n=$('shQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}};sh.addEventListener('input',shIn);sh.addEventListener('compositionend',shIn);
+  sh.addEventListener('change',e=>{if(e.target.id==='shSort'){shelfSort=e.target.value;try{localStorage.setItem('dwe-shelf-sort',shelfSort)}catch(x){}renderBooks()}})}
 function openBook(id){bkRm=null;const o=id&&(S.books||[]).find(b=>b.id===id);bkEd=o?Object.assign({},o):{id:null,title:'',author:'',cover:'',color:BKC[(S.books||[]).length%BKC.length],set:shelfSet||''};renderBookDlg();$('bookDlg').showModal()}
 function shrinkImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const k=Math.min(1,300/im.width,450/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 {const d=$('bookDlg');$('bookX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
@@ -713,6 +753,8 @@ function shrinkImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL
 function bookClick(b){
   if(b.id==='bookAdd'){openBook(null);return true}
   if(b.id==='bookBulk'){openBulk();return true}
+  if(b.id==='cvAuto'){runAutoCv();return true}
+  if(b.id==='cvAutoStop'){if(autoCv){autoCv.stop=true}return true}
   if(b.dataset.bset!==undefined){shelfSet=b.dataset.bset;renderBooks();$('books').scrollIntoView({block:'start'});return true}
   if(b.id==='setBack'){shelfSet=null;renderBooks();return true}
   if(b.id==='setRen'){const n=(prompt('套書名稱',shelfSet)||'').trim();if(n&&n!==shelfSet){for(const x of S.books||[])if((x.set||'').trim()===shelfSet)x.set=n;shelfSet=n;change()}return true}
