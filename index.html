@@ -355,7 +355,7 @@ html.gated #tabbar{display:none}
     <div class="calbox">
       <div>
         <div class="calh"><button id="prevM" aria-label="上個月">‹</button><h2 id="monT" style="margin:0"></h2><span style="display:flex;gap:6px;align-items:center"><button id="toToday" style="width:auto;padding:0 12px;font-size:14px;border-radius:999px">今天</button><button id="nextM" aria-label="下個月">›</button></span></div>
-        <div class="calmode" id="calMode"></div><div class="cal" id="cal"></div>
+        <div class="calmode" id="calMode"></div><div class="shbar" id="calF" style="margin:4px 0 10px"></div><div class="cal" id="cal"></div>
         
       </div>
       <div class="det" id="dayDet" aria-live="polite"></div>
@@ -589,15 +589,23 @@ function renderItems(){
 function pfList(){return PR.list.map((p,i)=>{let X=p.id===PR.cur?S:null;if(!X){try{X=JSON.parse(localStorage.getItem(lsKey(p.id))||'null')}catch(e){}}return{name:p.name,X:X&&X.days?X:null,i}})}
 const DOTC=['#7486ec','#ec7aa6','#5fbf9b','#e7a93c','#5aa9e6','#a07be0'];
 const pfCol=p=>{const t=p.X&&THEMES[p.X.theme]&&THEMES[p.X.theme][1];return t?t.cob:DOTC[p.i%DOTC.length]};
+let calF=(()=>{try{return localStorage.getItem('dwe-cal-f')||''}catch(e){return ''}})();
+const cfColl=(X,c)=>calF==='book'?false:!calF||calF==='c:'+c.name;
+const cfBook=()=>!calF||calF==='book';
+function dayHas(X,s){if(!calF)return !!X.days[s];if(calF==='book')return (X.blog||[]).some(e=>e.d===s);const c=(X.collections||[]).find(c=>'c:'+c.name===calF);return !!c&&(X.clog||[]).some(e=>e.c===c.id&&e.d===s)}
+function renderCalF(){const el=$('calF');if(!el)return;const names=[...new Set((S.collections||[]).map(c=>c.name))];const hasB=(S.books||[]).length||(S.blog||[]).length;
+  const opts=[['','全部'],...(hasB?[['book','共讀']]:[]),...names.map(n=>['c:'+n,n])];if(!opts.some(o=>o[0]===calF))calF='';
+  const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();let dn=0;for(let d=1;d<=n;d++)if(dayHas(S,`${y}-${pad(m+1)}-${pad(d)}`))dn++;
+  el.innerHTML=opts.map(([k,v])=>`<button data-calf="${esc(k)}" aria-pressed="${k===calF}">${esc(v)}</button>`).join('')+(calF?`<span class="sc">這個月 ${dn} 天</span>`:'')}
 function calAllOn(){return calAll&&pfList().length>1}
 function renderCal(){
   {const PL=pfList(),cm=$('calMode');if(cm)cm.innerHTML=PL.length>1?`<button data-calm="0" aria-pressed="${!calAll}">這份進度</button><button data-calm="1" aria-pressed="${!!calAll}">全部進度</button>`:''}
-  if(calAllOn())return renderCalAll();
+  renderCalF();if(calAllOn())return renderCalAll();
   const y=view.getFullYear(),m=view.getMonth();$('monT').textContent=`${y} 年 ${m+1} 月`;
   const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t=todayS();
   let h='日一二三四五六'.split('').map(d=>`<span class="dw">${d}</span>`).join('');
   for(let i=0;i<first;i++)h+='<span class="day pad"></span>';
-  for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const on=!!S.days[s];const fut=s>t&&!on;
+  for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const on=dayHas(S,s);const fut=s>t&&!S.days[s];
     const nt=on&&S.days[s].note?'：'+S.days[s].note:'';
     h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}" data-day="${s}"${fut?' disabled':''} title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}</button>`}
   $('cal').innerHTML=h;renderDay();
@@ -607,17 +615,17 @@ function renderCalAll(){
   const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t=todayS();
   let h='日一二三四五六'.split('').map(d=>`<span class="dw">${d}</span>`).join('');
   for(let i=0;i<first;i++)h+='<span class="day pad"></span>';
-  for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const who=PL.filter(p=>p.X.days[s]);const fut=s>t&&!who.length;
+  for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const who=PL.filter(p=>dayHas(p.X,s));const fut=s>t&&!who.length;
     h+=`<button class="day${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}" data-day="${s}"${fut?' disabled':''} aria-label="${m+1}月${d}日${who.length?'，'+who.map(p=>p.name).join('、')+'已打卡':''}">${d}${who.length?`<span class="dots">${who.map(p=>`<i style="background:${pfCol(p)}"></i>`).join('')}</span>`:''}</button>`}
   $('cal').innerHTML=h;renderDay();
 }
 function daySum(X,s){const rows=[],tl=[];
-  for(const c of X.collections||[]){const cnt={},order=[];for(const e of X.clog||[])if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
+  for(const c of X.collections||[]){if(!cfColl(X,c))continue;const cnt={},order=[];for(const e of X.clog||[])if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
     if(!order.length)continue;
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean);
     tl.push(`${c.name} ${order.length} ${c.unit}`,...byT);rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byT.map(esc).join('<br>')}</li>`)}
-  {const bt=bookSum(X,s);if(bt.length){tl.push(`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
+  if(cfBook()){const bt=bookSum(X,s);if(bt.length){tl.push(`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   return{rows,tl}}
 function renderDayAll(){
   const s=selDay,[y,m,d]=s.split('-').map(Number),wk='日一二三四五六'[new Date(y,m-1,d).getDay()];
@@ -634,18 +642,18 @@ function renderDay(){
   const wk='日一二三四五六'[new Date(y,m-1,d).getDay()];
   let h=`<h3 class="dh">${m} 月 ${d} 日（${wk}）${on||S.clog.some(e=>e.d===s)?`<button id="dayCopy" class="cpy" aria-label="複製打卡資料" title="複製">${cpyIco()}</button>`:''}</h3><p style="margin:0"><span class="st">${on?'★ 已打卡':'未打卡'}</span>${on&&S.days[s].note?'：'+esc(S.days[s].note):''}</p>`;
   const rows=[],tl=[`${m}/${d}（${wk}）${on?'★ 已打卡':'未打卡'}${on&&S.days[s].note?'：'+S.days[s].note:''}`];
-  for(const c of S.collections){const cnt={},order=[];for(const e of S.clog)if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
+  for(const c of S.collections){if(!cfColl(S,c))continue;const cnt={},order=[];for(const e of S.clog)if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
     if(!order.length)continue;
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean),byG=byT.map(esc);
     tl.push('',`${c.name} ${order.length} ${c.unit}`,...byT);
     rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byG.join('<br>')}</li>`)}
-  {const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
-  const sums={};for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
+  if(cfBook()){const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
+  const sums={};if(!calF)for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
   for(const [id,n] of Object.entries(sums)){const it=S.items.find(i=>i.id===id);if(n&&it)tl.push('',`${it.name} ${n>0?'+':''}${fmtN(n)} ${it.unit}`),rows.push(`<li><b>${esc(it?it.name:'（已刪除的項目）')}</b> ${n>0?'+':''}${fmtN(n)} ${esc(it?it.unit:'')}</li>`)}
-  h+=rows.length?`<ul style="margin-bottom:0">${rows.join('')}</ul>`:'<p class="note" style="margin:6px 0 0">這天沒有教材打卡紀錄。</p>';
+  h+=rows.length?`<ul style="margin-bottom:0">${rows.join('')}</ul>`:`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':calF?esc(calF.slice(2))+' ':'教材打卡'}紀錄。</p>`;
   dayTxt=tl.join('\n');
-  const ents=[...S.clog.filter(e=>e.d===s).map(e=>({...e,src:'c'})),...(S.blog||[]).filter(e=>e.d===s).map(e=>({...e,src:'k'})),...S.log.filter(e=>e.d===s&&!e.item).map(e=>({...e,src:'b'}))].sort((x,y)=>(x.ts||0)-(y.ts||0)||String(x.t).localeCompare(String(y.t)));
+  const ents=[...S.clog.filter(e=>e.d===s).map(e=>({...e,src:'c'})),...(S.blog||[]).filter(e=>e.d===s).map(e=>({...e,src:'k'})),...S.log.filter(e=>e.d===s&&!e.item).map(e=>({...e,src:'b'}))].filter(e=>!calF||(calF==='book'?e.src==='k':e.src==='c'&&(coll(e.c)||{}).name===calF.slice(2))).sort((x,y)=>(x.ts||0)-(y.ts||0)||String(x.t).localeCompare(String(y.t)));
   if(ents.length)h+=`<h4><button id="logFold" class="aname" aria-expanded="${!logFolded}">打卡紀錄 <span class="num" style="color:var(--mute);font-weight:500">${ents.length}</span><span class="chev" aria-hidden="true">▾</span></button></h4><ul class="log"${logFolded?' hidden':''}>${ents.map(e=>{let what;
     if(e.src==='c'){const c=coll(e.c);what=`${esc(c?c.name:'（已刪除的教材）')} <b class="num">${e.k.length}</b> ${esc(c?c.unit:'項')}：${esc(keysText(c,e.k))}`}
     else if(e.src==='k'){const x=(S.books||[]).find(y=>y.id===e.b);what=`共讀《${esc(x?x.title:'已刪除的書')}》`}
@@ -947,6 +955,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='pkHist'){histK=histK===lastK?null:lastK;renderPick();return}
   if(d.irmx){irm=null;renderPick();return}
   if(d.irm&&c&&lastK){const t=lastK+'|'+d.irm;if(irm!==t){irm=t;renderPick();return}irm=null;cRemoveOn(c,lastK,d.irm);return}
+  if(b.dataset.calf!==undefined){calF=b.dataset.calf;try{localStorage.setItem('dwe-cal-f',calF)}catch(e){}renderCal();return}
   if(b.id==='logFold'){logFolded=!logFolded;try{localStorage.setItem('dwe-log-fold',logFolded?'1':'0')}catch(e){}renderCal();return}
   if(b.id==='stkFold'){stkFolded=!stkFolded;try{localStorage.setItem('dwe-stk-fold',stkFolded?'1':'0')}catch(e){}applyFold();return}
   if(b.id==='achFold'){achFolded=!achFolded;try{localStorage.setItem('dwe-ach-fold',achFolded?'1':'0')}catch(e){}applyFold();return}
