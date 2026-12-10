@@ -652,7 +652,7 @@ let bkEd=null;
 const cvHtml=(x)=>x.cover?`<span class="cv"><img src="${esc(x.cover)}" alt=""></span>`:`<span class="cv gen" style="--c:${esc(x.color||BKC[0])}"><b>${esc(x.title||'')}</b></span>`;
 function renderBooks(){const el=$('shelf');if(!el)return;const L=(S.books||[]).slice().reverse();
   const RC={},TD={},t0=todayS();for(const e of S.blog||[]){RC[e.b]=(RC[e.b]||0)+1;if(e.d===t0)TD[e.b]=1}
-  el.innerHTML=L.map(x=>`<button class="bk" data-book="${esc(x.id)}">${cvHtml(x).replace(/<\/span>$/,RC[x.id]?`<i class="rc${TD[x.id]?' td':''}">${RC[x.id]}</i></span>`:'</span>')}<span class="bt">${esc(x.title)}</span>${x.author?`<span class="ba">${esc(x.author)}</span>`:''}</button>`).join('')+`<button class="bk new" id="bookAdd" aria-label="新增書本"><span class="cv">＋</span><span class="bt" style="color:var(--mute);font-weight:600">新增書本</span></button>`}
+  el.innerHTML=L.map(x=>`<button class="bk" data-book="${esc(x.id)}">${cvHtml(x).replace(/<\/span>$/,RC[x.id]?`<i class="rc${TD[x.id]?' td':''}">${RC[x.id]}</i></span>`:'</span>')}<span class="bt">${esc(x.title)}</span>${x.author?`<span class="ba">${esc(x.author)}</span>`:''}</button>`).join('')+`<button class="bk new" id="bookAdd" aria-label="新增書本"><span class="cv">＋</span><span class="bt" style="color:var(--mute);font-weight:600">新增書本</span></button><button class="bk new" id="bookBulk" aria-label="一次加很多本"><span class="cv">＋＋</span><span class="bt" style="color:var(--mute);font-weight:600">一次加很多本</span></button>`}
 function renderBookDlg(){const x=bkEd;if(!x)return;$('bookH').textContent=x.id?'編輯書本':'新增書本';
   $('bookBody').innerHTML=`<div class="bkf"><div><button class="cvb" id="bookCv" aria-label="選擇封面照片">${cvHtml(x)}</button><div class="row2" style="margin-top:8px;flex-direction:column;gap:6px"><button id="bookPic" style="font-size:14px;padding:0 8px">${x.cover?'換封面':'封面照片'}</button>${x.cover?'<button id="bookPicX" style="font-size:14px;padding:0 8px">移除照片</button>':''}</div></div>
   <div><label>書名<input id="bookTi" maxlength="80"></label><label>作者<input id="bookAu" maxlength="60"></label>${x.cover?'':`<div class="bkc">${BKC.map(c=>`<button data-bkc="${c}" style="--c:${c}" aria-label="顏色" aria-pressed="${c===x.color}"></button>`).join('')}</div>`}</div></div>
@@ -663,6 +663,12 @@ function bookReads(id){const R=(S.blog||[]).filter(e=>e.b===id).sort((a,b)=>(b.d
   return `<div class="bkr"><b>讀過 <span class="num">${R.length}</span> 次</b><div class="qrow"><input type="date" id="bookD" value="${todayS()}" max="${todayS()}" aria-label="打卡日期"><button class="go" id="bookRead">打卡</button></div>${R.length?`<div class="bkh">${R.map(e=>`<button data-bkrm="${esc(e.id)}"${bkRm===e.id?' class="danger"':''}>${bkRm===e.id?'撤回 '+md(e.d)+'？':md(e.d)}</button>`).join('')}</div>`:''}</div>`}
 function bookSum(X,s){const cnt={},o=[];for(const e of X.blog||[])if(e.d===s){if(!cnt[e.b]){cnt[e.b]=0;o.push(e.b)}cnt[e.b]++}
   return o.map(id=>{const x=(X.books||[]).find(b=>b.id===id);return (x?'《'+x.title+'》':'（已刪除的書）')+(cnt[id]>1?'×'+cnt[id]:'')})}
+function openBulk(){bkRm=null;bkEd=null;$('bookH').textContent='一次加很多本';
+  $('bookBody').innerHTML=`<textarea id="bulkIn" rows="10" placeholder="一行一本書名" style="width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink)"></textarea><p class="msg" id="bookMsg"></p><div class="row2" style="margin-top:10px"><button class="go" id="bulkGo">放進書櫃</button></div>`;$('bookDlg').showModal()}
+function bulkAdd(txt){S.books=S.books||[];const k=t=>t.trim().toLowerCase(),have=new Set(S.books.map(b=>k(b.title)));let n=0,dup=0;
+  for(let line of txt.split(/\r?\n/)){const t=line.replace(/^\s*(?:[-•*·●○▪︎]|\d{1,3}[.)、．]|[（(]\d{1,3}[)）])\s*/,'').replace(/^[《「『"]+|[》」』"]+$/g,'').trim();if(!t)continue;
+    if(have.has(k(t))){dup++;continue}have.add(k(t));S.books.push({id:'b'+uid(),title:t.slice(0,120),author:'',cover:'',color:BKC[S.books.length%BKC.length],added:todayS()});n++}
+  if(n)change();return[n,dup]}
 function openBook(id){bkRm=null;const o=id&&(S.books||[]).find(b=>b.id===id);bkEd=o?Object.assign({},o):{id:null,title:'',author:'',cover:'',color:BKC[(S.books||[]).length%BKC.length]};renderBookDlg();$('bookDlg').showModal()}
 function shrinkImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const k=Math.min(1,300/im.width,450/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 {const d=$('bookDlg');$('bookX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
@@ -670,6 +676,8 @@ function shrinkImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL
  $('bookFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!bkEd)return;$('bookMsg').textContent='上傳中…';shrinkImg(f).then(upCover).then(u=>{bkEd.cover=u;$('bookMsg').textContent='';renderBookDlg()}).catch(()=>{$('bookMsg').textContent='讀不到這張照片'})})}
 function bookClick(b){
   if(b.id==='bookAdd'){openBook(null);return true}
+  if(b.id==='bookBulk'){openBulk();return true}
+  if(b.id==='bulkGo'){const[n,dup]=bulkAdd($('bulkIn').value);if(!n&&!dup){$('bookMsg').textContent='請貼上書名';return true}$('bulkIn').value='';$('bookMsg').textContent=`已加入 ${n} 本 ✓`+(dup?`（${dup} 本已經在書櫃）`:'');return true}
   if(b.dataset.book){openBook(b.dataset.book);return true}
   if(b.id==='bookCv'||b.id==='bookPic'){$('bookFile').click();return true}
   if(b.id==='bookPicX'){bkEd.cover='';renderBookDlg();return true}
