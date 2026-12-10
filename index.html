@@ -306,6 +306,7 @@ html.gated #tabbar{display:none}
 .mode[aria-pressed=true],.chip.sure{background:color-mix(in srgb,var(--cob) 62%,#fff)}
 .shbar button[aria-pressed="true"],.tagc button[aria-pressed="true"]{background:color-mix(in srgb,var(--cob) 55%,#fff);border-color:transparent}
 .acts[hidden]{display:none}
+.fsel{font:inherit;font-size:14px;font-weight:700;padding:6px 28px 6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);width:auto!important;max-width:60%;min-height:0}
 .pf button[aria-pressed=true]{background:color-mix(in srgb,var(--cob) 55%,#fff)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
 .tile.full{background:color-mix(in srgb,var(--c) 40%,#fff);color:var(--ink);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:none}
 .tile.full::after{color:color-mix(in srgb,var(--c) 75%,#000);text-shadow:none}
@@ -589,6 +590,7 @@ function renderItems(){
 function pfList(){return PR.list.map((p,i)=>{let X=p.id===PR.cur?S:null;if(!X){try{X=JSON.parse(localStorage.getItem(lsKey(p.id))||'null')}catch(e){}}return{name:p.name,X:X&&X.days?X:null,i}})}
 const DOTC=['#7486ec','#ec7aa6','#5fbf9b','#e7a93c','#5aa9e6','#a07be0'];
 const pfCol=p=>{const t=p.X&&THEMES[p.X.theme]&&THEMES[p.X.theme][1];return t?t.cob:DOTC[p.i%DOTC.length]};
+document.addEventListener('change',e=>{if(e.target.id==='calFs'){calF=e.target.value;try{localStorage.setItem('dwe-cal-f',calF)}catch(x){}renderCal()}else if(e.target.id==='shTag'){shelfF=e.target.value;renderBooks()}});
 let calF=(()=>{try{return localStorage.getItem('dwe-cal-f')||''}catch(e){return ''}})();
 const cfColl=(X,c)=>calF==='book'?false:!calF||calF==='c:'+c.name;
 const cfBook=()=>!calF||calF==='book';
@@ -596,7 +598,7 @@ function dayHas(X,s){if(!calF)return !!X.days[s];if(calF==='book')return (X.blog
 function renderCalF(){const el=$('calF');if(!el)return;const names=[...new Set((S.collections||[]).map(c=>c.name))];const hasB=(S.books||[]).length||(S.blog||[]).length;
   const opts=[['','全部'],...(hasB?[['book','共讀']]:[]),...names.map(n=>['c:'+n,n])];if(!opts.some(o=>o[0]===calF))calF='';
   const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();let dn=0;for(let d=1;d<=n;d++)if(dayHas(S,`${y}-${pad(m+1)}-${pad(d)}`))dn++;
-  el.innerHTML=opts.map(([k,v])=>`<button data-calf="${esc(k)}" aria-pressed="${k===calF}">${esc(v)}</button>`).join('')+(calF?`<span class="sc">這個月 ${dn} 天</span>`:'')}
+  el.innerHTML=`<select id="calFs" aria-label="篩選" class="fsel">${opts.map(([k,v])=>`<option value="${esc(k)}"${k===calF?' selected':''}>${esc(v)}</option>`).join('')}</select>`+(calF?`<span class="sc">這個月 ${dn} 天</span>`:'')}
 function calAllOn(){return calAll&&pfList().length>1}
 function renderCal(){
   {const PL=pfList(),cm=$('calMode');if(cm)cm.innerHTML=PL.length>1?`<button data-calm="0" aria-pressed="${!calAll}">這份進度</button><button data-calm="1" aria-pressed="${!!calAll}">全部進度</button>`:''}
@@ -740,10 +742,10 @@ function renderBooks(){const el=$('shelf');if(!el)return;
     const nc=L.filter(b=>!b.cover).length;el.innerHTML=`<div class="shbar"><button id="setBack">← 書櫃</button><span class="sn">${esc(shelfSet)}</span><span class="sc">${L.length} 本</span><button id="setRen">改名</button></div>`+addT+(autoCv?`<div class="shauto">配封面中 ${autoCv.done}/${autoCv.total}…<button id="cvAutoStop">停止</button></div>`:nc?`<div class="shauto"><button id="cvAuto">自動配封面（${nc} 本沒有封面）</button></div>`:'')+L.map(tile).join('');return}}
   const T=bkTags();if(shelfF&&!T.includes(shelfF))shelfF='';
   const LR={};for(const e of S.blog||[])if(!LR[e.b]||e.d>LR[e.b])LR[e.b]=e.d;
-  const tool=all.length?`<div class="shtool"><input id="shQ" type="search" placeholder="找書" value="${esc(shelfQ)}"><select id="shSort" aria-label="排序">${[['new','最新加入'],['read','最近讀過'],['most','讀最多次'],['name','書名']].map(([k,v])=>`<option value="${k}"${k===shelfSort?' selected':''}>${v}</option>`).join('')}</select></div>`:'';
+  const tool=all.length?`<div class="shtool"><input id="shQ" type="search" placeholder="找書" value="${esc(shelfQ)}">${T.length?`<select id="shTag" aria-label="標籤"><option value="">全部標籤</option>${T.map(t=>`<option value="${esc(t)}"${t===shelfF?' selected':''}>${esc(t)}</option>`).join('')}</select>`:''}<select id="shSort" aria-label="排序">${[['new','最新加入'],['read','最近讀過'],['most','讀最多次'],['name','書名']].map(([k,v])=>`<option value="${k}"${k===shelfSort?' selected':''}>${v}</option>`).join('')}</select></div>`:'';
   const noCv=all.filter(b=>!b.cover).length;
   const auto=autoCv?`<div class="shauto">配封面中 ${autoCv.done}/${autoCv.total}…<button id="cvAutoStop">停止</button></div>`:noCv?`<div class="shauto"><button id="cvAuto">自動配封面（${noCv} 本沒有封面）</button></div>`:'';
-  const bar=T.length?`<div class="shbar"><button data-shf="" aria-pressed="${!shelfF}">全部</button>${T.map(t=>`<button data-shf="${esc(t)}" aria-pressed="${t===shelfF}">${esc(t)}</button>`).join('')}</div>`:'';
+  const bar='';
   const q=shelfQ.trim().toLowerCase();
   let L=all.filter(b=>!shelfF||(b.tags||[]).includes(shelfF));
   if(q)L=L.filter(b=>[b.title,b.author,b.set,...(b.tags||[])].some(v=>v&&String(v).toLowerCase().includes(q)));
