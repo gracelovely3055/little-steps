@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>每日一點點</title>
+<title>Little Steps</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#dfe8ff">
 <link rel="icon" href="icons/icon-192.png">
@@ -261,11 +261,11 @@ html.gated body{overflow:hidden}
 <script type="application/json" id="state">{"v":1,"collections":[{"id":"ta","name":"Talk Along","unit":"張","groups":[{"id":"g1","name":"全部卡片","count":510,"names":[]}]},{"id":"sa","name":"Sing Along","unit":"首","placeholder":false,"groups":[{"id":"s1","name":"藍氣球生日","count":12,"names":[]},{"id":"s2","name":"綠草野餐","count":12,"names":[]},{"id":"s3","name":"檸檬綠馬戲團","count":12,"names":[]},{"id":"s4","name":"星光魔法帽","count":12,"names":[]}]},{"id":"cmxexds6cgk99","name":"Fun and Words","unit":"項","groups":[{"id":"gmxexds6cnpez","name":"FFW1","count":33,"names":["p.4 Hello and Goodbye","p.5 Let's point!","p.6 Look! Where?","p.7 Around and around!","p.8 It's music!","p.9 Come to the magic show!","p.10 Clothes","p.12 What color is it?","p.14 Things We Say","p.15 Things We Say With Our Hands","p.16 What does Pluto like?","p.17 What does Pluto like to do?","p.18 Parts of a House","p.19 Rooms of a House","p.20 What's in the kitchen?","p.21 What's in the living room?","p.22 Furniture","p.23 Big and Little","p.24 Numbers","p.25 Letters","p.26 Happy Birthday!","p.28 Toys","p.29 Opposites","p.30 What do you do with it?","p.32 Things You Open and Close","p.33 Fast and Slow","p.34 In and Out","p.35 What's it for?","p.36 Where do we take a nap?","p.37 Where do we sit?","p.38 Let's do our exercises!","p.39 Things That Fly","p.40 Words That Rhyme"]},{"id":"gmxexewqgswvx","name":"FFW2","count":10,"names":[]}]},{"id":"cmxg5i61w7g1z","name":"QnA","unit":"項","groups":[{"id":"gmxg5i61wjg6u","name":"全部","count":100,"names":[]}]}],"achievements":[{"id":"a1","name":"來蒐集卡片吧! Talk Along!","c":"ta","g":"*","n":2,"mode":"days","start":"2026-12-07","color":"#ffb000","style":"stars"},{"id":"amxexg11d983g","name":"來看書吧! Fun with Words","c":"cmxexds6cgk99","g":"*","n":2,"mode":"days","start":"2026-12-07","color":"#f0a29e","style":"stripe"},{"id":"amxg68hdse0sp","name":"快問快答！ Questions and Answers","c":"cmxg5i61w7g1z","g":"*","n":3,"mode":"days","start":"2026-12-07","color":"#c7d4b0","style":"solid"}],"sample":false,"items":[],"days":{},"log":[],"clog":[]}</script>
 <header class="band">
 <div class="wrap top">
-  <div><h1>每日一點點</h1><p class="sub" id="today"></p><div class="pf" id="pf"></div>
+  <div><h1>Little Steps</h1><p class="sub" id="today"></p><div class="pf" id="pf"></div>
   <nav class="jump" aria-label="跳到"><a href="#achievements">成就</a><a href="#stickers">貼紙冊</a><a href="#cards">教材打卡</a><a href="#calendar">月曆</a><a href="#books">書櫃</a><a href="#backup" id="bkOpen">備份</a></nav></div>
   <div class="stats" id="stats"></div>
 </div></header>
-<form id="gate" hidden novalidate><div class="gbox"><h1>每日一點點</h1>
+<form id="gate" hidden novalidate><div class="gbox"><h1>Little Steps</h1>
 <input id="gEm" type="email" placeholder="Email" autocomplete="email" required>
 <input id="gPw" type="password" placeholder="密碼" autocomplete="current-password">
 <button id="gGo" class="go" type="submit">登入</button>
@@ -762,7 +762,7 @@ document.addEventListener('click',ev=>{
   if(d.astart){const a=S.achievements.find(x=>x.id===d.astart);if(a){delete a.todo;a.start=todayS();if(editing===a.id)editing=null;change()}return}
   if(b.dataset.thm){S.theme=b.dataset.thm;change();return}
   if(bookClick(b))return;
-  if(b.id==='bkDl'){const AB=allBk();(canZ?encZ(AB).catch(()=>enc(AB)):Promise.resolve(enc(AB))).then(code=>dlSave('每日一點點備份-'+todayS().replace(/-/g,'')+'.txt',code)).then(e=>bkNote(e||`已下載全部 ${AB.list.length} 份進度 ✓`));return}
+  if(b.id==='bkDl'){const AB=allBk();(canZ?encZ(AB).catch(()=>enc(AB)):Promise.resolve(enc(AB))).then(code=>dlSave('LittleSteps-backup-'+todayS().replace(/-/g,'')+'.txt',code)).then(e=>bkNote(e||`已下載全部 ${AB.list.length} 份進度 ✓`));return}
   if(b.id==='bkUp'){$('bkFile').click();return}
   if(b.id==='acctOut'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定登出？再按一次';return}logout();return}
   if(b.id==='bkCopy'){const AB=allBk();(canZ?encZ(AB).catch(()=>enc(AB)):Promise.resolve(enc(AB))).then(code=>{$('bkArea').innerHTML='<textarea id="bkOut" readonly style="width:100%;margin-top:12px;font-size:13px"></textarea><p class="msg" id="bkMsg"></p>';$('bkOut').value=code;$('bkOut').select();
