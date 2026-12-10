@@ -272,6 +272,49 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 #gMsg{min-height:1.2em;margin:0;font-size:14px;color:var(--tom);text-align:center}
 html.gated body{overflow:hidden}
 .acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+
+/* ---- 分頁版面 ---- */
+[data-pg]{display:none}
+html[data-tab=today] [data-pg=today],html[data-tab=books] [data-pg=books],html[data-tab=log] [data-pg=log]{display:block}
+.wrap>[data-pg]{margin-bottom:16px}
+.jump{display:none!important}
+html:not([data-tab=today]) .stats{display:none}
+header.band{padding-top:14px;padding-bottom:58px}
+header.band h1{font-size:24px;letter-spacing:.01em}
+header.band .sub{margin:2px 0 0;font-size:14px}
+header.band .top{gap:12px}
+.pf{margin-top:10px}
+main{margin-top:-40px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:990;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;color:var(--mute);font-size:12px;font-weight:700;-webkit-tap-highlight-color:transparent}
+#tabbar svg{width:24px;height:24px}
+#tabbar button[aria-current=page]{color:var(--cob2);background:color-mix(in srgb,var(--cob) 12%,transparent)}
+html.gated #tabbar{display:none}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+#todaybox .ck{margin-bottom:0}
+/* ---- 淡色 ---- */
+.go{background:color-mix(in srgb,var(--cob) 62%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--cob) 40%,#fff)}
+.go:active{box-shadow:0 1px 0 color-mix(in srgb,var(--cob) 40%,#fff)}
+.go.done{background:color-mix(in srgb,var(--ok) 60%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--ok) 40%,#fff)}
+.stat.hot{background:color-mix(in srgb,var(--sun) 40%,#fff);color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--sun) 45%,#fff);transform:none}
+.day.on{background:color-mix(in srgb,var(--sun) 38%,#fff);color:var(--ink);box-shadow:none}
+.badge{background:color-mix(in srgb,var(--sun) 40%,#fff);box-shadow:none}
+.full{background:color-mix(in srgb,var(--c) 42%,#fff);color:var(--ink);box-shadow:none;border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.full::after{color:color-mix(in srgb,var(--c) 70%,#000);text-shadow:none}
+.part{background:color-mix(in srgb,var(--c) 12%,var(--card));box-shadow:none}
+.mode[aria-pressed=true],.chip.sure{background:color-mix(in srgb,var(--cob) 62%,#fff)}
+.shbar button[aria-pressed="true"],.tagc button[aria-pressed="true"]{background:color-mix(in srgb,var(--cob) 55%,#fff);border-color:transparent}
+.acts[hidden]{display:none}
+.pf button[aria-pressed=true]{background:color-mix(in srgb,var(--cob) 55%,#fff)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+.tile.full{background:color-mix(in srgb,var(--c) 40%,#fff);color:var(--ink);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:none}
+.tile.full::after{color:color-mix(in srgb,var(--c) 75%,#000);text-shadow:none}
+.tabs button[aria-selected=true]{background:color-mix(in srgb,var(--cob) 22%,#fff);color:var(--cob2);box-shadow:none}
+.day.sel{background:color-mix(in srgb,var(--cob) 55%,#fff);box-shadow:none}
+.cv.gen{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 48%,#fff));color:color-mix(in srgb,var(--c) 45%,#1d2040)}
+.cv.gen b{text-shadow:none}
+.cv.gen::before{background:rgb(255 255 255/.8);box-shadow:0 6px 0 rgb(255 255 255/.6)}
+.bk.set .cv{box-shadow:inset 5px 0 0 rgb(0 0 0/.06),5px -5px 0 -1px var(--card),5px -5px 0 0 color-mix(in srgb,var(--c,#7486ec) 35%,#fff),10px -10px 0 -1px var(--card),10px -10px 0 0 color-mix(in srgb,var(--c,#7486ec) 22%,#fff),0 4px 10px rgb(60 50 120/.1)}
 </style>
 </head>
 <body>
@@ -290,31 +333,25 @@ html.gated body{overflow:hidden}
 <div class="gl"><button type="button" id="gUp">註冊新帳號</button><button type="button" id="gFg">忘記密碼</button><button type="button" id="gBack" hidden>← 返回登入</button></div>
 </div></form>
 <div id="impBox" hidden style="position:fixed;left:12px;right:12px;bottom:16px;z-index:998;background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh);border:1px solid var(--line)"><p id="impTxt" style="margin:0 0 10px"></p><div class="row2"><button id="impGo" class="go">搬進來</button><button id="impNo">不用</button></div></div>
+<nav id="tabbar" aria-label="分頁"><button data-tabgo="today" aria-label="今天"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>今天</span></button><button data-tabgo="books" aria-label="書櫃"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.6-1 3 14.6-3.6 1z"/></svg><span>書櫃</span></button><button data-tabgo="log" aria-label="紀錄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>紀錄</span></button><button data-tabgo="set" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>設定</span></button></nav>
 <div id="toast" hidden role="status"><span id="toastT"></span><button id="toastU">撤回</button></div>
 <main class="band" style="padding-top:0"><div class="wrap">
-  <section class="card" id="achievements" aria-label="今日打卡與成就">
+  <section class="card" id="todaybox" data-pg="today" aria-label="今日打卡">
     <div class="ck">
       <button class="go" id="checkBtn">今天打卡</button>
       <input id="noteIn" placeholder="今天做了什麼？（選填）" maxlength="120">
     </div>
-    <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M9 16h6v4H9z"/></svg></span><div><h2><button id="achFold" class="aname" aria-expanded="true">成就<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
-    <div id="achs"></div>
-    <div class="foot"><button id="addAch" class="add">＋ 新增成就</button><span class="save" id="saveSt" aria-live="polite"></span></div>
   </section>
-
-  <section class="card" id="stickers" aria-label="成就貼紙冊">
-    <div class="sh"><span class="ic" style="--ic:#ec6fa0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-6 7H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v5"/><path d="m10 7 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L7 9.3 9 9z"/></svg></span><div><h2><button id="stkFold" class="aname" aria-expanded="true">成就貼紙冊<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
-    <div id="stk"></div>
-  </section>
-
-  <section class="card" id="cards" aria-label="教材打卡">
+  <section class="card" id="cards" data-pg="today" aria-label="教材打卡">
     <div class="sh"><span class="ic" style="--ic:var(--cob)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="m15 17.5 2 2 4-4"/></svg></span><div><h2>教材打卡</h2></div></div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div id="coll"></div>
   </section>
-
-
-  <section class="card" id="calendar" aria-label="打卡月曆">
+  <section class="card" id="books" data-pg="books" aria-label="書櫃">
+    <div class="sh"><span class="ic" style="--ic:#8a6fd6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.6-1 3 14.6-3.6 1z"/></svg></span><div><h2>書櫃</h2></div></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+  <section class="card" id="calendar" data-pg="log" aria-label="打卡月曆">
     <div class="calbox">
       <div>
         <div class="calh"><button id="prevM" aria-label="上個月">‹</button><h2 id="monT" style="margin:0"></h2><span style="display:flex;gap:6px;align-items:center"><button id="toToday" style="width:auto;padding:0 12px;font-size:14px;border-radius:999px">今天</button><button id="nextM" aria-label="下個月">›</button></span></div>
@@ -324,10 +361,24 @@ html.gated body{overflow:hidden}
       <div class="det" id="dayDet" aria-live="polite"></div>
     </div>
   </section>
-  <section class="card" id="books" aria-label="書櫃">
-    <div class="sh"><span class="ic" style="--ic:#8a6fd6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.6-1 3 14.6-3.6 1z"/></svg></span><div><h2>書櫃</h2></div></div>
-    <div class="shelf" id="shelf"></div>
+  <section class="card" id="achievements" data-pg="log" aria-label="成就">
+    <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M9 16h6v4H9z"/></svg></span><div><h2><button id="achFold" class="aname" aria-expanded="true">成就<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
+    <div id="achs"></div>
+    <div class="foot"><button id="addAch" class="add">＋ 新增成就</button><span class="save" id="saveSt" aria-live="polite"></span></div>
   </section>
+  <section class="card" id="stickers" data-pg="log" aria-label="成就貼紙冊">
+    <div class="sh"><span class="ic" style="--ic:#ec6fa0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-6 7H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v5"/><path d="m10 7 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L7 9.3 9 9z"/></svg></span><div><h2><button id="stkFold" class="aname" aria-expanded="true">成就貼紙冊<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
+    <div id="stk"></div>
+  </section>
+  
+
+  
+
+  
+
+
+  
+  
   <dialog class="sheet" id="bookDlg" aria-label="書本">
     <div class="sh"><span class="ic" style="--ic:#8a6fd6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.6-1 3 14.6-3.6 1z"/></svg></span><div><h2 id="bookH">新增書本</h2></div><button id="bookX" class="bkx" aria-label="關閉">✕</button></div>
     <div id="bookBody"></div><input type="file" id="bookFile" accept="image/*" hidden>
@@ -456,7 +507,7 @@ function renderAchs(){
       <div class="ih"><h3><button class="aname" data-rule="${a.id}" aria-expanded="${ruleOpen.has(a.id)}">${esc(a.name)}<span class="chev" aria-hidden="true">▾</span></button>${r.doneDate?`<span class="badge">${esc(md(r.doneDate))} 達成！</span>`:''}</h3><span class="amt num"><b>${r.done}</b> / ${r.total} ${esc(r.unit)}</span></div>
       <p class="rule"${ruleOpen.has(a.id)?'':' hidden'}>${esc(scopeName(a))}，每${esc(r.unit||'項')}${a.mode==='days'?'累計打卡':'打卡'} ${a.n} ${a.mode==='days'?'天':'次'}・從 ${esc(a.start.replace(/-/g,'/'))} 起算</p>
       ${barHTML(a.name,p,a.color,a.style)}
-      <div class="acts"><button data-see="${a.id}">在下方看進度</button><button class="ed" data-edit="${a.id}" aria-expanded="${editing===a.id}">編輯</button></div>${ed}</div>`;
+      <div class="acts"${ruleOpen.has(a.id)||editing===a.id?'':' hidden'}><button data-see="${a.id}">看進度</button><button class="ed" data-edit="${a.id}" aria-expanded="${editing===a.id}">編輯</button></div>${ed}</div>`;
   });
   const act=S.achievements.map((a,i)=>a.todo||a.won?'':H[i]).join(''),td=S.achievements.map((a,i)=>a.todo?H[i]:'').join('');
   $('achs').innerHTML=act+(td?`<h3 class="todoh">待辦成就</h3>${td}`:'');
@@ -675,10 +726,10 @@ const parseTags=v=>[...new Set(String(v||'').split(/[,，、;；\s]+/).map(t=>t.
 function renderBooks(){const el=$('shelf');if(!el)return;
   const RC={},TD={},t0=todayS();for(const e of S.blog||[]){RC[e.b]=(RC[e.b]||0)+1;if(e.d===t0)TD[e.b]=1}
   const tile=x=>`<button class="bk" data-book="${esc(x.id)}">${cvHtml(x).replace(/<\/span>$/,RC[x.id]?`<i class="rc${TD[x.id]?' td':''}">${RC[x.id]}</i></span>`:'</span>')}<span class="bt">${esc(x.title)}</span>${x.author?`<span class="ba">${esc(x.author)}</span>`:''}</button>`;
-  const addT=`<button class="bk new" id="bookAdd" aria-label="新增書本"><span class="cv">＋</span><span class="bt" style="color:var(--mute);font-weight:600">新增書本</span></button><button class="bk new" id="bookBulk" aria-label="一次加很多本"><span class="cv">＋＋</span><span class="bt" style="color:var(--mute);font-weight:600">一次加很多本</span></button>`;
+  const addT=`<div class="shauto"><button id="bookAdd">＋ 新增書本</button><button id="bookBulk">＋ 一次加很多本</button></div>`;
   const all=S.books||[];
   if(shelfSet!==null){const L=all.filter(b=>(b.set||'').trim()===shelfSet);if(!L.length)shelfSet=null;else{
-    const nc=L.filter(b=>!b.cover).length;el.innerHTML=`<div class="shbar"><button id="setBack">← 書櫃</button><span class="sn">${esc(shelfSet)}</span><span class="sc">${L.length} 本</span><button id="setRen">改名</button></div>`+(autoCv?`<div class="shauto">配封面中 ${autoCv.done}/${autoCv.total}…<button id="cvAutoStop">停止</button></div>`:nc?`<div class="shauto"><button id="cvAuto">自動配封面（${nc} 本沒有封面）</button></div>`:'')+L.map(tile).join('')+addT;return}}
+    const nc=L.filter(b=>!b.cover).length;el.innerHTML=`<div class="shbar"><button id="setBack">← 書櫃</button><span class="sn">${esc(shelfSet)}</span><span class="sc">${L.length} 本</span><button id="setRen">改名</button></div>`+addT+(autoCv?`<div class="shauto">配封面中 ${autoCv.done}/${autoCv.total}…<button id="cvAutoStop">停止</button></div>`:nc?`<div class="shauto"><button id="cvAuto">自動配封面（${nc} 本沒有封面）</button></div>`:'')+L.map(tile).join('');return}}
   const T=bkTags();if(shelfF&&!T.includes(shelfF))shelfF='';
   const LR={};for(const e of S.blog||[])if(!LR[e.b]||e.d>LR[e.b])LR[e.b]=e.d;
   const tool=all.length?`<div class="shtool"><input id="shQ" type="search" placeholder="找書" value="${esc(shelfQ)}"><select id="shSort" aria-label="排序">${[['new','最新加入'],['read','最近讀過'],['most','讀最多次'],['name','書名']].map(([k,v])=>`<option value="${k}"${k===shelfSort?' selected':''}>${v}</option>`).join('')}</select></div>`:'';
@@ -696,7 +747,7 @@ function renderBooks(){const el=$('shelf');if(!el)return;
     const M=all.filter(b=>(b.set||'').trim()===st&&(!shelfF||(b.tags||[]).includes(shelfF))),cvb=M.find(b=>b.cover)||{title:st,color:M[0].color,cover:''};
     const rc=M.reduce((n,b)=>n+(RC[b.id]||0),0),td=M.some(b=>TD[b.id]);
     out.push(`<button class="bk set" data-bset="${esc(st)}" style="--c:${esc(cvb.color||BKC[0])}">${cvHtml(cvb.cover?cvb:{title:st,color:cvb.color,cover:''}).replace(/<\/span>$/,rc?`<i class="rc${td?' td':''}">${rc}</i></span>`:'</span>')}<span class="bt">${esc(st)}</span><span class="ba">${M.length} 本</span></button>`)}
-  el.innerHTML=tool+auto+bar+(out.length?out.join(''):(q?'<p class="msg" style="grid-column:1/-1">找不到</p>':''))+(shelfF||q?'':addT)}
+  el.innerHTML=tool+(shelfF||q?'':addT)+auto+bar+(out.length?out.join(''):(q?'<p class="msg" style="grid-column:1/-1">找不到</p>':''))}
 function renderBookDlg(){const x=bkEd;if(!x)return;$('bookH').textContent=x.id?'編輯書本':'新增書本';
   $('bookBody').innerHTML=`<div class="bkf"><div><button class="cvb" id="bookCv" aria-label="選擇封面照片">${cvHtml(x)}</button><div class="row2" style="margin-top:8px;flex-direction:column;gap:6px"><button id="bookPic" style="font-size:14px;padding:0 8px">${x.cover?'換封面':'封面照片'}</button>${x.cover?`<label class="cvz">放大<input type="range" id="cvZ" min="1" max="3" step="0.05" value="${x.cz||1}"></label>`:''}<button id="cvFind" style="font-size:14px;padding:0 8px">找封面</button>${x.cover?'<button id="bookPicX" style="font-size:14px;padding:0 8px">移除照片</button>':''}</div></div>
   <div><label>書名<input id="bookTi" maxlength="80"></label><label>作者<input id="bookAu" maxlength="60"></label><label>套書<input id="bookSet" maxlength="60" list="setList"></label><datalist id="setList">${bkSets().map(t=>`<option value="${esc(t)}">`).join('')}</datalist><label>標籤<input id="bookTg" maxlength="120" placeholder="例如 繪本、睡前"></label>${bkTags().length?`<div class="tagc">${bkTags().map(t=>`<button data-tgt="${esc(t)}" aria-pressed="${(x.tags||[]).includes(t)}">${esc(t)}</button>`).join('')}</div>`:''}${x.cover?'':`<div class="bkc">${BKC.map(c=>`<button data-bkc="${c}" style="--c:${c}" aria-label="顏色" aria-pressed="${c===x.color}"></button>`).join('')}</div>`}</div></div>
@@ -841,6 +892,9 @@ function setA(a,f,v){
   change();
 }
 
+function setTab(t){if(t==='set'){$('backup').showModal();return}document.documentElement.dataset.tab=t;try{localStorage.setItem('dwe-tab',t)}catch(e){}document.querySelectorAll('#tabbar [data-tabgo]').forEach(b=>b.toggleAttribute('aria-current',false)||b.dataset.tabgo===t&&b.setAttribute('aria-current','page'));scrollTo(0,0)}
+$('tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tabgo]');if(b)setTab(b.dataset.tabgo)});
+{let t='today';try{t=localStorage.getItem('dwe-tab')||'today'}catch(e){}if(!['today','books','log'].includes(t))t='today';document.documentElement.dataset.tab=t;const b=document.querySelector(`#tabbar [data-tabgo="${t}"]`);if(b)b.setAttribute('aria-current','page')}
 {const d=$('backup');$('bkOpen').addEventListener('click',e=>{e.preventDefault();d.showModal()});$('bkClose').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 var dayTxt='',calAll=false;try{calAll=localStorage.getItem('dwe-cal-all')==='1'}catch(e){}
 function cpyIco(done){return done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'}
@@ -898,7 +952,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='achFold'){achFolded=!achFolded;try{localStorage.setItem('dwe-ach-fold',achFolded?'1':'0')}catch(e){}applyFold();return}
   if(d.stk){stkSel=stkSel===d.stk?null:d.stk;renderStk();return}
   if(d.rule){const id=d.rule;if(ruleOpen.has(id))ruleOpen.delete(id);else ruleOpen.add(id);renderAchs();return}
-  if(d.see){const a=S.achievements.find(x=>x.id===d.see);if(a){tab=a.c;lens[a.c]=a.id;uiSave();renderTabs();renderColl();$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}return}
+  if(d.see){const a=S.achievements.find(x=>x.id===d.see);if(a){setTab('today');tab=a.c;lens[a.c]=a.id;uiSave();renderTabs();renderColl();$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(d.gadd&&c){c.groups.push({id:'g'+uid(),name:'第'+(c.groups.length+1)+'組',count:10,names:[]});change();return}
   if(d.gdel&&c){const i=+d.gdel;if(b.dataset.sure){c.groups.splice(i,1);change()}else{b.dataset.sure=1;b.textContent='確定刪除？再按一次'}return}
   if(d.cdel&&c){if(b.dataset.sure){S.collections=S.collections.filter(x=>x.id!==c.id);editing=null;tab=S.collections[0]&&S.collections[0].id;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${c.name}」？再按一次`}return}
