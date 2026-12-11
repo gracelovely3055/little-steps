@@ -424,7 +424,7 @@ html.gated #tabbar{display:none}
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-36</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-37</p>
   </div></dialog>
 </div></main>
 <script>
@@ -598,7 +598,7 @@ const visC=()=>S.collections.filter(c=>!c.arch);
 function renderTabs(){
   {const v=visC();if(!v.some(c=>c.id===tab))tab=v[0]?v[0].id:null}
   $('tabs').innerHTML=visC().map(c=>`<button role="tab" data-tab="${c.id}" aria-selected="${c.id===tab}">${esc(c.name)}</button>`).join('');
-  {let o=false;try{o=isOwner()}catch(e){}document.documentElement.classList.toggle('tpill',o);if(o){const el=$('tabs'),b=el.querySelector('[aria-selected=true]');if(b){const l=b.offsetLeft-12;if(l<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth)el.scrollLeft=Math.max(0,l)}}}
+  {const o=true;document.documentElement.classList.toggle('tpill',o);if(o){const el=$('tabs'),b=el.querySelector('[aria-selected=true]');if(b){const l=b.offsetLeft-12;if(l<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth)el.scrollLeft=Math.max(0,l)}}}
 }
 function itemDet(c,k){
   if(!k)return'';const[gid,i]=k.split(':');const g=c.groups.find(x=>x.id===gid);if(!g||+i>g.count)return'';
