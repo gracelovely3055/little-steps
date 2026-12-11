@@ -450,6 +450,20 @@ if(!Array.isArray(SHB)){const Xs=[S];for(const p of PR.list)if(p.id!==PR.cur)try
   SHB=mergeBooks(Xs);try{localStorage.setItem(BK,JSON.stringify(SHB));for(const X of Xs.slice(1)){const id=X.__id;delete X.__id;localStorage.setItem(lsKey(id),JSON.stringify(X))}localStorage.setItem(LS,JSON.stringify(stripB(S)))}catch(e){}}
 else if(S.books&&S.books!==SHB){mergeBooks([S],SHB)}
 S.books=SHB;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function unionColls(Xs){let M=null;for(const X of Xs){if(!X||!Array.isArray(X.collections))continue;if(!M){M=clone(X.collections);continue}
+  for(const c of X.collections){const m=M.find(y=>y.id===c.id);if(!m){M.push(clone(c));continue}m.groups=m.groups||[];
+    for(const g of c.groups||[]){const h=m.groups.find(y=>y.id===g.id);if(!h){m.groups.push(clone(g));continue}
+      if((g.count||0)>(h.count||0))h.count=g.count;if(Array.isArray(g.names)&&g.names.length){h.names=h.names||[];g.names.forEach((n,i)=>{if(n&&!h.names[i])h.names[i]=n})}}}}
+  return M}
+function shareColls(Xs){const M=unionColls(Xs);if(M)for(const X of Xs)if(X&&Array.isArray(X.collections))X.collections=clone(M);return M}
+let collSig='';
+function pushColls(){const sig=JSON.stringify(S.collections);if(sig===collSig)return;collSig=sig;for(const p of PR.list){if(p.id===PR.cur)continue;try{const k=lsKey(p.id),X=JSON.parse(localStorage.getItem(k)||'null');if(X&&Array.isArray(X.collections)&&JSON.stringify(X.collections)!==sig){X.collections=JSON.parse(sig);localStorage.setItem(k,JSON.stringify(X))}}catch(e){}}}
+{const Xs=[S];for(const p of PR.list)if(p.id!==PR.cur)try{const X=JSON.parse(localStorage.getItem(lsKey(p.id))||'null');if(X&&Array.isArray(X.collections)){X.__id=p.id;Xs.push(X)}}catch(e){}
+  if(Xs.length>1){const before=Xs.map(X=>JSON.stringify(X.collections));shareColls(Xs);
+    Xs.forEach((X,i)=>{if(i&&JSON.stringify(X.collections)!==before[i])try{const id=X.__id;delete X.__id;localStorage.setItem(lsKey(id),JSON.stringify(X))}catch(e){}});
+    if(JSON.stringify(S.collections)!==before[0])try{localStorage.setItem(LS,JSON.stringify(stripB(S)))}catch(e){}}
+  collSig=JSON.stringify(S.collections)}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=c=>JSON.parse(decodeURIComponent(escape(atob(c.replace(/\s+/g,'')))));
 const canZ=typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined';
@@ -460,7 +474,7 @@ const bkNote=t=>{$('bkArea').innerHTML='<p class="msg" id="bkMsg"></p>';$('bkMsg
 const bkRestoreUI=()=>{$('bkArea').innerHTML='<textarea id="bkIn" placeholder="貼上備份碼" style="width:100%;margin-top:12px;font-size:13px"></textarea><div class="row2" style="margin-top:8px"><button id="bkGo" class="go">還原</button></div><p class="msg" id="bkMsg"></p>'};
 document.addEventListener('change',ev=>{if(ev.target.id!=='bkFile')return;const f=ev.target.files&&ev.target.files[0];if(!f)return;f.text().then(t=>{ev.target.value='';bkRestoreUI();$('bkIn').value=t.trim();$('bkMsg').textContent='已讀取備份檔 ✓'}).catch(()=>{ev.target.value='';bkNote('讀不到這個檔案')})});
 function allBk(){const data={};for(const p of PR.list){let o=null;if(p.id===PR.cur)o=stripB(S);else try{o=JSON.parse(localStorage.getItem(lsKey(p.id))||'null')}catch(e){}if(o&&Array.isArray(o.collections))data[p.id]=o}return{dweMulti:1,cur:PR.cur,list:PR.list.filter(p=>data[p.id]),data,books:S.books||SHB||[]}}
-function putAll(o,L){dirty=false;clearTimeout(timer);{const Xs=L.map(p=>o.data[p.id]);SHB=mergeBooks(Xs,Array.isArray(o.books)?JSON.parse(JSON.stringify(o.books)):[]);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}for(const p of PR.list)try{localStorage.removeItem(lsKey(p.id))}catch(e){}for(const p of L)try{localStorage.setItem(lsKey(p.id),JSON.stringify(o.data[p.id]))}catch(e){}PR={cur:L.some(p=>p.id===o.cur)?o.cur:L[0].id,list:L.map(p=>({id:p.id,name:p.name||'我的進度'}))};prSave();noSave=true;loadPf(PR.cur)}
+function putAll(o,L){dirty=false;clearTimeout(timer);{const Xs=L.map(p=>o.data[p.id]);shareColls(Xs);SHB=mergeBooks(Xs,Array.isArray(o.books)?JSON.parse(JSON.stringify(o.books)):[]);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}for(const p of PR.list)try{localStorage.removeItem(lsKey(p.id))}catch(e){}for(const p of L)try{localStorage.setItem(lsKey(p.id),JSON.stringify(o.data[p.id]))}catch(e){}PR={cur:L.some(p=>p.id===o.cur)?o.cur:L[0].id,list:L.map(p=>({id:p.id,name:p.name||'我的進度'}))};prSave();noSave=true;loadPf(PR.cur)}
 let ss={};try{ss=JSON.parse(sessionStorage.getItem('dwe-ui')||'{}')}catch(e){}
 let view=ss.view?new Date(ss.view[0],ss.view[1],1):new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let editing=ss.editing||null,tab=ss.tab||(S.collections[0]&&S.collections[0].id),lens=ss.lens||{},rmMode=false,ruleOpen=new Set(),pick=new Set(),lastK=null,ckDate=todayS(),msg='',selDay=ss.sel&&ss.sel<=todayS()?ss.sel:todayS();
@@ -932,11 +946,11 @@ function renderPf(){const el=$('pf');if(!el)return;
   const bn=$('pfRen');if(bn){const p=PR.list.find(x=>x.id===PR.cur);if(document.activeElement!==bn)bn.value=p?p.name:''}
   const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2;delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
 let noSave=false;
-function loadPf(id){if(noSave)noSave=false;else{if(PR.list.some(p=>p.id===PR.cur))dirty=true;save()}PR.cur=id;prSave();LS=lsKey(id);let st=null;try{st=localStorage.getItem(LS)}catch(e){}
-  let o=null;try{o=st&&JSON.parse(st)}catch(e){}if(!o||!Array.isArray(o.collections)){o=freshS();try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
-  o.items=o.items||[];o.days=o.days||{};o.log=o.log||[];o.achievements=o.achievements||[];o.clog=o.clog||[];if(o.books){mergeBooks([o],SHB);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}S=fixFFW(o);S.books=SHB;
+function loadPf(id){const prevC=S&&S.collections;if(noSave)noSave=false;else{if(PR.list.some(p=>p.id===PR.cur))dirty=true;save()}PR.cur=id;prSave();LS=lsKey(id);let st=null;try{st=localStorage.getItem(LS)}catch(e){}
+  let o=null;try{o=st&&JSON.parse(st)}catch(e){}if(!o||!Array.isArray(o.collections)){o=freshS();if(Array.isArray(prevC)&&prevC.length)o.collections=clone(prevC);try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+  o.items=o.items||[];o.days=o.days||{};o.log=o.log||[];o.achievements=o.achievements||[];o.clog=o.clog||[];if(o.books){mergeBooks([o],SHB);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}S=fixFFW(o);S.books=SHB;collSig=JSON.stringify(S.collections);
   pick.clear();lastK=null;editing=null;stkSel=null;tab=S.collections[0]&&S.collections[0].id;render();setSt('')}
-function save(){if(!dirty)return;dirty=false;uiSave();try{SHB=S.books||(S.books=[]);localStorage.setItem(BK,JSON.stringify(SHB));localStorage.setItem(LS,JSON.stringify(stripB(S)));lsOk=true;setSt('已存在這台裝置 ✓');cloudQ()}catch(e){lsOk=false;setSt('這個瀏覽器無法儲存，請用備份碼保存')}}
+function save(){if(!dirty)return;dirty=false;uiSave();try{SHB=S.books||(S.books=[]);localStorage.setItem(BK,JSON.stringify(SHB));localStorage.setItem(LS,JSON.stringify(stripB(S)));pushColls();lsOk=true;setSt('已存在這台裝置 ✓');cloudQ()}catch(e){lsOk=false;setSt('這個瀏覽器無法儲存，請用備份碼保存')}}
 function setA(a,f,v){
   if(f==='n'){v=parseInt(v,10);if(!(v>=1))return;a.n=v}
   else if(f==='name')a.name=v.trim()||'未命名成就';
@@ -999,7 +1013,7 @@ document.addEventListener('click',ev=>{
     try{localStorage.removeItem(LS)}catch(e){}dirty=false;PR.list=PR.list.filter(x=>x.id!==PR.cur);loadPf(PR.list[0].id);return}
   if(b.id==='bkCancel'){rsReset();return}
   if(b.id==='bkReset'){const p=PR.list.find(x=>x.id===PR.cur);if(!rsStep(b,p?`「${p.name}」`:''))return;
-    {const bk=S.books;S=freshS();if(bk)S.books=bk}pick.clear();lastK=null;editing=null;stkSel=null;tab=S.collections[0]&&S.collections[0].id;change();rsReset();$('bkArea').innerHTML='<p class="msg">已重置紀錄 ✓</p>';return}
+    {const bk=S.books,cs=S.collections;S=freshS();if(bk)S.books=bk;if(cs)S.collections=cs}pick.clear();lastK=null;editing=null;stkSel=null;tab=S.collections[0]&&S.collections[0].id;change();rsReset();$('bkArea').innerHTML='<p class="msg">已重置紀錄 ✓</p>';return}
   if(b.id==='pkHist'){histK=histK===lastK?null:lastK;renderPick();return}
   if(d.irmx){irm=null;renderPick();return}
   if(d.irm&&c&&lastK){const t=lastK+'|'+d.irm;if(irm!==t){irm=t;renderPick();return}irm=null;cRemoveOn(c,lastK,d.irm);return}
