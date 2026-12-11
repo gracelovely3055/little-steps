@@ -645,7 +645,7 @@ function daySum(X,s){const rows=[],tl=[];
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean);
     tl.push(`${c.name} ${order.length} ${c.unit}`,...byT);rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byT.map(esc).join('<br>')}</li>`)}
-  {const T=(X.log||[]).filter(e=>e.d===s&&e.tag&&(!calF||calF==='t:'+e.tag));for(const e of T){tl.push(`🏷 ${e.tag}${e.note?'：'+e.note:''}`);rows.push(`<li><span class="dtag" style="margin:0">${esc(e.tag)}</span> ${esc(e.note||'')}</li>`)}}
+  {const T=(X.log||[]).filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&X.days[s]&&X.days[s].note)T.unshift({note:X.days[s].note});for(const e of T){tl.push(`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</li>`)}}
   if(cfBook()){const bt=bookSum(X,s);if(bt.length){tl.push(`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   return{rows,tl}}
 function renderDayAll(){
@@ -654,8 +654,8 @@ function renderDayAll(){
   let h=`<h3 class="dh">${m} 月 ${d} 日（${wk}）${any?`<button id="dayCopy" class="cpy" aria-label="複製打卡資料" title="複製">${cpyIco()}</button>`:''}</h3>`;const tl=[`${m}/${d}（${wk}）`];
   let shown=0;for(const p of PL){const on=!!p.X.days[s],nt=on&&p.X.days[s].note?p.X.days[s].note:'',r=daySum(p.X,s);
     if(calF){if(!r.rows.length)continue;shown++;h+=`<h4 class="pfh"><i style="background:${pfCol(p)}"></i>${esc(p.name)}</h4><ul style="margin:4px 0 0">${r.rows.join('')}</ul>`;tl.push('',`【${p.name}】`,...r.tl);continue}
-    h+=`<h4 class="pfh"><i style="background:${pfCol(p)}"></i>${esc(p.name)}<span>${on?'★ 已打卡':'未打卡'}${nt?'：'+esc(nt):''}</span></h4>`+(r.rows.length?`<ul style="margin:4px 0 0">${r.rows.join('')}</ul>`:'');
-    tl.push('',`【${p.name}】${on?'★ 已打卡':'未打卡'}${nt?'：'+nt:''}`,...r.tl)}
+    h+=`<h4 class="pfh"><i style="background:${pfCol(p)}"></i>${esc(p.name)}<span>${on?'★ 已打卡':'未打卡'}</span></h4>`+(r.rows.length?`<ul style="margin:4px 0 0">${r.rows.join('')}</ul>`:'');
+    tl.push('',`【${p.name}】${on?'★ 已打卡':'未打卡'}`,...r.tl)}
   if(calF&&!shown)h+=`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':esc(calF.slice(2))+' '}紀錄。</p>`;
   dayTxt=tl.join('\n');$('dayDet').innerHTML=h;
 }
@@ -663,15 +663,15 @@ function renderDay(){
   if(calAllOn())return renderDayAll();
   const s=selDay,on=!!S.days[s],[y,m,d]=s.split('-').map(Number);
   const wk='日一二三四五六'[new Date(y,m-1,d).getDay()];
-  let h=`<h3 class="dh">${m} 月 ${d} 日（${wk}）${on||S.clog.some(e=>e.d===s)?`<button id="dayCopy" class="cpy" aria-label="複製打卡資料" title="複製">${cpyIco()}</button>`:''}</h3>${calF?'':`<p style="margin:0"><span class="st">${on?'★ 已打卡':'未打卡'}</span>${on&&S.days[s].note?'：'+esc(S.days[s].note):''}</p>`}`;
-  const rows=[],tl=[`${m}/${d}（${wk}）${on?'★ 已打卡':'未打卡'}${on&&S.days[s].note?'：'+S.days[s].note:''}`];
+  let h=`<h3 class="dh">${m} 月 ${d} 日（${wk}）${on||S.clog.some(e=>e.d===s)?`<button id="dayCopy" class="cpy" aria-label="複製打卡資料" title="複製">${cpyIco()}</button>`:''}</h3>${calF?'':`<p style="margin:0"><span class="st">${on?'★ 已打卡':'未打卡'}</span></p>`}`;
+  const rows=[],tl=[`${m}/${d}（${wk}）${on?'★ 已打卡':'未打卡'}`];
   for(const c of S.collections){if(!cfColl(S,c))continue;const cnt={},order=[];for(const e of S.clog)if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
     if(!order.length)continue;
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean),byG=byT.map(esc);
     tl.push('',`${c.name} ${order.length} ${c.unit}`,...byT);
     rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byG.join('<br>')}</li>`)}
-  {const T=S.log.filter(e=>e.d===s&&e.tag&&(!calF||calF==='t:'+e.tag));for(const e of T){tl.push('',`🏷 ${e.tag}${e.note?'：'+e.note:''}`);rows.push(`<li><span class="dtag" style="margin:0">${esc(e.tag)}</span> ${esc(e.note||'')}</li>`)}}
+  {const T=S.log.filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&on&&S.days[s].note)T.unshift({note:S.days[s].note});for(const e of T){tl.push('',`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</li>`)}}
   if(cfBook()){const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   const sums={};if(!calF)for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
   for(const [id,n] of Object.entries(sums)){const it=S.items.find(i=>i.id===id);if(n&&it)tl.push('',`${it.name} ${n>0?'+':''}${fmtN(n)} ${it.unit}`),rows.push(`<li><b>${esc(it?it.name:'（已刪除的項目）')}</b> ${n>0?'+':''}${fmtN(n)} ${esc(it?it.unit:'')}</li>`)}
