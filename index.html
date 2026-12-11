@@ -753,10 +753,11 @@ function award(){let ch=false;for(const a of S.achievements){if(a.todo||a.won)co
   if(streakAward())ch=true;
   if(ch){dirty=true;clearTimeout(timer);timer=setTimeout(save,800)}}
 const STRK=[3,7,14,21,30,50,100,200,365],SCOL=['#ffb3c6','#a0c4ff','#b5e48c','#ffd6a5','#d6b4ff','#9bf6ff','#ffe066','#f0a29e','#c7d4b0'];
-function streakAward(){const t=todayS(),all=Object.keys(S.days).filter(d=>d<=t).sort();S.stks=S.stks||[];const have=new Set(S.stks.map(x=>x.n));let run=0,prev=null,ch=false;
-  for(const d of all){const tt=parse(d);run=(prev&&(tt-prev)/864e5<1.5)?run+1:1;prev=tt;const k=STRK.indexOf(run);if(k<0||have.has(run))continue;have.add(run);
+const STRK_REP='2026-12-11';
+function streakAward(){const t=todayS(),all=Object.keys(S.days).filter(d=>d<=t).sort();S.stks=S.stks||[];const have=new Set(S.stks.map(x=>x.n)),hk=new Set(S.stks.map(x=>x.n+'@'+x.won));let run=0,prev=null,ch=false;
+  for(const d of all){const tt=parse(d);run=(prev&&(tt-prev)/864e5<1.5)?run+1:1;prev=tt;const k=STRK.indexOf(run);if(k<0||hk.has(run+'@'+d)||(have.has(run)&&d<STRK_REP))continue;const id=have.has(run)?'st'+run+'-'+d:'st'+run;have.add(run);hk.add(run+'@'+d);
     const used=new Set(S.achievements.map(x=>x.title).concat(S.stks.map(x=>x.title)).filter(Boolean)),f=MOM.filter(x=>!used.has(x)),P=f.length?f:MOM;
-    S.stks.push({id:'st'+run,n:run,won:d,tier:run>=100?3:run>=30?2:run>=14?1:0,motif:pickMot(d),color:SCOL[k],title:P[Math.floor(Math.random()*P.length)]});stkSel='st'+run;ch=true}
+    S.stks.push({id,n:run,won:d,tier:run>=100?3:run>=30?2:run>=14?1:0,motif:pickMot(d),color:SCOL[k],title:P[Math.floor(Math.random()*P.length)]});stkSel=id;ch=true}
   return ch}
 const DK={bg:'#141833',soft:'#181d3e',line:'#2f3566',cob:'#8c9cff',cob2:'#6474e0',tom:'#f591b8',track:'#111533',h1:'#1c2152',h2:'#2f2462',h3:'#432a63'};
 const THEMES={def:['預設',null,'#7486ec','#ec7aa6'],
