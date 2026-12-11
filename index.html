@@ -306,6 +306,8 @@ html.gated #tabbar{display:none}
 .mode[aria-pressed=true],.chip.sure{background:color-mix(in srgb,var(--cob) 62%,#fff)}
 .shbar button[aria-pressed="true"],.tagc button[aria-pressed="true"]{background:color-mix(in srgb,var(--cob) 55%,#fff);border-color:transparent}
 .acts[hidden]{display:none}
+#tagIn{flex:1 1 100%}
+.dtag{display:inline-block;font-size:12.5px;font-weight:700;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--cob) 16%,#fff);color:var(--cob2);margin-left:6px;vertical-align:1px}
 .fsel{font:inherit;font-size:14px;font-weight:700;padding:6px 28px 6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);width:auto!important;max-width:60%;min-height:0}
 .pf button[aria-pressed=true]{background:color-mix(in srgb,var(--cob) 55%,#fff)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
 .tile.full{background:color-mix(in srgb,var(--c) 40%,#fff);color:var(--ink);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:none}
@@ -341,6 +343,7 @@ html.gated #tabbar{display:none}
     <div class="ck">
       <button class="go" id="checkBtn">今天打卡</button>
       <input id="noteIn" placeholder="今天做了什麼？（選填）" maxlength="120">
+      <input id="tagIn" placeholder="標籤（選填）" maxlength="20" list="tagList" autocomplete="off"><datalist id="tagList"></datalist>
     </div>
   </section>
   <section class="card" id="cards" data-pg="today" aria-label="教材打卡">
@@ -486,7 +489,8 @@ function streaks(){
   for(const s of all){const t=parse(s);run=(prev&&(t-prev)/864e5<1.5)?run+1:1;best=Math.max(best,run);prev=t}
   return{cur,best,total:set.size};
 }
-function renderStats(){
+function dayTags(){const c={};for(const p of pfList())for(const e of (p.X&&p.X.log)||[])if(e.tag)c[e.tag]=(c[e.tag]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a])}
+function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t=>`<option value="${esc(t)}">`).join('')}
   $('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
   const s=streaks();const live=S.achievements.filter(a=>!a.todo),got=live.filter(a=>a.won).length;
   $('stats').innerHTML=[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已達成成就']]
@@ -608,9 +612,9 @@ document.addEventListener('change',e=>{if(e.target.id==='calFs'){calF=e.target.v
 let calF=(()=>{try{return localStorage.getItem('dwe-cal-f')||''}catch(e){return ''}})();
 const cfColl=(X,c)=>calF==='book'?false:!calF||calF==='c:'+c.name;
 const cfBook=()=>!calF||calF==='book';
-function dayHas(X,s){if(!calF)return !!X.days[s];if(calF==='book')return (X.blog||[]).some(e=>e.d===s);const c=(X.collections||[]).find(c=>'c:'+c.name===calF);return !!c&&(X.clog||[]).some(e=>e.c===c.id&&e.d===s)}
+function dayHas(X,s){if(!calF)return !!X.days[s];if(calF.startsWith('t:'))return (X.log||[]).some(e=>e.d===s&&e.tag===calF.slice(2));if(calF==='book')return (X.blog||[]).some(e=>e.d===s);const c=(X.collections||[]).find(c=>'c:'+c.name===calF);return !!c&&(X.clog||[]).some(e=>e.c===c.id&&e.d===s)}
 function renderCalF(){const el=$('calF');if(!el)return;const names=[...new Set((S.collections||[]).map(c=>c.name))];const hasB=(S.books||[]).length||(S.blog||[]).length;
-  const opts=[['','全部'],...(hasB?[['book','共讀']]:[]),...names.map(n=>['c:'+n,n])];if(calF&&!opts.some(o=>o[0]===calF))opts.push([calF,calF==='book'?'共讀':calF.slice(2)]);
+  const opts=[['','全部'],...(hasB?[['book','共讀']]:[]),...names.map(n=>['c:'+n,n]),...dayTags().map(t=>['t:'+t,'🏷 '+t])];if(calF&&!opts.some(o=>o[0]===calF))opts.push([calF,calF==='book'?'共讀':(calF[0]==='t'?'🏷 ':'')+calF.slice(2)]);
   const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();const XS=calAllOn()?pfList().filter(p=>p.X).map(p=>p.X):[S];let dn=0;for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;if(XS.some(X=>dayHas(X,k)))dn++}
   el.innerHTML=`<select id="calFs" aria-label="篩選" class="fsel">${opts.map(([k,v])=>`<option value="${esc(k)}"${k===calF?' selected':''}>${esc(v)}</option>`).join('')}</select>`+(calF?`<span class="sc">這個月 ${dn} 天</span>`:'')}
 function calAllOn(){return calAll&&pfList().length>1}
@@ -641,6 +645,7 @@ function daySum(X,s){const rows=[],tl=[];
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean);
     tl.push(`${c.name} ${order.length} ${c.unit}`,...byT);rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byT.map(esc).join('<br>')}</li>`)}
+  {const T=(X.log||[]).filter(e=>e.d===s&&e.tag&&(!calF||calF==='t:'+e.tag));for(const e of T){tl.push(`🏷 ${e.tag}${e.note?'：'+e.note:''}`);rows.push(`<li><span class="dtag" style="margin:0">${esc(e.tag)}</span> ${esc(e.note||'')}</li>`)}}
   if(cfBook()){const bt=bookSum(X,s);if(bt.length){tl.push(`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   return{rows,tl}}
 function renderDayAll(){
@@ -666,16 +671,17 @@ function renderDay(){
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean),byG=byT.map(esc);
     tl.push('',`${c.name} ${order.length} ${c.unit}`,...byT);
     rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byG.join('<br>')}</li>`)}
+  {const T=S.log.filter(e=>e.d===s&&e.tag&&(!calF||calF==='t:'+e.tag));for(const e of T){tl.push('',`🏷 ${e.tag}${e.note?'：'+e.note:''}`);rows.push(`<li><span class="dtag" style="margin:0">${esc(e.tag)}</span> ${esc(e.note||'')}</li>`)}}
   if(cfBook()){const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   const sums={};if(!calF)for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
   for(const [id,n] of Object.entries(sums)){const it=S.items.find(i=>i.id===id);if(n&&it)tl.push('',`${it.name} ${n>0?'+':''}${fmtN(n)} ${it.unit}`),rows.push(`<li><b>${esc(it?it.name:'（已刪除的項目）')}</b> ${n>0?'+':''}${fmtN(n)} ${esc(it?it.unit:'')}</li>`)}
   h+=rows.length?`<ul style="margin-bottom:0">${rows.join('')}</ul>`:`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':calF?esc(calF.slice(2))+' ':'教材打卡'}紀錄。</p>`;
   dayTxt=tl.join('\n');
-  const ents=[...S.clog.filter(e=>e.d===s).map(e=>({...e,src:'c'})),...(S.blog||[]).filter(e=>e.d===s).map(e=>({...e,src:'k'})),...S.log.filter(e=>e.d===s&&!e.item).map(e=>({...e,src:'b'}))].filter(e=>!calF||(calF==='book'?e.src==='k':e.src==='c'&&(coll(e.c)||{}).name===calF.slice(2))).sort((x,y)=>(x.ts||0)-(y.ts||0)||String(x.t).localeCompare(String(y.t)));
+  const ents=[...S.clog.filter(e=>e.d===s).map(e=>({...e,src:'c'})),...(S.blog||[]).filter(e=>e.d===s).map(e=>({...e,src:'k'})),...S.log.filter(e=>e.d===s&&!e.item).map(e=>({...e,src:'b'}))].filter(e=>!calF||(calF==='book'?e.src==='k':calF.startsWith('t:')?e.src==='b'&&e.tag===calF.slice(2):e.src==='c'&&(coll(e.c)||{}).name===calF.slice(2))).sort((x,y)=>(x.ts||0)-(y.ts||0)||String(x.t).localeCompare(String(y.t)));
   if(ents.length)h+=`<h4><button id="logFold" class="aname" aria-expanded="${!logFolded}">打卡紀錄 <span class="num" style="color:var(--mute);font-weight:500">${ents.length}</span><span class="chev" aria-hidden="true">▾</span></button></h4><ul class="log"${logFolded?' hidden':''}>${ents.map(e=>{let what;
     if(e.src==='c'){const c=coll(e.c);what=`${esc(c?c.name:'（已刪除的教材）')} <b class="num">${e.k.length}</b> ${esc(c?c.unit:'項')}：${esc(keysText(c,e.k))}`}
     else if(e.src==='k'){const x=(S.books||[]).find(y=>y.id===e.b);what=`共讀《${esc(x?x.title:'已刪除的書')}》`}
-    else what=`今天打卡${e.note?'：'+esc(e.note):''}`;
+    else what=`今天打卡${e.note?'：'+esc(e.note):''}${e.tag?`<span class="dtag">${esc(e.tag)}</span>`:''}`;
     return `<li><span class="when num">${esc(e.t||'')}</span><span class="what">${what}</span><button class="undo" data-undo="${esc(e.id)}" data-src="${e.src}">撤回</button></li>`}).join('')}</ul>`;
   $('dayDet').innerHTML=h;
 }
@@ -931,7 +937,7 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.id==='dayCopy'){copyTxt(dayTxt,b);return}
   if(b.dataset.calm){calAll=b.dataset.calm==='1';try{localStorage.setItem('dwe-cal-all',calAll?'1':'0')}catch(e){}renderCal();return}const d=b.dataset;const c=coll(tab);
-  if(b.id==='checkBtn'){const t=todayS();const had=!!S.days[t];const nt=$('noteIn').value.trim();checkIn(t,nt);if(!had||nt)S.log.push({id:uid(),d:t,t:now(),ts:Date.now(),note:nt});change();return}
+  if(b.id==='checkBtn'){const t=todayS();const had=!!S.days[t];const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);checkIn(t,nt);if(!had||nt||tg){const e={id:uid(),d:t,t:now(),ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}$('tagIn').value='';change();return}
   if(b.id==='addBtn'){const id='i'+uid();S.items.push({id,name:'新的教材',unit:'本',target:10,cur:0,color:COLORS[S.items.length%COLORS.length],style:'solid',step:1});editing=id;change();return}
   if(b.id==='addAch'){const id='a'+uid();const c0=c||S.collections[0];S.achievements.push({id,name:'成就 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;change();return}
   if(d.astart){const a=S.achievements.find(x=>x.id===d.astart);if(a){delete a.todo;a.start=todayS();if(editing===a.id)editing=null;change()}return}
@@ -1028,7 +1034,7 @@ document.addEventListener('change',ev=>{
   change();
 });
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter')return;const el=ev.target;
-  if(el.id==='noteIn')$('checkBtn').click();else if(el.id==='qIn')$('qGo').click();else if(el.id&&el.id.startsWith('amt-'))addAmt(el.id.slice(4),parseFloat(el.value))});
+  if(el.id==='noteIn'||el.id==='tagIn')$('checkBtn').click();else if(el.id==='qIn')$('qGo').click();else if(el.id&&el.id.startsWith('amt-'))addAmt(el.id.slice(4),parseFloat(el.value))});
 addEventListener('scroll',()=>{clearTimeout(window.__sy);window.__sy=setTimeout(uiSave,200)},{passive:true});
 
 render();
