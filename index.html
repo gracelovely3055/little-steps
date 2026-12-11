@@ -719,10 +719,10 @@ function renderLog(){
 let stkSel=null;
 function renderStk(){
   const el=$('stk');if(!el)return;const L=S.achievements.filter(a=>!a.todo).map(a=>({a,d:a.won}));
-  const got=L.filter(x=>x.d).concat((S.stks||[]).map(x=>({a:Object.assign({name:`連續打卡 ${x.n} 天`,streak:x.n},x),d:x.won}))).sort((x,y)=>x.d.localeCompare(y.d)),rest=L.filter(x=>!x.d).length;
+  const got=L.filter(x=>x.d).concat((S.stks||[]).map(x=>({a:Object.assign({name:`連續打卡 ${x.n} 天`,streak:x.n},x),d:x.won})),(S.bks||[]).map(x=>({a:Object.assign({name:`共讀 ${x.n} 本書`,bookN:x.n},x),d:x.won}))).sort((x,y)=>x.d.localeCompare(y.d)),rest=L.filter(x=>!x.d).length;
   if(stkSel&&!got.some(x=>x.a.id===stkSel))stkSel=null;const sel=got.find(x=>x.a.id===stkSel);
   el.innerHTML=(L.length||got.length?`<div class="stks">${got.map((x,i)=>`<button class="stk mot" style="color:${esc(x.a.color)};--r:${[-6,4,-2,7,-4,3][i%6]}deg" data-stk="${x.a.id}" aria-pressed="${x.a.id===stkSel}" aria-label="${esc(x.a.name)}">${motSvg(x.a)}</button>`).join('')}${'<span class="stk blank" aria-hidden="true"></span>'.repeat(rest)}</div>`:'<p class="empty">還沒有成就。</p>')
-    +(sel?`<div class="stkd" aria-live="polite"><b>${esc(sel.a.name)}</b><dl><dt>條件</dt><dd>${sel.a.streak?`連續打卡 ${sel.a.streak} 天`:`${esc(scopeName(sel.a))}，每${esc((coll(sel.a.c)||{}).unit||'項')}${sel.a.mode==='days'?'累計打卡':'打卡'} ${sel.a.n} ${sel.a.mode==='days'?'天':'次'}・從 ${esc(sel.a.start.replace(/-/g,'/'))} 起算`}</dd><dt>完成日期</dt><dd>${esc(sel.d.replace(/-/g,'/'))}</dd><dt>獲得稱號</dt><dd class="ttl">${sel.a.tier!=null&&TIERS[sel.a.tier]?`<span class="tier" style="background:${TIERS[sel.a.tier].c}">${TIERS[sel.a.tier].k}</span>`:''}${esc(sel.a.title||'')}</dd></dl></div>`:'');
+    +(sel?`<div class="stkd" aria-live="polite"><b>${esc(sel.a.name)}</b><dl><dt>條件</dt><dd>${sel.a.streak?`連續打卡 ${sel.a.streak} 天`:sel.a.bookN?`累計共讀 ${sel.a.bookN} 本不同的書`:`${esc(scopeName(sel.a))}，每${esc((coll(sel.a.c)||{}).unit||'項')}${sel.a.mode==='days'?'累計打卡':'打卡'} ${sel.a.n} ${sel.a.mode==='days'?'天':'次'}・從 ${esc(sel.a.start.replace(/-/g,'/'))} 起算`}</dd><dt>完成日期</dt><dd>${esc(sel.d.replace(/-/g,'/'))}</dd><dt>獲得稱號</dt><dd class="ttl">${sel.a.tier!=null&&TIERS[sel.a.tier]?`<span class="tier" style="background:${TIERS[sel.a.tier].c}">${TIERS[sel.a.tier].k}</span>`:''}${esc(sel.a.title||'')}</dd></dl></div>`:'');
 }
 let logFolded=true;try{logFolded=localStorage.getItem('dwe-log-fold')!=='0'}catch(e){}
 let achFolded=false,stkFolded=false;try{stkFolded=localStorage.getItem('dwe-stk-fold')==='1'}catch(e){}try{achFolded=localStorage.getItem('dwe-ach-fold')==='1'}catch(e){}
@@ -750,13 +750,20 @@ function rollTitle(t){const T=TIERS[t],used=new Set(S.achievements.map(x=>x.titl
   return T.p[0]+T.s[0]}
 function award(){let ch=false;for(const a of S.achievements){if(a.todo||a.won)continue;const r=achCalc(a);if(!r.doneDate)continue;
   a.won=r.doneDate;a.motif=pickMot(r.doneDate);a.tier=rollTier(a);a.title=rollTitle(a.tier);stkSel=a.id;ch=true}
-  if(streakAward())ch=true;
+  if(streakAward())ch=true;if(bookAward())ch=true;
   if(ch){dirty=true;clearTimeout(timer);timer=setTimeout(save,800)}}
 const STRK=[3,7,14,21,30,50,100,200,365],SCOL=['#ffb3c6','#a0c4ff','#b5e48c','#ffd6a5','#d6b4ff','#9bf6ff','#ffe066','#f0a29e','#c7d4b0'];
+const BKM=[5,10,20,30,50,100,150,200,300,500,1000];
+function bookAward(){const first={};for(const e of [...(S.blog||[])].sort((x,y)=>x.d.localeCompare(y.d)))if(!(e.b in first))first[e.b]=e.d;
+  const ds=Object.values(first).sort();S.bks=S.bks||[];const have=new Set(S.bks.map(x=>x.n));let ch=false;
+  BKM.forEach((n,k)=>{if(ds.length<n||have.has(n))return;const d=ds[n-1];
+    const used=new Set(S.achievements.map(x=>x.title).concat((S.stks||[]).map(x=>x.title),S.bks.map(x=>x.title)).filter(Boolean)),f=MOM.filter(x=>!used.has(x)),P=f.length?f:MOM;
+    S.bks.push({id:'bk'+n,n,won:d,tier:n>=200?3:n>=50?2:n>=20?1:0,motif:pickMot(d),color:SCOL[k%SCOL.length],title:P[Math.floor(Math.random()*P.length)]});stkSel='bk'+n;ch=true});
+  return ch}
 const STRK_REP='2026-12-11';
 function streakAward(){const t=todayS(),all=Object.keys(S.days).filter(d=>d<=t).sort();S.stks=S.stks||[];const have=new Set(S.stks.map(x=>x.n)),hk=new Set(S.stks.map(x=>x.n+'@'+x.won));let run=0,prev=null,ch=false;
   for(const d of all){const tt=parse(d);run=(prev&&(tt-prev)/864e5<1.5)?run+1:1;prev=tt;const k=STRK.indexOf(run);if(k<0||hk.has(run+'@'+d)||(have.has(run)&&d<STRK_REP))continue;const id=have.has(run)?'st'+run+'-'+d:'st'+run;have.add(run);hk.add(run+'@'+d);
-    const used=new Set(S.achievements.map(x=>x.title).concat(S.stks.map(x=>x.title)).filter(Boolean)),f=MOM.filter(x=>!used.has(x)),P=f.length?f:MOM;
+    const used=new Set(S.achievements.map(x=>x.title).concat(S.stks.map(x=>x.title),(S.bks||[]).map(x=>x.title)).filter(Boolean)),f=MOM.filter(x=>!used.has(x)),P=f.length?f:MOM;
     S.stks.push({id,n:run,won:d,tier:run>=100?3:run>=30?2:run>=14?1:0,motif:pickMot(d),color:SCOL[k],title:P[Math.floor(Math.random()*P.length)]});stkSel=id;ch=true}
   return ch}
 const DK={bg:'#141833',soft:'#181d3e',line:'#2f3566',cob:'#8c9cff',cob2:'#6474e0',tom:'#f591b8',track:'#111533',h1:'#1c2152',h2:'#2f2462',h3:'#432a63'};
