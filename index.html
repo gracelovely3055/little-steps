@@ -270,6 +270,7 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 #gate input[hidden]{display:none}
 #gGoogle{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:16px;font-weight:600;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#333;cursor:pointer}#gGoogle[hidden]{display:none}
 #gate .gor{display:flex;align-items:center;gap:10px;margin:4px 0;color:var(--mute);font-size:13px}#gate .gor[hidden]{display:none}#gate .gor::before,#gate .gor::after{content:"";flex:1;height:1px;background:var(--line)}
+#chBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#chBody .chi:first-child{border-top:0}#chBody .chi>div{flex:1;min-width:0}#chBody .chi b{display:block}#chBody .chi small{color:var(--mute)}#chBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#chBody .chi .dot{flex:none;width:14px;height:14px;border-radius:50%}
 #gate .gl{display:flex;justify-content:space-between;gap:8px}
 #gate .gl button{background:none;border:0;color:var(--cob2);font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
 #gMsg{min-height:1.2em;margin:0;font-size:14px;color:var(--tom);text-align:center}
@@ -372,7 +373,7 @@ html.gated #tabbar{display:none}
   <section class="card" id="achievements" data-pg="log" aria-label="成就">
     <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M9 16h6v4H9z"/></svg></span><div><h2><button id="achFold" class="aname" aria-expanded="true">來蒐集貼紙吧！<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
     <div id="achs"></div>
-    <div class="foot"><button id="addAch" class="add">＋ 新增成就</button><span class="save" id="saveSt" aria-live="polite"></span></div>
+    <div class="foot"><button id="addAch" class="add">＋ 新增成就</button><button id="chOpen" class="add" hidden>挑戰</button><span class="save" id="saveSt" aria-live="polite"></span></div>
   </section>
   <section class="card" id="stickers" data-pg="log" aria-label="貼紙冊">
     <div class="sh"><span class="ic" style="--ic:#ec6fa0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-6 7H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v5"/><path d="m10 7 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L7 9.3 9 9z"/></svg></span><div><h2><button id="stkFold" class="aname" aria-expanded="true">貼紙冊<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
@@ -390,6 +391,10 @@ html.gated #tabbar{display:none}
   <dialog class="sheet" id="bookDlg" aria-label="書本">
     <div class="sh"><span class="ic" style="--ic:#8a6fd6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.6-1 3 14.6-3.6 1z"/></svg></span><div><h2 id="bookH">新增書本</h2></div><button id="bookX" class="bkx" aria-label="關閉">✕</button></div>
     <div id="bookBody"></div><input type="file" id="bookFile" accept="image/*" hidden>
+  </dialog>
+  <dialog class="sheet" id="chDlg" aria-label="挑戰">
+    <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><h2>貼紙挑戰</h2></div><button id="chX" class="bkx" aria-label="關閉">✕</button></div>
+    <div id="chBody"></div>
   </dialog>
   <dialog class="sheet" id="backup" aria-label="設定">
     <div class="sh"><span class="ic" style="--ic:#3fae80" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><h2>設定</h2></div><button id="bkClose" class="bkx" aria-label="關閉">✕</button></div>
@@ -535,7 +540,7 @@ function renderAchs(){
       ${a.todo?'':`<label>起始日<input data-a="start" data-id="${a.id}" type="date" value="${esc(a.start)}"></label>`}
       ${styleSel(a.id,a.style)}${colorPick(a.id,a.color,'acolor')}
       <label class="chk"><input type="checkbox" data-f="aCnt" data-id="${a.id}"${a.hideCnt?'':' checked'}>顯示打卡次數</label>
-      <div class="wide row2"><button data-amv="-1" data-id="${a.id}"${ix?'':' disabled'}>↑ 上移</button><button data-amv="1" data-id="${a.id}"${ix<S.achievements.length-1?'':' disabled'}>↓ 下移</button><button class="danger" data-adel="${a.id}">刪除這個成就</button><button data-close="1" style="margin-left:auto">完成</button></div>
+      <div class="wide row2"><button data-amv="-1" data-id="${a.id}"${ix?'':' disabled'}>↑ 上移</button><button data-amv="1" data-id="${a.id}"${ix<S.achievements.length-1?'':' disabled'}>↓ 下移</button><button class="danger" data-adel="${a.id}">刪除這個成就</button>${isOwner()?`<button data-apub="${a.id}">${CH.some(x=>x.data&&x.data.src===a.id)?'已發布（再發布一次）':'發布成挑戰'}</button>`:''}<button data-close="1" style="margin-left:auto">完成</button></div>
     </div>`:'';
     if(a.todo)return `<div class="item todo">
       <div class="ih"><h3><button class="aname" data-rule="${a.id}" aria-expanded="${ruleOpen.has(a.id)}">${esc(a.name)}<span class="chev" aria-hidden="true">▾</span></button></h3><span class="amt num">${r.total} ${esc(r.unit)}</span></div>
@@ -906,8 +911,27 @@ function bookClick(b){
   if(b.id==='bookDel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？再按一次';return true}
     const gone=(S.blog||[]).filter(x=>x.b===bkEd.id);S.blog=(S.blog||[]).filter(x=>x.b!==bkEd.id);for(const e of gone)unDay(e.d);S.books=(S.books||[]).filter(x=>x.id!==bkEd.id);for(const p of PR.list)if(p.id!==PR.cur)try{const X=JSON.parse(localStorage.getItem(lsKey(p.id))||'null');if(X&&(X.blog||[]).some(e=>e.b===bkEd.id)){X.blog=X.blog.filter(e=>e.b!==bkEd.id);localStorage.setItem(lsKey(p.id),JSON.stringify(X))}}catch(e){}bkEd=null;$('bookDlg').close();change();return true}
   return false}
-function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks()}
+const OWNER='66f0b63d-db59-4fb4-aa9e-cfffacf4e51f';let CH=[];
+function isOwner(){try{return UID===OWNER}catch(e){return false}}
+async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;CH=data||[]}catch(e){CH=[]}renderChBtn();if($('chDlg').open)renderCh()}
+function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner()))}
+function renderChBtn(){const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();b.textContent=n?`挑戰（${n} 個新的）`:'挑戰'}
+function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
+function renderCh(){const el=$('chBody');if(!CH.length){el.innerHTML='<p class="empty">目前沒有挑戰。</p>';return}
+  el.innerHTML=CH.map(x=>{const d=x.data||{},had=chAdded(x.id);return `<div class="chi"><span class="dot" style="background:${esc(d.color||'#ccc')}"></span><div><b>${esc(d.name||'挑戰')}</b><small>${esc(chRule(d))}</small></div>${had?'<button disabled>已加入</button>':`<button class="go" data-chgo="${esc(x.id)}">開始</button>`}${isOwner()?`<button class="danger" data-chdel="${esc(x.id)}">下架</button>`:''}</div>`}).join('')}
+function chStart(id){const x=CH.find(y=>y.id===id);if(!x||chAdded(id))return;const d=x.data||{};let cid=d.c,g=d.g||'*';
+  if(!coll(cid)){const byName=d.coll&&S.collections.find(y=>y.name===d.coll.name);if(byName){cid=byName.id;if(g!=='*'){const gid=g.replace(/^list:/,'');if(!byName.groups.some(z=>z.id===gid))g='*'}}else if(d.coll){S.collections.push(clone(d.coll));cid=d.coll.id}else return}
+  const a={id:'a'+uid(),name:d.name||'挑戰',c:cid,g,n:d.n||1,mode:d.mode||'days',start:todayS(),color:d.color||COLORS[0],style:d.style||'solid',ch:id};if(Array.isArray(d.list))a.list=d.list.slice();if(d.hideCnt)a.hideCnt=true;
+  S.achievements.push(a);ruleOpen.add(a.id);change();renderCh();renderChBtn();showToast(`已開始「${a.name}」`,null)}
+async function chPub(aid){const a=S.achievements.find(y=>y.id===aid);if(!a||!isOwner())return;const c=coll(a.c);
+  const d={src:a.id,name:a.name,c:a.c,g:a.g,n:a.n,mode:a.mode,color:a.color,style:a.style,coll:c?clone(c):null};if(a.list)d.list=a.list.slice();if(a.hideCnt)d.hideCnt=true;
+  const{error}=await SB.from('dwe_challenges').insert({data:d});showToast(error?'發布失敗：'+error.message:`已發布「${a.name}」`,null);await loadCh();renderAchs()}
+async function chDel(id){if(!isOwner())return;const{error}=await SB.from('dwe_challenges').update({active:false}).eq('id',id);showToast(error?'下架失敗：'+error.message:'已下架',null);await loadCh()}
+function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn()}
 
+{const d=$('chDlg');$('chX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.chgo)chStart(b.dataset.chgo);else if(b.dataset.chdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定下架？';return}chDel(b.dataset.chdel)}});
+  $('chOpen').addEventListener('click',()=>{renderCh();d.showModal();loadCh()})}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 function checkIn(day,note){if(!S.days[day])S.days[day]={note:note||''};else if(note!=null)S.days[day].note=note}
@@ -1043,6 +1067,7 @@ document.addEventListener('click',ev=>{
   if(d.acolor){const a=S.achievements.find(i=>i.id===d.id);if(a){a.color=d.acolor;change()}return}
   if(d.mv||d.amv){const L=d.mv?S.items:S.achievements;const i=L.findIndex(x=>x.id===d.id),j=i+(+(d.mv||d.amv));if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];change();return}
   if(d.del){const it=S.items.find(i=>i.id===d.del);if(b.dataset.sure){S.items=S.items.filter(i=>i.id!==d.del);editing=null;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${it.name}」？再按一次`}return}
+  if(d.apub){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定發布給所有人？';return}chPub(d.apub);return}
   if(d.adel){const a=S.achievements.find(i=>i.id===d.adel);if(b.dataset.sure){S.achievements=S.achievements.filter(i=>i.id!==d.adel);editing=null;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${a.name}」？再按一次`}return}
   if(d.day){selDay=d.day;uiSave();renderCal();return}
   if(d.dnote||d.dday){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
@@ -1124,7 +1149,7 @@ async function askImport(){if(!IMP||!UID)return;let o;try{o=await decAny(IMP)}ca
 const gate=$('gate');
 function gateMsg(t){$('gMsg').textContent=t||''}
 function showGate(on){gate.hidden=!on;document.documentElement.classList.toggle('gated',on)}
-async function onUser(u){UID=u?u.id:null;showGate(!UID);const em=$('acctEm');if(em)em.textContent=u?u.email:'';if(UID){try{await cloudPull()}catch(e){setSt('暫時無法同步，連上網路後會自動同步')}askImport()}}
+async function onUser(u){UID=u?u.id:null;showGate(!UID);const em=$('acctEm');if(em)em.textContent=u?u.email:'';if(UID){try{await cloudPull()}catch(e){setSt('暫時無法同步，連上網路後會自動同步')}askImport();loadCh()}else{CH=[];renderChBtn()}}
 let gMode='in';
 function gateUI(){const up=gMode==='up',rs=gMode==='reset',nw=gMode==='new';
   $('gPw').hidden=rs;$('gEm').hidden=nw;$('gGo').textContent=up?'註冊':rs?'寄重設密碼信':nw?'設定新密碼':'登入';
