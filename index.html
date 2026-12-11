@@ -163,7 +163,7 @@ textarea{padding:8px 12px;min-height:110px;resize:vertical}
 .qrow{display:flex;gap:8px;flex:1 1 auto;align-items:center}
 .qrow #qIn{flex:1 1 180px}
 .qtools{flex:0 1 auto}
-.ctools{margin-bottom:12px}
+.ctools{margin-bottom:12px}.cmore{width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;font-size:20px;line-height:1;color:var(--mute);background:var(--card);border:1px solid var(--line)}.cmore[aria-expanded=true]{background:var(--soft)}.qopen{display:block;margin:16px auto 0;padding:8px 18px;border-radius:999px;font-size:14px;color:var(--mute);background:var(--card);border:1px dashed var(--line)}
 .mode[aria-pressed=true]{background:var(--tom);border-color:transparent;color:#fff}
 .msg{font-size:14px;color:var(--mute);margin:0;flex-basis:100%}
 .viewbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:4px 0 6px}
@@ -418,7 +418,7 @@ html.gated #tabbar{display:none}
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-19</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-20</p>
   </div></dialog>
 </div></main>
 <script>
@@ -497,6 +497,7 @@ function allBk(){const data={};for(const p of PR.list){let o=null;if(p.id===PR.c
 function putAll(o,L){dirty=false;clearTimeout(timer);{const Xs=L.map(p=>o.data[p.id]);shareColls(Xs);SHB=mergeBooks(Xs,Array.isArray(o.books)?JSON.parse(JSON.stringify(o.books)):[]);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}for(const p of PR.list)try{localStorage.removeItem(lsKey(p.id))}catch(e){}for(const p of L)try{localStorage.setItem(lsKey(p.id),JSON.stringify(o.data[p.id]))}catch(e){}PR={cur:L.some(p=>p.id===o.cur)?o.cur:L[0].id,list:L.map(p=>({id:p.id,name:p.name||'我的進度'}))};prSave();noSave=true;loadPf(PR.cur)}
 let ss={};try{ss=JSON.parse(sessionStorage.getItem('dwe-ui')||'{}')}catch(e){}
 let view=ss.view?new Date(ss.view[0],ss.view[1],1):new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let cMenu=false,qOpen=false;
 let editing=ss.editing||null,tab=ss.tab||(S.collections[0]&&S.collections[0].id),lens=ss.lens||{},rmMode=false,ruleOpen=new Set(),pick=new Set(),lastK=null,ckDate=todayS(),msg='',selDay=ss.sel&&ss.sel<=todayS()?ss.sel:todayS();
 const uiSave=()=>{try{sessionStorage.setItem('dwe-ui',JSON.stringify({view:[view.getFullYear(),view.getMonth()],editing,tab,lens,sel:selDay,y:scrollY}))}catch(e){}};
 let art=null,canSave=true,timer=null,dirty=false;
@@ -535,7 +536,7 @@ function dayTags(){const c={};for(const p of pfList())for(const e of (p.X&&p.X.l
 function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t=>`<option value="${esc(t)}">`).join('')}
   $('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
   const s=streaks();const live=S.achievements.filter(a=>!a.todo),got=live.filter(a=>a.won).length;
-  $('stats').innerHTML=[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已達成成就']]
+  $('stats').innerHTML=[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']]
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const cd=$('ckDay'),t0=todayS();if(cd){cd.max=t0;if(!cd.value||cd.value>t0)cd.value=t0}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
   const on=!!S.days[dd];const b=$('checkBtn');
@@ -610,8 +611,8 @@ function renderColl(){
       <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';
   const gsel=c.groups.length>1&&!manyG(c)?`<select id="qGroup" aria-label="分組">${c.groups.map(g=>`<option value="${g.id}"${ss.qg===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`:'';
   $('coll').innerHTML=`
-    <div class="qrow qtools ctools"><button data-edit="c:${c.id}">編輯教材</button><button data-addcoll="1">＋ 新增教材</button></div>${ed}
-    <div class="viewbar"><label>顯示<select id="lens" aria-label="顯示">${achs.map(x=>`<option value="${x.id}"${x.id===ln?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="all"${ln==='all'?' selected':''}>全部紀錄</option></select></label></div>
+    <div class="viewbar"><label>顯示<select id="lens" aria-label="顯示">${achs.map(x=>`<option value="${x.id}"${x.id===ln?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="all"${ln==='all'?' selected':''}>全部紀錄</option></select></label><button class="cmore" data-cmore="1" aria-label="教材設定" aria-expanded="${cMenu||!!ed}">⋯</button></div>
+    ${cMenu||ed?`<div class="qrow qtools ctools"><button data-edit="c:${c.id}" aria-expanded="${!!ed}">編輯教材</button><button data-addcoll="1">＋ 新增教材</button></div>`:''}${ed}
     ${manyG(c)?(()=>{const cur=gvOf(c);let h='<div class="viewbar gvbar"><label>'+esc(c.unit==='步'?'課程':'分組')+'<select id="gView" aria-label="分組">';let sec=null;for(const g of c.groups){if(a&&!inScope(g))continue;const s2=g.sec||'';if(s2!==sec){if(sec!==null&&sec!=='')h+='</optgroup>';if(s2)h+='<optgroup label="'+esc(s2)+'">';sec=s2}let dn=0;for(let i=1;i<=g.count;i++){const p=P[g.id+':'+i];if(p&&(a?(a.mode==='days'?p.days.size:p.n)>=a.n:p.n>0))dn++}h+='<option value="'+esc(g.id)+'"'+(g.id===cur.id?' selected':'')+'>'+esc(g.name)+(g.count&&dn>=g.count?' ✓':dn?' ('+dn+'/'+g.count+')':'')+'</option>'}if(sec)h+='</optgroup>';return h+'</select></label></div>'})():''}
     ${c.groups.map(g=>{if(a&&!inScope(g))return '';if(manyG(c)&&g.id!==gvOf(c).id)return '';const named=g.names.length>0;let ok=0;
       const tiles=Array.from({length:g.count},(_,j)=>{const i=j+1,k=g.id+':'+i,p=P[k];if(isList&&!inK(k))return '';const v=p?(a&&a.mode==='days'?p.days.size:p.n):0;
@@ -619,11 +620,11 @@ function renderColl(){
         const cls=(full?'full':v>0&&a?'part':'')+(isList&&!inK(k)?' out':'')+(pick.has(k)?' picked':'');const lb=named?numLb(g,i):i;
         return `<button class="tile ${cls}" style="--c:${esc(col)}" data-tap="${k}" aria-pressed="${pick.has(k)}" title="${esc(label(g,i))}：${v}${a&&a.mode==='days'?' 天':' 次'}">${named&&noteOf(g,i)?'<span>'+esc(lb)+'<i class="ni">說明</i></span>':esc(lb)}${v&&!(a?a.hideCnt:c.hideCnt)?`<small>${a?v+'/'+a.n:v+' 次'}</small>`:''}</button>`}).join('');
       return `<div class="grp"><h3>${esc(g.name)}<span>${a&&inScope(g)?`已達標 ${ok} / ${isList?r.total:g.count}`:`共 ${g.count} ${esc(c.unit)}`}</span></h3><div class="wall${named?' named':''}">${tiles}</div></div>`}).join('')}<div id="noteBox"></div><div id="pickbar"></div>
-    <div class="quick" style="margin-top:16px">
+    ${qOpen||msg?`<div class="quick" style="margin-top:16px">
       <div class="qrow">${gsel}<input type="text" id="qIn" inputmode="numeric" placeholder="號碼，例如 1-20, 35, 40" aria-label="號碼範圍"></div>
       <div class="qrow"><input type="date" id="qDate" value="${esc(ckDate)}" aria-label="打卡日期"><button class="go" id="qGo">打卡</button></div>
       ${msg?`<p class="msg">${esc(msg)}</p>`:''}
-    </div>`;
+    </div>`:'<button class="qopen" data-qopen="1">用號碼打卡</button>'}`;
   document.querySelectorAll('#coll .wall').forEach((w,i)=>{if(wsc[i])w.scrollTop=wsc[i]});
   renderPick();
 }
@@ -1148,7 +1149,9 @@ document.addEventListener('click',ev=>{
   if(d.cdel&&c){if(b.dataset.sure){S.collections=S.collections.filter(x=>x.id!==c.id);editing=null;tab=S.collections[0]&&S.collections[0].id;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${c.name}」？再按一次`}return}
   if(d.add){addAmt(d.id,+d.add);return}
   if(d.addin){addAmt(d.addin,parseFloat($('amt-'+d.addin).value));return}
-  if(d.edit){editing=editing===d.edit?null:d.edit;uiSave();render();return}
+  if(d.cmore){cMenu=!cMenu;if(!cMenu&&editing&&String(editing).startsWith('c:'))editing=null;renderColl();return}
+  if(d.qopen){qOpen=true;renderColl();const q=$('qIn');if(q)q.focus();return}
+  if(d.edit){editing=editing===d.edit?null:d.edit;if(!editing)cMenu=false;uiSave();render();return}
   if(d.close){editing=null;uiSave();render();return}
   if(d.color){const it=S.items.find(i=>i.id===d.id);if(it){it.color=d.color;change()}return}
   if(d.acolor){const a=S.achievements.find(i=>i.id===d.id);if(a){a.color=d.acolor;change()}return}
