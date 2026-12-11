@@ -228,6 +228,7 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 @media(max-width:820px){.calbox{grid-template-columns:minmax(0,1fr);gap:14px}}
 .det h4{margin:14px 0 2px;font-size:14px;color:var(--mute);font-weight:700}
 .det .log{padding:0;margin:4px 0 0;max-height:none}
+#dayDet .nrow{display:flex;align-items:center;gap:8px;justify-content:space-between}#dayDet .nrow .undo{flex:none;width:auto;padding:2px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font-size:13px}#dayDet .nrow .undo.danger{color:#c0504d;border-color:#e8b4b2}
 .log .undo{width:auto;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
 .log .undo.danger{color:var(--tom);border-color:var(--tom)}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
@@ -646,7 +647,8 @@ function daySum(X,s){const rows=[],tl=[];
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean);
     tl.push(`${c.name} ${order.length} ${c.unit}`,...byT);rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byT.map(esc).join('<br>')}</li>`)}
-  {const T=(X.log||[]).filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&X.days[s]&&X.days[s].note)T.unshift({note:X.days[s].note});for(const e of T){tl.push(`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</li>`)}}
+  {const T=(X.log||[]).filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&X.days[s]&&X.days[s].note)T.unshift({note:X.days[s].note});for(const e of T){tl.push(`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li class="nrow"><span>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</span>${e.id?`<button class="undo" data-undo="${esc(e.id)}" data-src="b">撤回</button>`:`<button class="undo" data-dnote="${s}">撤回</button>`}</li>`)}}
+  if(!calF&&on&&!dayActive(s)&&!(S.days[s].note))rows.push(`<li class="nrow"><span>只有打卡、沒有內容</span><button class="undo" data-dday="${s}">撤回打卡</button></li>`);
   if(cfBook()){const bt=bookSum(X,s);if(bt.length){tl.push(`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   return{rows,tl}}
 function renderDayAll(){
@@ -672,7 +674,8 @@ function renderDay(){
       return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean),byG=byT.map(esc);
     tl.push('',`${c.name} ${order.length} ${c.unit}`,...byT);
     rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byG.join('<br>')}</li>`)}
-  {const T=S.log.filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&on&&S.days[s].note)T.unshift({note:S.days[s].note});for(const e of T){tl.push('',`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</li>`)}}
+  {const T=S.log.filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&on&&S.days[s].note)T.unshift({note:S.days[s].note});for(const e of T){tl.push('',`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li class="nrow"><span>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</span>${e.id?`<button class="undo" data-undo="${esc(e.id)}" data-src="b">撤回</button>`:`<button class="undo" data-dnote="${s}">撤回</button>`}</li>`)}}
+  if(!calF&&on&&!dayActive(s)&&!(S.days[s].note))rows.push(`<li class="nrow"><span>只有打卡、沒有內容</span><button class="undo" data-dday="${s}">撤回打卡</button></li>`);
   if(cfBook()){const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   const sums={};if(!calF)for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
   for(const [id,n] of Object.entries(sums)){const it=S.items.find(i=>i.id===id);if(n&&it)tl.push('',`${it.name} ${n>0?'+':''}${fmtN(n)} ${it.unit}`),rows.push(`<li><b>${esc(it?it.name:'（已刪除的項目）')}</b> ${n>0?'+':''}${fmtN(n)} ${esc(it?it.unit:'')}</li>`)}
@@ -1000,10 +1003,13 @@ document.addEventListener('click',ev=>{
   if(d.del){const it=S.items.find(i=>i.id===d.del);if(b.dataset.sure){S.items=S.items.filter(i=>i.id!==d.del);editing=null;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${it.name}」？再按一次`}return}
   if(d.adel){const a=S.achievements.find(i=>i.id===d.adel);if(b.dataset.sure){S.achievements=S.achievements.filter(i=>i.id!==d.adel);editing=null;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${a.name}」？再按一次`}return}
   if(d.day){selDay=d.day;uiSave();renderCal();return}
+  if(d.dnote||d.dday){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
+    const k=d.dnote||d.dday;if(S.days[k]){S.days[k].note='';if(!dayActive(k))delete S.days[k]}change();return}
   if(d.undo){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
     if(d.src==='k'){const e=(S.blog||[]).find(x=>x.id===d.undo);if(!e)return;S.blog=S.blog.filter(x=>x!==e);unDay(e.d);change();return}
     if(d.src==='c'){const e=S.clog.find(x=>x.id===d.undo);if(!e)return;S.clog=S.clog.filter(x=>x!==e);unDay(e.d);change();return}
     const e=S.log.find(x=>x.id===d.undo);if(!e)return;S.log=S.log.filter(x=>x!==e);
+    if(!e.item&&e.note&&S.days[e.d]&&S.days[e.d].note===e.note){const r=S.log.filter(x=>x.d===e.d&&!x.item&&x.note);S.days[e.d].note=r.length?r[r.length-1].note:''}
     if(e.item){const it=S.items.find(i=>i.id===e.item);if(it)it.cur=Math.max(0,+(it.cur-e.n).toFixed(4))}
     else if(!dayActive(e.d))delete S.days[e.d];
     change();return}
