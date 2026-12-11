@@ -422,7 +422,7 @@ html.gated #tabbar{display:none}
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-27</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-28</p>
   </div></dialog>
 </div></main>
 <script>
@@ -671,8 +671,25 @@ function renderCalF(){const el=$('calF');if(!el)return;const names=[...new Set((
   const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();const XS=calAllOn()?pfList().filter(p=>p.X).map(p=>p.X):[S];let dn=0;for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;if(XS.some(X=>dayHas(X,k)))dn++}
   el.innerHTML=`<select id="calFs" aria-label="篩選" class="fsel">${opts.map(([k,v])=>`<option value="${esc(k)}"${k===calF?' selected':''}>${esc(v)}</option>`).join('')}</select>`+(calF?`<span class="sc">這個月 ${dn} 天</span>`:'')}
 function calAllOn(){return calAll&&pfList().length>1}
-function renderCal(){
-  {const PL=pfList(),cm=$('calMode');document.documentElement.classList.toggle('multi',PL.length>1);if(cm)cm.innerHTML=PL.length>1?PR.list.map(p=>`<button data-calpf="${esc(p.id)}" aria-pressed="${!calAll&&p.id===PR.cur}">${esc(p.name)}</button>`).join('')+`<button data-calm="1" aria-pressed="${!!calAll}">全部</button>`:''}
+let calPf=null;
+const calOther=()=>!!(calPf&&calPf!==PR.cur&&PR.list.some(p=>p.id===calPf));
+const calView=()=>calOther()?calPf:PR.cur;
+function withPf(id,fn){try{const k=lsKey(id),X=JSON.parse(localStorage.getItem(k)||'null');if(!X)return false;X.days=X.days||{};X.log=X.log||[];X.clog=X.clog||[];X.blog=X.blog||[];X.items=X.items||[];X.achievements=X.achievements||[];const keep=S;SWAP=true;S=X;try{fn()}finally{S=keep;SWAP=false}localStorage.setItem(k,JSON.stringify(X));return true}catch(e){return false}}
+function calUndo(d){
+  if(d.dnote||d.dday){
+    const k=d.dnote||d.dday;if(S.days[k]){S.days[k].note='';if(!dayActive(k))delete S.days[k]}change();return}
+  if(d.undo){
+    if(d.src==='k'){const e=(S.blog||[]).find(x=>x.id===d.undo);if(!e)return;S.blog=S.blog.filter(x=>x!==e);unDay(e.d);change();return}
+    if(d.src==='c'){const e=S.clog.find(x=>x.id===d.undo);if(!e)return;S.clog=S.clog.filter(x=>x!==e);unDay(e.d);change();return}
+    const e=S.log.find(x=>x.id===d.undo);if(!e)return;S.log=S.log.filter(x=>x!==e);
+    if(!e.item&&e.note&&S.days[e.d]&&S.days[e.d].note===e.note){const r=S.log.filter(x=>x.d===e.d&&!x.item&&x.note);S.days[e.d].note=r.length?r[r.length-1].note:''}
+    if(e.item){const it=S.items.find(i=>i.id===e.item);if(it)it.cur=Math.max(0,+(it.cur-e.n).toFixed(4))}
+    else if(!dayActive(e.d))delete S.days[e.d];
+    change();return}
+}
+function renderCal(){if(!calOther()||calAllOn())return renderCal1();let X=null;try{X=JSON.parse(localStorage.getItem(lsKey(calPf))||'null')}catch(e){}if(!X||!X.days)return renderCal1();X.log=X.log||[];X.clog=X.clog||[];X.blog=X.blog||[];X.books=SHB;const keep=S;S=X;try{renderCal1()}finally{S=keep}}
+function renderCal1(){
+  {const PL=pfList(),cm=$('calMode');document.documentElement.classList.toggle('multi',PL.length>1);if(cm)cm.innerHTML=PL.length>1?PR.list.map(p=>`<button data-calpf="${esc(p.id)}" aria-pressed="${!calAll&&p.id===calView()}">${esc(p.name)}</button>`).join('')+`<button data-calm="1" aria-pressed="${!!calAll}">全部</button>`:''}
   renderCalF();if(calAllOn())return renderCalAll();
   const y=view.getFullYear(),m=view.getMonth();$('monT').textContent=`${y} 年 ${m+1} 月`;
   const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t=todayS();
@@ -1119,7 +1136,7 @@ function copyTxt(t,b){const ok=()=>{b.innerHTML=cpyIco(1);b.style.color='var(--o
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.id==='dayCopy'){copyTxt(dayTxt,b);return}
-  if(b.dataset.calpf){calAll=false;try{localStorage.setItem('dwe-cal-all','0')}catch(e){}if(b.dataset.calpf!==PR.cur)loadPf(b.dataset.calpf);else renderCal();return}
+  if(b.dataset.calpf){calAll=false;try{localStorage.setItem('dwe-cal-all','0')}catch(e){}calPf=b.dataset.calpf;renderCal();return}
   if(b.dataset.calm){calAll=b.dataset.calm==='1';try{localStorage.setItem('dwe-cal-all',calAll?'1':'0')}catch(e){}renderCal();return}const d=b.dataset;const c=coll(tab);
   if(b.id==='checkBtn'){const t0=todayS(),cv=$('ckDay').value,t=cv&&cv<=t0?cv:t0;const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);applyWho(()=>{const had=!!S.days[t];checkIn(t,nt);if(!had||nt||tg){const e={id:uid(),d:t,t:t===t0?now():'補',ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}});$('tagIn').value='';if(t!==t0)$('noteIn').value='';change();return}
   if(b.id==='addBtn'){const id='i'+uid();S.items.push({id,name:'新的教材',unit:'本',target:10,cur:0,color:COLORS[S.items.length%COLORS.length],style:'solid',step:1});editing=id;change();return}
@@ -1188,16 +1205,8 @@ document.addEventListener('click',ev=>{
   if(d.apub){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定發布給所有人？';return}chPub(d.apub);return}
   if(d.adel){const a=S.achievements.find(i=>i.id===d.adel);if(b.dataset.sure){S.achievements=S.achievements.filter(i=>i.id!==d.adel);editing=null;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${a.name}」？再按一次`}return}
   if(d.day){selDay=d.day;uiSave();renderCal();return}
-  if(d.dnote||d.dday){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
-    const k=d.dnote||d.dday;if(S.days[k]){S.days[k].note='';if(!dayActive(k))delete S.days[k]}change();return}
-  if(d.undo){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
-    if(d.src==='k'){const e=(S.blog||[]).find(x=>x.id===d.undo);if(!e)return;S.blog=S.blog.filter(x=>x!==e);unDay(e.d);change();return}
-    if(d.src==='c'){const e=S.clog.find(x=>x.id===d.undo);if(!e)return;S.clog=S.clog.filter(x=>x!==e);unDay(e.d);change();return}
-    const e=S.log.find(x=>x.id===d.undo);if(!e)return;S.log=S.log.filter(x=>x!==e);
-    if(!e.item&&e.note&&S.days[e.d]&&S.days[e.d].note===e.note){const r=S.log.filter(x=>x.d===e.d&&!x.item&&x.note);S.days[e.d].note=r.length?r[r.length-1].note:''}
-    if(e.item){const it=S.items.find(i=>i.id===e.item);if(it)it.cur=Math.max(0,+(it.cur-e.n).toFixed(4))}
-    else if(!dayActive(e.d))delete S.days[e.d];
-    change();return}
+  if(d.dnote||d.dday||d.undo){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
+    if(b.closest('#calendar')&&calOther()){withPf(calPf,()=>calUndo(d));change()}else calUndo(d);return}
 });
 document.addEventListener('change',ev=>{
   if(ev.target.id==='pfRen'){const p=PR.list.find(x=>x.id===PR.cur),v=ev.target.value.trim();if(p&&v){p.name=v;prSave()}renderPf();return}
