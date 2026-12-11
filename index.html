@@ -405,7 +405,7 @@ html.gated #tabbar{display:none}
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-8</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-9</p>
   </div></dialog>
 </div></main>
 <script>
@@ -530,11 +530,11 @@ const colorPick=(id,cur,attr)=>`<div class="wide"><span class="note">顏色</spa
 const styleSel=(id,cur)=>`<label>樣式<select data-f="style" data-id="${id}">${[['solid','實心'],['stripe','條紋'],['dots','圓點'],['stars','星星'],['hearts','愛心'],['candy','糖果條紋'],['wave','波浪'],['grad','漸層'],['shine','亮面'],['rainbow','彩虹']].map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${l}</option>`).join('')}</select></label>`;
 
 function renderAchs(){
-  if(!S.achievements.length){$('achs').innerHTML='<p class="empty">還沒有成就。按「＋ 新增挑戰」設定一個目標。</p>';return}
+  if(!S.achievements.length){$('achs').innerHTML='<p class="empty">還沒有挑戰。按「＋ 新增挑戰」設定一個目標。</p>';return}
   const H=S.achievements.map((a,ix)=>{
     const r=achCalc(a),p=r.total?r.done/r.total*100:0;const c=coll(a.c);
     const ed=editing===a.id?`<div class="editor">
-      <label class="wide">成就名稱<input data-a="name" data-id="${a.id}" value="${esc(a.name)}" maxlength="40"></label>
+      <label class="wide">挑戰名稱<input data-a="name" data-id="${a.id}" value="${esc(a.name)}" maxlength="40"></label>
       <label class="wide">說明（選填）<input data-a="desc" data-id="${a.id}" value="${esc(a.desc||'')}" maxlength="80"></label>
       <label>教材<select data-a="c" data-id="${a.id}">${S.collections.map(x=>`<option value="${x.id}"${x.id===a.c?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
       <label>範圍<select data-a="g" data-id="${a.id}"><option value="*">全部</option>${(c?c.groups:[]).map(g=>`<option value="${g.id}"${g.id===a.g?' selected':''}>${esc(g.name)}</option>`).join('')}${(c?c.groups:[]).map(g=>`<option value="list:${g.id}"${'list:'+g.id===a.g?' selected':''}>${c.groups.length>1?esc(g.name)+' ':''}指定號碼</option>`).join('')}</select></label>${a.g&&a.g.startsWith('list:')?`<label class="wide">號碼<textarea data-a="list" data-id="${a.id}" inputmode="numeric" placeholder="1, 5, 8, 46-52">${esc((a.list||[]).join(', '))}</textarea></label>`:''}
@@ -543,7 +543,7 @@ function renderAchs(){
       ${a.todo?'':`<label>起始日<input data-a="start" data-id="${a.id}" type="date" value="${esc(a.start)}"></label>`}
       ${styleSel(a.id,a.style)}${colorPick(a.id,a.color,'acolor')}
       <label class="chk"><input type="checkbox" data-f="aCnt" data-id="${a.id}"${a.hideCnt?'':' checked'}>顯示打卡次數</label>
-      <div class="wide row2"><button data-amv="-1" data-id="${a.id}"${ix?'':' disabled'}>↑ 上移</button><button data-amv="1" data-id="${a.id}"${ix<S.achievements.length-1?'':' disabled'}>↓ 下移</button><button class="danger" data-adel="${a.id}">刪除這個成就</button>${isOwner()?`<button data-apub="${a.id}">${CH.some(x=>x.data&&x.data.src===a.id)?'已發布（再發布一次）':'發布成挑戰'}</button>`:''}<button data-close="1" style="margin-left:auto">完成</button></div>
+      <div class="wide row2"><button data-amv="-1" data-id="${a.id}"${ix?'':' disabled'}>↑ 上移</button><button data-amv="1" data-id="${a.id}"${ix<S.achievements.length-1?'':' disabled'}>↓ 下移</button><button class="danger" data-adel="${a.id}">刪除這個挑戰</button>${isOwner()?`<button data-apub="${a.id}">${CH.some(x=>x.data&&x.data.src===a.id)?'已發布（再發布一次）':'發布成挑戰'}</button>`:''}<button data-close="1" style="margin-left:auto">完成</button></div>
     </div>`:'';
     if(a.todo)return `<div class="item todo">
       <div class="ih"><h3><button class="aname" data-rule="${a.id}" aria-expanded="${ruleOpen.has(a.id)}">${esc(a.name)}<span class="chev" aria-hidden="true">▾</span></button></h3><span class="amt num">${r.total} ${esc(r.unit)}</span></div>
@@ -556,7 +556,7 @@ function renderAchs(){
       <div class="acts"${ruleOpen.has(a.id)||editing===a.id?'':' hidden'}><button data-see="${a.id}">看進度</button><button class="ed" data-edit="${a.id}" aria-expanded="${editing===a.id}">編輯</button></div>${ed}</div>`;
   });
   const act=S.achievements.map((a,i)=>a.todo||a.won?'':H[i]).join(''),td=S.achievements.map((a,i)=>a.todo?H[i]:'').join('');
-  $('achs').innerHTML=act+(td?`<h3 class="todoh">待辦成就</h3>${td}`:'');
+  $('achs').innerHTML=act+(td?`<h3 class="todoh">待辦挑戰</h3>${td}`:'');
 }
 function renderTabs(){
   if(!coll(tab)&&S.collections[0])tab=S.collections[0].id;
@@ -729,7 +729,7 @@ function renderStk(){
   const el=$('stk');if(!el)return;const L=S.achievements.filter(a=>!a.todo).map(a=>({a,d:a.won}));
   const got=L.filter(x=>x.d).concat((S.stks||[]).map(x=>({a:Object.assign({name:`連續打卡 ${x.n} 天`,streak:x.n},x),d:x.won})),(S.bks||[]).map(x=>({a:Object.assign({name:`共讀 ${x.n} 本書`,bookN:x.n},x),d:x.won}))).sort((x,y)=>x.d.localeCompare(y.d)),rest=L.filter(x=>!x.d).length;
   if(stkSel&&!got.some(x=>x.a.id===stkSel))stkSel=null;const sel=got.find(x=>x.a.id===stkSel);
-  el.innerHTML=(L.length||got.length?`<div class="stks">${got.map((x,i)=>`<button class="stk mot" style="color:${esc(x.a.color)};--r:${[-6,4,-2,7,-4,3][i%6]}deg" data-stk="${x.a.id}" aria-pressed="${x.a.id===stkSel}" aria-label="${esc(x.a.name)}">${motSvg(x.a)}</button>`).join('')}${'<span class="stk blank" aria-hidden="true"></span>'.repeat(rest)}</div>`:'<p class="empty">還沒有成就。</p>')
+  el.innerHTML=(L.length||got.length?`<div class="stks">${got.map((x,i)=>`<button class="stk mot" style="color:${esc(x.a.color)};--r:${[-6,4,-2,7,-4,3][i%6]}deg" data-stk="${x.a.id}" aria-pressed="${x.a.id===stkSel}" aria-label="${esc(x.a.name)}">${motSvg(x.a)}</button>`).join('')}${'<span class="stk blank" aria-hidden="true"></span>'.repeat(rest)}</div>`:'<p class="empty">還沒有挑戰。</p>')
     +(sel?`<div class="stkd" aria-live="polite"><b>${esc(sel.a.name)}</b><dl><dt>條件</dt><dd>${sel.a.streak?`連續打卡 ${sel.a.streak} 天`:sel.a.bookN?`累計共讀 ${sel.a.bookN} 本不同的書`:`${esc(scopeName(sel.a))}，每${esc((coll(sel.a.c)||{}).unit||'項')}${sel.a.mode==='days'?'累計打卡':'打卡'} ${sel.a.n} ${sel.a.mode==='days'?'天':'次'}・從 ${esc(sel.a.start.replace(/-/g,'/'))} 起算`}</dd><dt>完成日期</dt><dd>${esc(sel.d.replace(/-/g,'/'))}</dd><dt>獲得稱號</dt><dd class="ttl">${sel.a.tier!=null&&TIERS[sel.a.tier]?`<span class="tier" style="background:${TIERS[sel.a.tier].c}">${TIERS[sel.a.tier].k}</span>`:''}${esc(sel.a.title||'')}</dd></dl></div>`:'');
 }
 let logFolded=true;try{logFolded=localStorage.getItem('dwe-log-fold')!=='0'}catch(e){}
@@ -988,7 +988,7 @@ function loadPf(id){const prevC=S&&S.collections;if(noSave)noSave=false;else{if(
 function save(){if(!dirty)return;dirty=false;uiSave();try{SHB=S.books||(S.books=[]);localStorage.setItem(BK,JSON.stringify(SHB));localStorage.setItem(LS,JSON.stringify(stripB(S)));pushColls();lsOk=true;setSt('已存在這台裝置 ✓');cloudQ()}catch(e){lsOk=false;setSt('這個瀏覽器無法儲存，請用備份碼保存')}}
 function setA(a,f,v){
   if(f==='n'){v=parseInt(v,10);if(!(v>=1))return;a.n=v}
-  else if(f==='name')a.name=v.trim()||'未命名成就';
+  else if(f==='name')a.name=v.trim()||'未命名挑戰';
   else if(f==='start'){if(!/^\d{4}-\d\d-\d\d$/.test(v))return;a.start=v}
   else if(f==='c'){a.c=v;a.g='*'}
   else if(f==='list'){const s=new Set();for(const p of v.split(/[,，、\s]+/).filter(Boolean)){const m=p.match(/^(\d+)(?:[-~～－](\d+))?$/);if(!m)continue;let x=+m[1],y=m[2]?+m[2]:x;if(x>y)[x,y]=[y,x];if(y-x>3000)continue;for(let i=x;i<=y;i++)if(i>=1)s.add(i)}a.list=[...s].sort((x,y)=>x-y)}
@@ -1012,7 +1012,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.calm){calAll=b.dataset.calm==='1';try{localStorage.setItem('dwe-cal-all',calAll?'1':'0')}catch(e){}renderCal();return}const d=b.dataset;const c=coll(tab);
   if(b.id==='checkBtn'){const t0=todayS(),cv=$('ckDay').value,t=cv&&cv<=t0?cv:t0;const had=!!S.days[t];const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);checkIn(t,nt);if(!had||nt||tg){const e={id:uid(),d:t,t:t===t0?now():'補',ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}$('tagIn').value='';if(t!==t0)$('noteIn').value='';change();return}
   if(b.id==='addBtn'){const id='i'+uid();S.items.push({id,name:'新的教材',unit:'本',target:10,cur:0,color:COLORS[S.items.length%COLORS.length],style:'solid',step:1});editing=id;change();return}
-  if(b.id==='addAch'){const id='a'+uid();const c0=c||S.collections[0];S.achievements.push({id,name:'成就 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;change();return}
+  if(b.id==='addAch'){const id='a'+uid();const c0=c||S.collections[0];S.achievements.push({id,name:'挑戰 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;change();return}
   if(d.astart){const a=S.achievements.find(x=>x.id===d.astart);if(a){delete a.todo;a.start=todayS();if(editing===a.id)editing=null;change()}return}
   if(b.dataset.thm){S.theme=b.dataset.thm;change();return}
   if(bookClick(b))return;
