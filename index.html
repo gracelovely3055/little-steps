@@ -431,7 +431,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-55</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-56</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1008,8 +1008,9 @@ async function anPub(){if(!isOwner())return;const t=$('anIn').value.trim(),m=$('
   try{if(AN)await SB.from('dwe_notice').update({active:false}).eq('id',AN.id);const{error}=await SB.from('dwe_notice').insert({text:t});if(error)throw error;$('anIn').value='';m.textContent='已發布，大家下次打開網站就會看到';await loadAn();anMark()}catch(e){m.textContent='發布失敗：'+(e.message||'')}b.disabled=false}
 async function anOff(){if(!isOwner()||!AN)return;const{error}=await SB.from('dwe_notice').update({active:false}).eq('id',AN.id);$('anMsg').textContent=error?'收回失敗：'+error.message:'已收回';await loadAn()}
 async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;const all=data||[];CH=all.filter(x=>!(x.data&&x.data.kind==='coll'));MT=all.filter(x=>x.data&&x.data.kind==='coll')}catch(e){CH=[];MT=[]}renderChBtn();if(isOwner())renderAchs();if($('chDlg').open)renderCh();if($('mtDlg').open)renderMt()}
-function chActive(id){return S.achievements.some(a=>a.ch===id&&!a.won)}
-function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner()))}
+const chDefM=(d,a)=>d&&d.def&&(a.id===d.src||(a.name===d.name&&a.c===d.c));
+function chActive(id){const x=CH.find(y=>y.id===id),d=x&&x.data;return S.achievements.some(a=>(a.ch===id||chDefM(d,a))&&!a.won)}
+function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner())||chDefM(x&&x.data,a))}
 function renderChBtn(){const fl=$('fbList');if(fl)fl.hidden=!isOwner();const uw=$('usWrap');if(uw)uw.hidden=!isOwner();const aw=$('anWrap');if(aw)aw.hidden=!isOwner();const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰');renderMtBtn()}
 function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
 function renderCh(){const el=$('chBody');if(!CH.length){el.innerHTML='<p class="empty">目前沒有挑戰。</p>';return}
