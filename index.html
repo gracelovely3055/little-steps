@@ -270,6 +270,8 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 #gate input[hidden]{display:none}
 #gGoogle{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:16px;font-weight:600;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#333;cursor:pointer}#gGoogle[hidden]{display:none}
 #gate .gor{display:flex;align-items:center;gap:10px;margin:4px 0;color:var(--mute);font-size:13px}#gate .gor[hidden]{display:none}#gate .gor::before,#gate .gor::after{content:"";flex:1;height:1px;background:var(--line)}
+#chOpen{margin-left:auto;flex:none;position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}#chOpen[hidden]{display:none}#chOpen svg{width:100%;height:100%;display:block}#chOpen:active{transform:scale(.92)}
+#chN{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f0607f;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}#chN[hidden]{display:none}
 #chBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#chBody .chi:first-child{border-top:0}#chBody .chi>div{flex:1;min-width:0}#chBody .chi b{display:block}#chBody .chi small{color:var(--mute)}#chBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#chBody .chi .dot{flex:none;width:14px;height:14px;border-radius:50%}
 #gate .gl{display:flex;justify-content:space-between;gap:8px}
 #gate .gl button{background:none;border:0;color:var(--cob2);font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
@@ -371,9 +373,9 @@ html.gated #tabbar{display:none}
     </div>
   </section>
   <section class="card" id="achievements" data-pg="log" aria-label="成就">
-    <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M9 16h6v4H9z"/></svg></span><div><h2><button id="achFold" class="aname" aria-expanded="true">來蒐集貼紙吧！<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
+    <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M9 16h6v4H9z"/></svg></span><div><h2><button id="achFold" class="aname" aria-expanded="true">來蒐集貼紙吧！<span class="chev" aria-hidden="true">▾</span></button></h2></div><button id="chOpen" hidden aria-label="挑選貼紙挑戰"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3h6l-3 12h-6zM27 3h-6l3 12h6z" fill="#f4a3b8"/><path d="M16 3h2l-1.5 12h-2zM24 3h-2l1.5 12h2z" fill="#fff" opacity=".6"/><circle cx="20" cy="25" r="12" fill="#ffd66b" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="25" r="8.5" fill="#ffc53d"/><path d="m20 19.5 1.7 3.4 3.8.5-2.7 2.7.6 3.7-3.4-1.8-3.4 1.8.6-3.7-2.7-2.7 3.8-.5z" fill="#fff"/></svg><i id="chN" hidden></i></button></div>
     <div id="achs"></div>
-    <div class="foot"><button id="addAch" class="add">＋ 新增挑戰</button><button id="chOpen" class="add" hidden>挑戰</button><span class="save" id="saveSt" aria-live="polite"></span></div>
+    <div class="foot"><button id="addAch" class="add">＋ 新增挑戰</button><span class="save" id="saveSt" aria-live="polite"></span></div>
   </section>
   <section class="card" id="stickers" data-pg="log" aria-label="貼紙冊">
     <div class="sh"><span class="ic" style="--ic:#ec6fa0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-6 7H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v5"/><path d="m10 7 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L7 9.3 9 9z"/></svg></span><div><h2><button id="stkFold" class="aname" aria-expanded="true">貼紙冊<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
@@ -403,7 +405,7 @@ html.gated #tabbar{display:none}
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-5</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-6</p>
   </div></dialog>
 </div></main>
 <script>
@@ -915,7 +917,7 @@ const OWNER='66f0b63d-db59-4fb4-aa9e-cfffacf4e51f';let CH=[];
 function isOwner(){try{return UID===OWNER}catch(e){return false}}
 async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;CH=data||[]}catch(e){CH=[]}renderChBtn();if(isOwner())renderAchs();if($('chDlg').open)renderCh()}
 function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner()))}
-function renderChBtn(){const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();b.textContent=n?`挑戰（${n} 個新的）`:'挑戰'}
+function renderChBtn(){const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰')}
 function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
 function renderCh(){const el=$('chBody');if(!CH.length){el.innerHTML='<p class="empty">目前沒有挑戰。</p>';return}
   el.innerHTML=CH.map(x=>{const d=x.data||{},had=chAdded(x.id);return `<div class="chi"><span class="dot" style="background:${esc(d.color||'#ccc')}"></span><div><b>${esc(d.name||'挑戰')}</b><small>${esc(chRule(d))}</small></div>${had?'<button disabled>已加入</button>':`<button class="go" data-chgo="${esc(x.id)}">開始</button>`}${isOwner()?`<button class="danger" data-chdel="${esc(x.id)}">下架</button>`:''}</div>`}).join('')}
