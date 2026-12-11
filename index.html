@@ -278,7 +278,8 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 #fbIn{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical}#fbBox{margin-top:10px;max-height:50vh;overflow:auto}#fbBox .fbi{padding:10px 0;border-top:1px solid var(--line);white-space:pre-wrap;font-size:14px}#fbBox .fbi small{display:block;color:var(--mute);margin-bottom:2px}
 #mtOpen{margin-left:auto;flex:none;position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}#mtOpen[hidden]{display:none}#mtOpen svg{width:100%;height:100%;display:block}#mtOpen:active{transform:scale(.92)}#mtN{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f0607f;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}#mtN[hidden]{display:none}
 #usBox{margin-top:10px}#usBox .usn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#usBox .usn div{background:var(--soft);border-radius:14px;padding:10px 4px;text-align:center}#usBox .usn b{display:block;font-size:22px}#usBox .usn small{color:var(--mute);font-size:12px}#usBox h4{margin:14px 0 4px;font-size:14px}#usBox .usr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}#usBox .usr .em{font-weight:600;word-break:break-all}#usBox .usr span:last-child{color:var(--mute)}#usBox details{margin-top:10px;font-size:13px}#usBox summary{cursor:pointer;font-weight:600;padding:4px 0}
-#mtBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#mtBody .chi:first-child{border-top:0}#mtBody .chi>div{flex:1;min-width:0}#mtBody .chi b{display:block}#mtBody .chi small{color:var(--mute)}#mtBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#mtBody .mtnew{display:block;width:100%;margin:10px 0 4px;padding:10px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--cob);font-size:15px}#mtBody .chi button{padding:6px 12px}#mtBody .mtback{width:auto;padding:6px 14px;border-radius:14px;margin-bottom:10px;font-size:14px;color:var(--mute)}#mtBody .editor{margin-top:6px}#mtBody h3{font-size:14px;color:var(--mute);margin:16px 0 2px}
+#mtBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#mtBody .chi:first-child{border-top:0}#mtBody .chi>div{flex:1;min-width:0}#mtBody .chi b{display:block}#mtBody .chi small{color:var(--mute)}#mtBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#mtBody .mtnew{display:block;width:100%;margin:10px 0 4px;padding:10px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--cob);font-size:15px}#mtBody .chi button{padding:6px 12px}#mtBody .mtback{width:auto;padding:6px 14px;border-radius:14px;margin-bottom:10px;font-size:14px;color:var(--mute)}#mtBody .editor{margin-top:6px}.who{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;font-size:13px;color:var(--mute)}.who>span{margin-right:2px}.whoc{width:auto;min-height:30px;padding:3px 12px;border-radius:999px;font-size:13.5px;background:var(--card);border:1px solid var(--line);color:var(--mute)}.whoc[aria-pressed=true]{background:color-mix(in srgb,var(--cob) 16%,#fff);border-color:color-mix(in srgb,var(--cob) 45%,#fff);color:var(--cob);font-weight:600}.whoc[aria-pressed=true]::after{content:' ✓'}#todaybox .who{margin-bottom:8px}.pickbar .who .whoc,.pickbar .who .whoc[aria-pressed=true]{flex:none;width:auto;min-height:30px;padding:3px 12px}.pickbar .who .whoc[aria-pressed=true]{background:color-mix(in srgb,var(--cob) 16%,#fff)!important;border-color:color-mix(in srgb,var(--cob) 45%,#fff)!important;color:var(--cob)!important;box-shadow:none!important}
+#mtBody h3{font-size:14px;color:var(--mute);margin:16px 0 2px}
 #chBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#chBody .chi:first-child{border-top:0}#chBody .chi>div{flex:1;min-width:0}#chBody .chi b{display:block}#chBody .chi small{color:var(--mute)}#chBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#chBody .chi .dot{flex:none;width:14px;height:14px;border-radius:50%}
 #gate .gl{display:flex;justify-content:space-between;gap:8px}
 #gate .gl button{background:none;border:0;color:var(--cob2);font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
@@ -357,6 +358,7 @@ html.gated #tabbar{display:none}
 <main class="band" style="padding-top:0"><div class="wrap">
   <section class="card" id="todaybox" data-pg="today" aria-label="今日打卡">
     <div class="ck">
+      <div id="whoTop"></div>
       <button class="go" id="checkBtn">今天打卡</button>
       <input id="noteIn" placeholder="今天做了什麼？（選填）" maxlength="120">
       <div class="ckrow"><input id="ckDay" type="date" aria-label="日期"><input id="tagIn" placeholder="標籤（選填）" maxlength="20" list="tagList" autocomplete="off"></div><datalist id="tagList"></datalist>
@@ -419,7 +421,7 @@ html.gated #tabbar{display:none}
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-23</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-24</p>
   </div></dialog>
 </div></main>
 <script>
@@ -540,6 +542,7 @@ function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t
   $('stats').innerHTML=[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']]
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const cd=$('ckDay'),t0=todayS();if(cd){cd.max=t0;if(!cd.value||cd.value>t0)cd.value=t0}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
+  {const wt=$('whoTop');if(wt)wt.innerHTML=whoHTML()}
   const on=!!S.days[dd];const b=$('checkBtn');
   b.textContent=isT?(on?'✓ 今天已打卡':'今天打卡'):(on?`✓ ${+mm}/${+dn} 已打卡`:`補打卡 ${+mm}/${+dn}`);b.classList.toggle('done',on);
   if(document.activeElement!==$('noteIn'))$('noteIn').value=on&&isT?S.days[dd].note||'':'';
@@ -601,7 +604,7 @@ function itemDet(c,k){
 }
 function renderPick(){
   const el=$('pickbar'),c=coll(tab);if(!el||!c)return;
-  const ho=!!lastK&&histK===lastK;let nt='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目"><b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${lastK?`<button id="pkHist" aria-pressed="${ho}">打卡紀錄</button>`:''}<button id="pkClr">清除選取</button></div>`:'');
+  const ho=!!lastK&&histK===lastK;let nt='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目">${whoHTML()}<b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${lastK?`<button id="pkHist" aria-pressed="${ho}">打卡紀錄</button>`:''}<button id="pkClr">清除選取</button></div>`:'');
 }
 function renderColl(){
   const wsc=[...document.querySelectorAll('#coll .wall')].map(w=>w.scrollTop);
@@ -623,7 +626,7 @@ function renderColl(){
         const cls=(full?'full':v>0&&a?'part':'')+(isList&&!inK(k)?' out':'')+(pick.has(k)?' picked':'');const lb=named?numLb(g,i):i;
         return `<button class="tile ${cls}" style="--c:${esc(col)}" data-tap="${k}" aria-pressed="${pick.has(k)}" title="${esc(label(g,i))}：${v}${a&&a.mode==='days'?' 天':' 次'}">${named&&noteOf(g,i)?'<span>'+esc(lb)+'<i class="ni">說明</i></span>':esc(lb)}${v&&!(a?a.hideCnt:c.hideCnt)?`<small>${a?v+'/'+a.n:v+' 次'}</small>`:''}</button>`}).join('');
       return `<div class="grp"><h3>${esc(g.name)}<span>${a&&inScope(g)?`已達標 ${ok} / ${isList?r.total:g.count}`:`共 ${g.count} ${esc(c.unit)}`}</span></h3><div class="wall${named?' named':''}">${tiles}</div></div>`}).join('')}<div id="noteBox"></div><div id="pickbar"></div>
-    ${qOpen||msg?`<div class="quick" style="margin-top:16px">
+    ${qOpen||msg?`<div class="quick" style="margin-top:16px">${whoHTML()}
       <div class="qrow">${gsel}<input type="text" id="qIn" inputmode="numeric" placeholder="號碼，例如 1-20, 35, 40" aria-label="號碼範圍"></div>
       <div class="qrow"><input type="date" id="qDate" value="${esc(ckDate)}" aria-label="打卡日期"><button class="go" id="qGo">打卡</button><button class="qclose" data-qclose="1">收起</button></div>
       ${msg?`<p class="msg">${esc(msg)}</p>`:''}
@@ -1035,6 +1038,14 @@ function render(){applyTheme();award();renderPf();renderStats();renderAchs();ren
   $('mtOpen').addEventListener('click',()=>{renderMt();d.showModal();loadCh()})}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+let SWAP=false,WHO=null,WHOpf=null;
+const whoOn=()=>{try{return isOwner()&&PR.list.length>1}catch(e){return false}};
+function whoSet(){if(WHOpf!==PR.cur||!WHO){WHO=new Set([PR.cur]);WHOpf=PR.cur}for(const id of [...WHO])if(!PR.list.some(p=>p.id===id))WHO.delete(id);if(!WHO.size)WHO.add(PR.cur);return WHO}
+function whoHTML(){if(!whoOn())return '';const W=whoSet();return `<div class="who"><span>幫誰打卡</span>${PR.list.map(p=>`<button class="whoc" data-who="${esc(p.id)}" aria-pressed="${W.has(p.id)}">${esc(p.name)}</button>`).join('')}</div>`}
+function applyWho(fn){const W=whoOn()?whoSet():new Set([PR.cur]);let n=0;
+  for(const id of W){if(id===PR.cur)continue;try{const k=lsKey(id),X=JSON.parse(localStorage.getItem(k)||'null');if(!X)continue;X.days=X.days||{};X.log=X.log||[];X.clog=X.clog||[];X.items=X.items||[];X.achievements=X.achievements||[];
+    const keep=S;SWAP=true;S=X;try{fn()}finally{S=keep;SWAP=false}localStorage.setItem(k,JSON.stringify(X));n++}catch(e){}}
+  if(W.has(PR.cur))fn();else change();return n}
 function checkIn(day,note){if(!S.days[day])S.days[day]={note:note||''};else if(note!=null)S.days[day].note=note}
 function unDay(d){if(S.days[d]&&!dayActive(d)&&!S.days[d].note)delete S.days[d]}
 function addAmt(id,n){
@@ -1071,7 +1082,7 @@ function parseKeys(c,gid,str){
     if(a<1||b>g.count||b-a>3000){bad.push(part);continue}for(let i=a;i<=b;i++)keys.push(g.id+':'+i)}
   return{keys,bad,g};
 }
-function change(){S.sample=false;render();dirty=true;setSt('有未儲存的變更…');clearTimeout(timer);timer=setTimeout(save,300)}
+function change(){if(SWAP)return;S.sample=false;render();dirty=true;setSt('有未儲存的變更…');clearTimeout(timer);timer=setTimeout(save,300)}
 function setSt(t){$('saveSt').textContent=t}
 let pfAdd=false;
 function renderPf(){const el=$('pf');if(!el)return;
@@ -1108,7 +1119,7 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   if(b.id==='dayCopy'){copyTxt(dayTxt,b);return}
   if(b.dataset.calm){calAll=b.dataset.calm==='1';try{localStorage.setItem('dwe-cal-all',calAll?'1':'0')}catch(e){}renderCal();return}const d=b.dataset;const c=coll(tab);
-  if(b.id==='checkBtn'){const t0=todayS(),cv=$('ckDay').value,t=cv&&cv<=t0?cv:t0;const had=!!S.days[t];const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);checkIn(t,nt);if(!had||nt||tg){const e={id:uid(),d:t,t:t===t0?now():'補',ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}$('tagIn').value='';if(t!==t0)$('noteIn').value='';change();return}
+  if(b.id==='checkBtn'){const t0=todayS(),cv=$('ckDay').value,t=cv&&cv<=t0?cv:t0;const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);applyWho(()=>{const had=!!S.days[t];checkIn(t,nt);if(!had||nt||tg){const e={id:uid(),d:t,t:t===t0?now():'補',ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}});$('tagIn').value='';if(t!==t0)$('noteIn').value='';change();return}
   if(b.id==='addBtn'){const id='i'+uid();S.items.push({id,name:'新的教材',unit:'本',target:10,cur:0,color:COLORS[S.items.length%COLORS.length],style:'solid',step:1});editing=id;change();return}
   if(b.id==='addAch'){const id='a'+uid();const c0=c||S.collections[0];S.achievements.push({id,name:'挑戰 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;change();return}
   if(d.astart){const a=S.achievements.find(x=>x.id===d.astart);if(a){delete a.todo;a.start=todayS();if(editing===a.id)editing=null;change()}return}
@@ -1131,8 +1142,8 @@ document.addEventListener('click',ev=>{
   if(b.id==='rmBtn'){rmMode=!rmMode;renderColl();return}
   if(b.id==='qGo'&&c){const gs=$('qGroup')||$('gView');const r=parseKeys(c,gs?gs.value:c.groups[0].id,$('qIn').value);
     msg=r.bad.length?`看不懂或超出範圍：${r.bad.join('、')}（${r.g?r.g.name+' 只有 1 到 '+r.g.count:''}）`:r.keys.length?`已打卡 ${r.keys.length} ${c.unit}`:'請先輸入號碼';
-    if(r.keys.length&&!r.bad.length){cCheck(c,r.keys);$('qIn').value=''}else renderColl();msg='';return}
-  if(b.id==='pkGo'&&c){const ks=[...pick];pick.clear();if(ckEnd&&ckEnd>ckDate){const e=ckEnd;ckEnd='';cCheckRange(c,ks,ckDate,e)}else{ckEnd='';cCheck(c,ks)}return}
+    if(r.keys.length&&!r.bad.length){applyWho(()=>cCheck(c,r.keys));$('qIn').value=''}else renderColl();msg='';return}
+  if(b.id==='pkGo'&&c){const ks=[...pick];pick.clear();if(ckEnd&&ckEnd>ckDate){const e=ckEnd;ckEnd='';applyWho(()=>cCheckRange(c,ks,ckDate,e))}else{ckEnd='';applyWho(()=>cCheck(c,ks))}return}
   if(b.id==='pkRm'&&c){const ks=[...pick];pick.clear();let n=0;for(const k of ks)if(cRemove(c,k))n++;if(!n)renderColl();return}
   if(b.id==='pkClr'){pick.clear();lastK=null;renderColl();return}
   if(d.tab){tab=d.tab;rmMode=false;pick.clear();lastK=null;uiSave();renderTabs();renderColl();return}
@@ -1163,6 +1174,7 @@ document.addEventListener('click',ev=>{
   if(d.add){addAmt(d.id,+d.add);return}
   if(d.addin){addAmt(d.addin,parseFloat($('amt-'+d.addin).value));return}
   if(d.cmore){cMenu=!cMenu;if(!cMenu&&editing&&String(editing).startsWith('c:'))editing=null;renderColl();return}
+  if(d.who){const W=whoSet(),id=d.who;if(W.has(id)){if(W.size>1)W.delete(id)}else W.add(id);document.querySelectorAll('.whoc').forEach(x=>x.setAttribute('aria-pressed',String(W.has(x.dataset.who))));return}
   if(d.qclose){qOpen=false;msg='';renderColl();return}
   if(d.qopen){qOpen=true;renderColl();const q=$('qIn');if(q)q.focus();return}
   if(d.edit){editing=editing===d.edit?null:d.edit;if(!editing)cMenu=false;uiSave();render();return}
