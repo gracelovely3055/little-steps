@@ -405,7 +405,7 @@ html.gated #tabbar{display:none}
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-7</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-8</p>
   </div></dialog>
 </div></main>
 <script>
@@ -595,8 +595,8 @@ function renderColl(){
   $('coll').innerHTML=`
     <div class="qrow qtools ctools"><button data-edit="c:${c.id}">編輯教材</button><button data-addcoll="1">＋ 新增教材</button></div>${ed}
     <div class="viewbar"><label>顯示<select id="lens" aria-label="顯示">${achs.map(x=>`<option value="${x.id}"${x.id===ln?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="all"${ln==='all'?' selected':''}>全部紀錄</option></select></label></div>
-    ${c.groups.map(g=>{const named=g.names.length>0;let ok=0;
-      const tiles=Array.from({length:g.count},(_,j)=>{const i=j+1,k=g.id+':'+i,p=P[k];const v=p?(a&&a.mode==='days'?p.days.size:p.n):0;
+    ${c.groups.map(g=>{if(a&&!inScope(g))return '';const named=g.names.length>0;let ok=0;
+      const tiles=Array.from({length:g.count},(_,j)=>{const i=j+1,k=g.id+':'+i,p=P[k];if(isList&&!inK(k))return '';const v=p?(a&&a.mode==='days'?p.days.size:p.n):0;
         const full=a?inK(k)&&v>=a.n:v>0&&false;if(full)ok++;
         const cls=(full?'full':v>0&&a?'part':'')+(isList&&!inK(k)?' out':'')+(pick.has(k)?' picked':'');const lb=named?numLb(g,i):i;
         return `<button class="tile ${cls}" style="--c:${esc(col)}" data-tap="${k}" aria-pressed="${pick.has(k)}" title="${esc(label(g,i))}：${v}${a&&a.mode==='days'?' 天':' 次'}">${esc(lb)}${v&&!(a?a.hideCnt:c.hideCnt)?`<small>${a?v+'/'+a.n:v+' 次'}</small>`:''}</button>`}).join('');
