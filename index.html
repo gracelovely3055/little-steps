@@ -403,7 +403,7 @@ html.gated #tabbar{display:none}
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-2</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-3</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1156,7 +1156,7 @@ function gateUI(){const up=gMode==='up',rs=gMode==='reset',nw=gMode==='new';
   $('gPw').placeholder=nw?'新密碼（至少 6 個字）':'密碼';$('gPw').autocomplete=up||nw?'new-password':'current-password';
   {const g=!!CFG.google&&(gMode==='in'||gMode==='up');$('gGoogle').hidden=!g;$('gOr').hidden=!g}
   $('gUp').hidden=gMode!=='in';$('gFg').hidden=gMode!=='in';$('gBack').hidden=gMode==='in'||nw;gateMsg('')}
-if(!CFG.url||!window.supabase){showGate(false);setSt('')}else{
+if(!CFG.url||!window.supabase){showGate(false);setSt('');const em=$('acctEm');if(em)em.textContent='（沒有連上雲端，請重新打開）'}else{
   SB=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   gate.addEventListener('submit',async ev=>{ev.preventDefault();const em=$('gEm').value.trim(),pw=$('gPw').value;const go=$('gGo');go.disabled=true;gateMsg('');
     try{if(gMode==='in'){const{error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
