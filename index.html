@@ -373,7 +373,7 @@ html.gated #tabbar{display:none}
   <section class="card" id="achievements" data-pg="log" aria-label="成就">
     <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M9 16h6v4H9z"/></svg></span><div><h2><button id="achFold" class="aname" aria-expanded="true">來蒐集貼紙吧！<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
     <div id="achs"></div>
-    <div class="foot"><button id="addAch" class="add">＋ 新增成就</button><button id="chOpen" class="add" hidden>挑戰</button><span class="save" id="saveSt" aria-live="polite"></span></div>
+    <div class="foot"><button id="addAch" class="add">＋ 新增挑戰</button><button id="chOpen" class="add" hidden>挑戰</button><span class="save" id="saveSt" aria-live="polite"></span></div>
   </section>
   <section class="card" id="stickers" data-pg="log" aria-label="貼紙冊">
     <div class="sh"><span class="ic" style="--ic:#ec6fa0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-6 7H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v5"/><path d="m10 7 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L7 9.3 9 9z"/></svg></span><div><h2><button id="stkFold" class="aname" aria-expanded="true">貼紙冊<span class="chev" aria-hidden="true">▾</span></button></h2></div></div>
@@ -528,7 +528,7 @@ const colorPick=(id,cur,attr)=>`<div class="wide"><span class="note">顏色</spa
 const styleSel=(id,cur)=>`<label>樣式<select data-f="style" data-id="${id}">${[['solid','實心'],['stripe','條紋'],['dots','圓點'],['stars','星星'],['hearts','愛心'],['candy','糖果條紋'],['wave','波浪'],['grad','漸層'],['shine','亮面'],['rainbow','彩虹']].map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${l}</option>`).join('')}</select></label>`;
 
 function renderAchs(){
-  if(!S.achievements.length){$('achs').innerHTML='<p class="empty">還沒有成就。按「＋ 新增成就」設定一個目標。</p>';return}
+  if(!S.achievements.length){$('achs').innerHTML='<p class="empty">還沒有成就。按「＋ 新增挑戰」設定一個目標。</p>';return}
   const H=S.achievements.map((a,ix)=>{
     const r=achCalc(a),p=r.total?r.done/r.total*100:0;const c=coll(a.c);
     const ed=editing===a.id?`<div class="editor">
