@@ -405,7 +405,7 @@ html.gated #tabbar{display:none}
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-6</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-7</p>
   </div></dialog>
 </div></main>
 <script>
@@ -535,6 +535,7 @@ function renderAchs(){
     const r=achCalc(a),p=r.total?r.done/r.total*100:0;const c=coll(a.c);
     const ed=editing===a.id?`<div class="editor">
       <label class="wide">成就名稱<input data-a="name" data-id="${a.id}" value="${esc(a.name)}" maxlength="40"></label>
+      <label class="wide">說明（選填）<input data-a="desc" data-id="${a.id}" value="${esc(a.desc||'')}" maxlength="80"></label>
       <label>教材<select data-a="c" data-id="${a.id}">${S.collections.map(x=>`<option value="${x.id}"${x.id===a.c?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
       <label>範圍<select data-a="g" data-id="${a.id}"><option value="*">全部</option>${(c?c.groups:[]).map(g=>`<option value="${g.id}"${g.id===a.g?' selected':''}>${esc(g.name)}</option>`).join('')}${(c?c.groups:[]).map(g=>`<option value="list:${g.id}"${'list:'+g.id===a.g?' selected':''}>${c.groups.length>1?esc(g.name)+' ':''}指定號碼</option>`).join('')}</select></label>${a.g&&a.g.startsWith('list:')?`<label class="wide">號碼<textarea data-a="list" data-id="${a.id}" inputmode="numeric" placeholder="1, 5, 8, 46-52">${esc((a.list||[]).join(', '))}</textarea></label>`:''}
       <label>每一項至少<input data-a="n" data-id="${a.id}" type="number" inputmode="numeric" min="1" step="1" value="${a.n}"></label>
@@ -546,11 +547,11 @@ function renderAchs(){
     </div>`:'';
     if(a.todo)return `<div class="item todo">
       <div class="ih"><h3><button class="aname" data-rule="${a.id}" aria-expanded="${ruleOpen.has(a.id)}">${esc(a.name)}<span class="chev" aria-hidden="true">▾</span></button></h3><span class="amt num">${r.total} ${esc(r.unit)}</span></div>
-      <p class="rule"${ruleOpen.has(a.id)?'':' hidden'}>${esc(scopeName(a))}，每${esc(r.unit||'項')}${a.mode==='days'?'累計打卡':'打卡'} ${a.n} ${a.mode==='days'?'天':'次'}</p>
+      <p class="rule"${ruleOpen.has(a.id)?'':' hidden'}>${a.desc?esc(a.desc)+'<br>':''}${esc(scopeName(a))}，每${esc(r.unit||'項')}${a.mode==='days'?'累計打卡':'打卡'} ${a.n} ${a.mode==='days'?'天':'次'}</p>
       <div class="acts"><button class="go" data-astart="${a.id}">開始</button><button class="ed" data-edit="${a.id}" aria-expanded="${editing===a.id}">編輯</button></div>${ed}</div>`;
     return `<div class="item">
       <div class="ih"><h3><button class="aname" data-rule="${a.id}" aria-expanded="${ruleOpen.has(a.id)}">${esc(a.name)}<span class="chev" aria-hidden="true">▾</span></button>${r.doneDate?`<span class="badge">${esc(md(r.doneDate))} 達成！</span>`:''}</h3><span class="amt num"><b>${r.done}</b> / ${r.total} ${esc(r.unit)}</span></div>
-      <p class="rule"${ruleOpen.has(a.id)?'':' hidden'}>${esc(scopeName(a))}，每${esc(r.unit||'項')}${a.mode==='days'?'累計打卡':'打卡'} ${a.n} ${a.mode==='days'?'天':'次'}・從 ${esc(a.start.replace(/-/g,'/'))} 起算</p>
+      <p class="rule"${ruleOpen.has(a.id)?'':' hidden'}>${a.desc?esc(a.desc)+'<br>':''}${esc(scopeName(a))}，每${esc(r.unit||'項')}${a.mode==='days'?'累計打卡':'打卡'} ${a.n} ${a.mode==='days'?'天':'次'}・從 ${esc(a.start.replace(/-/g,'/'))} 起算</p>
       ${barHTML(a.name,p,a.color,a.style)}
       <div class="acts"${ruleOpen.has(a.id)||editing===a.id?'':' hidden'}><button data-see="${a.id}">看進度</button><button class="ed" data-edit="${a.id}" aria-expanded="${editing===a.id}">編輯</button></div>${ed}</div>`;
   });
@@ -920,13 +921,13 @@ function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;ret
 function renderChBtn(){const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰')}
 function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
 function renderCh(){const el=$('chBody');if(!CH.length){el.innerHTML='<p class="empty">目前沒有挑戰。</p>';return}
-  el.innerHTML=CH.map(x=>{const d=x.data||{},had=chAdded(x.id);return `<div class="chi"><span class="dot" style="background:${esc(d.color||'#ccc')}"></span><div><b>${esc(d.name||'挑戰')}</b><small>${esc(chRule(d))}</small></div>${had?'<button disabled>已加入</button>':`<button class="go" data-chgo="${esc(x.id)}">開始</button>`}${isOwner()?`<button class="danger" data-chdel="${esc(x.id)}">下架</button>`:''}</div>`}).join('')}
+  el.innerHTML=CH.map(x=>{const d=x.data||{},had=chAdded(x.id);return `<div class="chi"><span class="dot" style="background:${esc(d.color||'#ccc')}"></span><div><b>${esc(d.name||'挑戰')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(chRule(d))}</small></div>${had?'<button disabled>已加入</button>':`<button class="go" data-chgo="${esc(x.id)}">開始</button>`}${isOwner()?`<button class="danger" data-chdel="${esc(x.id)}">下架</button>`:''}</div>`}).join('')}
 function chStart(id){const x=CH.find(y=>y.id===id);if(!x||chAdded(id))return;const d=x.data||{};let cid=d.c,g=d.g||'*';
   if(!coll(cid)){const byName=d.coll&&S.collections.find(y=>y.name===d.coll.name);if(byName){cid=byName.id;if(g!=='*'){const gid=g.replace(/^list:/,'');if(!byName.groups.some(z=>z.id===gid))g='*'}}else if(d.coll){S.collections.push(clone(d.coll));cid=d.coll.id}else return}
-  const a={id:'a'+uid(),name:d.name||'挑戰',c:cid,g,n:d.n||1,mode:d.mode||'days',start:todayS(),color:d.color||COLORS[0],style:d.style||'solid',ch:id};if(Array.isArray(d.list))a.list=d.list.slice();if(d.hideCnt)a.hideCnt=true;
+  const a={id:'a'+uid(),name:d.name||'挑戰',c:cid,g,n:d.n||1,mode:d.mode||'days',start:todayS(),color:d.color||COLORS[0],style:d.style||'solid',ch:id};if(Array.isArray(d.list))a.list=d.list.slice();if(d.hideCnt)a.hideCnt=true;if(d.desc)a.desc=d.desc;
   S.achievements.push(a);ruleOpen.add(a.id);change();renderCh();renderChBtn();showToast(`已開始「${a.name}」`,null)}
 async function chPub(aid){const a=S.achievements.find(y=>y.id===aid);if(!a||!isOwner())return;const c=coll(a.c);
-  const d={src:a.id,name:a.name,c:a.c,g:a.g,n:a.n,mode:a.mode,color:a.color,style:a.style,coll:c?clone(c):null};if(a.list)d.list=a.list.slice();if(a.hideCnt)d.hideCnt=true;
+  const d={src:a.id,name:a.name,c:a.c,g:a.g,n:a.n,mode:a.mode,color:a.color,style:a.style,coll:c?clone(c):null};if(a.list)d.list=a.list.slice();if(a.hideCnt)d.hideCnt=true;if(a.desc)d.desc=a.desc;
   const{error}=await SB.from('dwe_challenges').insert({data:d});showToast(error?'發布失敗：'+error.message:`已發布「${a.name}」`,null);await loadCh();renderAchs()}
 async function chDel(id){if(!isOwner())return;const{error}=await SB.from('dwe_challenges').update({active:false}).eq('id',id);showToast(error?'下架失敗：'+error.message:'已下架',null);await loadCh()}
 function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn()}
