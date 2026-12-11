@@ -424,7 +424,7 @@ html.gated #tabbar{display:none}
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-32</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-33</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1060,7 +1060,7 @@ function render(){applyTheme();award();renderPf();renderStats();renderAchs();ren
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 let SWAP=false,WHO=null,WHOpf=null;
-const whoOn=()=>{try{return isOwner()&&PR.list.length>1}catch(e){return false}};
+const whoOn=()=>{try{return PR.list.length>1}catch(e){return false}};
 function whoSet(){if(WHOpf!==PR.cur||!WHO){WHO=new Set([PR.cur]);WHOpf=PR.cur}for(const id of [...WHO])if(!PR.list.some(p=>p.id===id))WHO.delete(id);if(!WHO.size)WHO.add(PR.cur);return WHO}
 function whoHTML(){if(!whoOn())return '';const W=whoSet();return `<div class="who"><span>幫誰打卡</span>${PR.list.map(p=>`<button class="whoc" data-who="${esc(p.id)}" aria-pressed="${W.has(p.id)}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join('')}</div>`}
 function applyWho(fn){const W=whoOn()?whoSet():new Set([PR.cur]);let n=0;
