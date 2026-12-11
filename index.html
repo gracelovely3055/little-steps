@@ -431,7 +431,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-54</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-55</p>
   </div></dialog>
 </div></main>
 <script>
@@ -540,7 +540,7 @@ const scopeKeys=a=>{if(a.g&&a.g.startsWith('list:')){const g=listG(a);return g?[
 const scopeName=a=>{const c=coll(a.c);if(!c)return'（已刪除的教材）';if(a.g&&a.g.startsWith('list:')){const g=listG(a);return c.name+(c.groups.length>1&&g?' '+g.name:'')+' 指定 '+scopeKeys(a).length+' '+c.unit}if(a.g==='*')return c.name+' 全部';const g=c.groups.find(x=>x.id===a.g);return c.name+' '+(g?g.name:'（已刪除的分組）')};
 function achCalc(a){
   const c=coll(a.c);const valid=new Set(scopeKeys(a));const total=valid.size;
-  const per={},ent=S.clog.filter(e=>e.c===a.c&&e.d>=a.start).sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
+  const per={},ent=S.clog.filter(e=>e.c===a.c&&e.d>=a.start&&!(a.sinceTs&&e.d===a.start&&(e.ts||0)<a.sinceTs)).sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
   let done=0,doneDate=null;
   for(const e of ent)for(const k of e.k){if(!valid.has(k))continue;
     const p=per[k]||(per[k]={n:0,days:new Set()});const before=a.mode==='days'?p.days.size:p.n;
@@ -1016,8 +1016,8 @@ function renderCh(){const el=$('chBody');if(!CH.length){el.innerHTML='<p class="
   el.innerHTML=CH.map(x=>{const d=x.data||{},act=chActive(x.id),had=chAdded(x.id),own=isOwner()&&d.src&&S.achievements.some(a=>a.id===d.src&&!a.won);return `<div class="chi"><span class="dot" style="background:${esc(d.color||'#ccc')}"></span><div><b>${esc(d.name||'挑戰')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(chRule(d))}</small></div>${act||own?'<button disabled>進行中</button>':`<button class="go" data-chgo="${esc(x.id)}">${had?'再挑戰一次':'開始'}</button>`}${isOwner()?`<button class="danger" data-chdel="${esc(x.id)}">下架</button>`:''}</div>`}).join('')}
 function chStart(id){const x=CH.find(y=>y.id===id);if(!x||chActive(id))return;const d=x.data||{};let cid=d.c,g=d.g||'*';
   if(!coll(cid)){const byName=d.coll&&S.collections.find(y=>y.name===d.coll.name);if(byName){cid=byName.id;if(g!=='*'){const gid=g.replace(/^list:/,'');if(!byName.groups.some(z=>z.id===gid))g='*'}}else if(d.coll){S.collections.push(clone(d.coll));cid=d.coll.id}else return}
-  let st=todayS();for(const y of S.achievements)if(y.ch===id&&y.won&&y.won>=st){const t=parse(y.won);t.setDate(t.getDate()+1);st=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
-  const a={id:'a'+uid(),name:d.name||'挑戰',c:cid,g,n:d.n||1,mode:d.mode||'days',start:st,color:d.color||COLORS[0],style:d.style||'solid',ch:id};if(Array.isArray(d.list))a.list=d.list.slice();if(d.hideCnt)a.hideCnt=true;if(d.desc)a.desc=d.desc;
+  const st=todayS();let since=0;for(const y of S.achievements)if(y.ch===id&&y.won&&y.won>=st)since=Date.now();
+  const a={id:'a'+uid(),name:d.name||'挑戰',c:cid,g,n:d.n||1,mode:d.mode||'days',start:st,color:d.color||COLORS[0],style:d.style||'solid',ch:id};if(since)a.sinceTs=since;if(Array.isArray(d.list))a.list=d.list.slice();if(d.hideCnt)a.hideCnt=true;if(d.desc)a.desc=d.desc;
   S.achievements.push(a);ruleOpen.add(a.id);change();renderCh();renderChBtn();showToast(`已開始「${a.name}」`,null)}
 async function chPub(aid){const a=S.achievements.find(y=>y.id===aid);if(!a||!isOwner())return;const c=coll(a.c);
   const d={src:a.id,name:a.name,c:a.c,g:a.g,n:a.n,mode:a.mode,color:a.color,style:a.style,coll:c?clone(c):null};if(a.list)d.list=a.list.slice();if(a.hideCnt)d.hideCnt=true;if(a.desc)d.desc=a.desc;
@@ -1106,7 +1106,7 @@ function addAmt(id,n){
 }
 function cCheck(c,keys){
   if(!keys.length)return;const d=ckDate;const last=S.clog[S.clog.length-1];
-  if(last&&last.c===c.id&&last.d===d&&Date.now()-(last.ts||0)<180000){last.k.push(...keys);last.ts=Date.now()}
+  if(last&&last.c===c.id&&last.d===d&&Date.now()-(last.ts||0)<180000&&!S.achievements.some(x=>x.sinceTs&&x.sinceTs>(last.ts||0))){last.k.push(...keys);last.ts=Date.now()}
   else S.clog.push({id:uid(),c:c.id,d,t:d===todayS()?now():'補',ts:Date.now(),k:keys});
   if(!c.noDay)checkIn(d);change();
 }
