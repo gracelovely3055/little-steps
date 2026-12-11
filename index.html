@@ -273,6 +273,8 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 #chOpen{margin-left:auto;flex:none;position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}#chOpen[hidden]{display:none}#chOpen svg{width:100%;height:100%;display:block}#chOpen:active{transform:scale(.92)}
 #chN{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f0607f;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}#chN[hidden]{display:none}
 #fbIn{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical}#fbBox{margin-top:10px;max-height:50vh;overflow:auto}#fbBox .fbi{padding:10px 0;border-top:1px solid var(--line);white-space:pre-wrap;font-size:14px}#fbBox .fbi small{display:block;color:var(--mute);margin-bottom:2px}
+#mtOpen{margin-left:auto;flex:none;position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}#mtOpen[hidden]{display:none}#mtOpen svg{width:100%;height:100%;display:block}#mtOpen:active{transform:scale(.92)}#mtN{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f0607f;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}#mtN[hidden]{display:none}
+#mtBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#mtBody .chi:first-child{border-top:0}#mtBody .chi>div{flex:1;min-width:0}#mtBody .chi b{display:block}#mtBody .chi small{color:var(--mute)}#mtBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#mtBody h3{font-size:14px;color:var(--mute);margin:16px 0 2px}
 #chBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#chBody .chi:first-child{border-top:0}#chBody .chi>div{flex:1;min-width:0}#chBody .chi b{display:block}#chBody .chi small{color:var(--mute)}#chBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#chBody .chi .dot{flex:none;width:14px;height:14px;border-radius:50%}
 #gate .gl{display:flex;justify-content:space-between;gap:8px}
 #gate .gl button{background:none;border:0;color:var(--cob2);font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
@@ -356,7 +358,7 @@ html.gated #tabbar{display:none}
     </div>
   </section>
   <section class="card" id="cards" data-pg="today" aria-label="教材打卡">
-    <div class="sh"><span class="ic" style="--ic:var(--cob)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="m15 17.5 2 2 4-4"/></svg></span><div><h2>教材打卡</h2></div></div>
+    <div class="sh"><span class="ic" style="--ic:var(--cob)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="m15 17.5 2 2 4-4"/></svg></span><div><h2>教材打卡</h2></div><button id="mtOpen" hidden aria-label="教材庫"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="25" width="26" height="9" rx="2.5" fill="#9ccbf0" stroke="#fff" stroke-width="2"/><rect x="9" y="16" width="23" height="9" rx="2.5" fill="#ffd66b" stroke="#fff" stroke-width="2"/><rect x="6" y="7" width="25" height="9" rx="2.5" fill="#f4a3b8" stroke="#fff" stroke-width="2"/><path d="M10 11.5h12M12 20.5h11M11 29.5h13" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="m31 3 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#ffc53d" stroke="#fff" stroke-width="1"/></svg><i id="mtN" hidden></i></button></div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div id="coll"></div>
   </section>
@@ -399,6 +401,10 @@ html.gated #tabbar{display:none}
     <div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><h2>貼紙挑戰</h2></div><button id="chX" class="bkx" aria-label="關閉">✕</button></div>
     <div id="chBody"></div>
   </dialog>
+  <dialog class="sheet" id="mtDlg" aria-label="教材庫">
+    <div class="sh"><span class="ic" style="--ic:var(--cob)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/></svg></span><div><h2>教材庫</h2></div><button id="mtX" class="bkx" aria-label="關閉">✕</button></div>
+    <div id="mtBody"></div>
+  </dialog>
   <dialog class="sheet" id="backup" aria-label="設定">
     <div class="sh"><span class="ic" style="--ic:#3fae80" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><h2>設定</h2></div><button id="bkClose" class="bkx" aria-label="關閉">✕</button></div>
     <div id="bkBody">
@@ -407,7 +413,7 @@ html.gated #tabbar{display:none}
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-14</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-15</p>
   </div></dialog>
 </div></main>
 <script>
@@ -932,12 +938,12 @@ function bookClick(b){
   if(b.id==='bookDel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？再按一次';return true}
     const gone=(S.blog||[]).filter(x=>x.b===bkEd.id);S.blog=(S.blog||[]).filter(x=>x.b!==bkEd.id);for(const e of gone)unDay(e.d);S.books=(S.books||[]).filter(x=>x.id!==bkEd.id);for(const p of PR.list)if(p.id!==PR.cur)try{const X=JSON.parse(localStorage.getItem(lsKey(p.id))||'null');if(X&&(X.blog||[]).some(e=>e.b===bkEd.id)){X.blog=X.blog.filter(e=>e.b!==bkEd.id);localStorage.setItem(lsKey(p.id),JSON.stringify(X))}}catch(e){}bkEd=null;$('bookDlg').close();change();return true}
   return false}
-const OWNER='66f0b63d-db59-4fb4-aa9e-cfffacf4e51f';let CH=[];
+const OWNER='66f0b63d-db59-4fb4-aa9e-cfffacf4e51f';let CH=[],MT=[];
 function isOwner(){try{return UID===OWNER}catch(e){return false}}
-async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;CH=data||[]}catch(e){CH=[]}renderChBtn();if(isOwner())renderAchs();if($('chDlg').open)renderCh()}
+async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;const all=data||[];CH=all.filter(x=>!(x.data&&x.data.kind==='coll'));MT=all.filter(x=>x.data&&x.data.kind==='coll')}catch(e){CH=[];MT=[]}renderChBtn();if(isOwner())renderAchs();if($('chDlg').open)renderCh();if($('mtDlg').open)renderMt()}
 function chActive(id){return S.achievements.some(a=>a.ch===id&&!a.won)}
 function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner()))}
-function renderChBtn(){const fl=$('fbList');if(fl)fl.hidden=!isOwner();const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰')}
+function renderChBtn(){const fl=$('fbList');if(fl)fl.hidden=!isOwner();const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰');renderMtBtn()}
 function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
 function renderCh(){const el=$('chBody');if(!CH.length){el.innerHTML='<p class="empty">目前沒有挑戰。</p>';return}
   el.innerHTML=CH.map(x=>{const d=x.data||{},act=chActive(x.id),had=chAdded(x.id),own=isOwner()&&d.src&&S.achievements.some(a=>a.id===d.src&&!a.won);return `<div class="chi"><span class="dot" style="background:${esc(d.color||'#ccc')}"></span><div><b>${esc(d.name||'挑戰')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(chRule(d))}</small></div>${act||own?'<button disabled>進行中</button>':`<button class="go" data-chgo="${esc(x.id)}">${had?'再挑戰一次':'開始'}</button>`}${isOwner()?`<button class="danger" data-chdel="${esc(x.id)}">下架</button>`:''}</div>`}).join('')}
@@ -950,6 +956,18 @@ async function chPub(aid){const a=S.achievements.find(y=>y.id===aid);if(!a||!isO
   const d={src:a.id,name:a.name,c:a.c,g:a.g,n:a.n,mode:a.mode,color:a.color,style:a.style,coll:c?clone(c):null};if(a.list)d.list=a.list.slice();if(a.hideCnt)d.hideCnt=true;if(a.desc)d.desc=a.desc;
   const{error}=await SB.from('dwe_challenges').insert({data:d});showToast(error?'發布失敗：'+error.message:`已發布「${a.name}」`,null);await loadCh();renderAchs()}
 async function chDel(id){if(!isOwner())return;const{error}=await SB.from('dwe_challenges').update({active:false}).eq('id',id);showToast(error?'下架失敗：'+error.message:'已下架',null);await loadCh()}
+function mtHas(d){const c=d&&d.coll;if(!c)return null;const nm=String(c.name||'').trim().toLowerCase();return S.collections.find(y=>y.id===c.id)||S.collections.find(y=>String(y.name||'').trim().toLowerCase()===nm)||null}
+function mtPubOf(cid){return MT.find(x=>x.data&&x.data.coll&&x.data.coll.id===cid)}
+function renderMtBtn(){const b=$('mtOpen');if(!b)return;const n=MT.filter(x=>!mtHas(x.data)).length;b.hidden=!MT.length&&!isOwner();const c=$('mtN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`教材庫（${n} 個新的）`:'教材庫')}
+function mtInfo(c){const gs=(c&&c.groups)||[],t=gs.reduce((a,g)=>a+(+g.count||0),0);return (gs.length>1?gs.length+' 組・':'')+'共 '+t+' '+(c.unit||'項')}
+function renderMt(){const el=$('mtBody');let h='';
+  h+=MT.length?MT.map(x=>{const d=x.data||{},c=d.coll||{},had=mtHas(d);return `<div class="chi"><div><b>${esc(c.name||'教材')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(mtInfo(c))}</small></div>${had?'<button disabled>已加入</button>':`<button class="go" data-mtadd="${esc(x.id)}">加入</button>`}${isOwner()?`<button class="danger" data-mtdel="${esc(x.id)}">下架</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>';
+  if(isOwner()){h+='<h3>發布我的教材</h3>'+S.collections.map(c=>{const p=mtPubOf(c.id);return `<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-mtpub="${esc(c.id)}">${p?'更新內容':'發布'}</button></div>`}).join('')}
+  el.innerHTML=h}
+function mtAdd(id){const x=MT.find(y=>y.id===id);if(!x||mtHas(x.data))return;const c=clone(x.data.coll);if(!c||!Array.isArray(c.groups))return;S.collections.push(c);change();renderMt();renderMtBtn();showToast(`已加入「${c.name}」`,null)}
+async function mtPub(cid){if(!isOwner())return;const c=coll(cid);if(!c)return;const p=mtPubOf(cid);const cc=clone(c);delete cc.noDay;delete cc.hideCnt;const d={kind:'coll',name:c.name,coll:cc};
+  const{error}=p?await SB.from('dwe_challenges').update({data:Object.assign({},p.data,d)}).eq('id',p.id):await SB.from('dwe_challenges').insert({data:d});
+  showToast(error?'發布失敗：'+error.message:(p?`已更新「${c.name}」`:`已發布「${c.name}」`),null);await loadCh()}
 async function fbSend(){const t=$('fbIn').value.trim(),m=$('fbMsg');if(!t){m.textContent='請先寫下你的想法';return}if(!SB||!UID){m.textContent='要先登入才能送出';return}
   const b=$('fbGo');b.disabled=true;m.textContent='送出中…';try{const{error}=await SB.from('dwe_feedback').insert({text:t,email:($('acctEm').textContent||'').slice(0,200)});if(error)throw error;$('fbIn').value='';m.textContent='收到了，謝謝你的回饋！'}catch(e){m.textContent='送出失敗，請稍後再試'}b.disabled=false}
 async function fbShow(){const bx=$('fbBox');if(!bx.hidden){bx.hidden=true;return}bx.hidden=false;bx.innerHTML='<p class="note">讀取中…</p>';
@@ -960,6 +978,9 @@ function render(){applyTheme();award();renderPf();renderStats();renderAchs();ren
 {const d=$('chDlg');$('chX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.chgo)chStart(b.dataset.chgo);else if(b.dataset.chdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定下架？';return}chDel(b.dataset.chdel)}});
   $('chOpen').addEventListener('click',()=>{renderCh();d.showModal();loadCh()})}
+{const d=$('mtDlg');$('mtX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mtadd)mtAdd(b.dataset.mtadd);else if(b.dataset.mtpub){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定？';return}b.disabled=true;mtPub(b.dataset.mtpub)}else if(b.dataset.mtdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定下架？';return}chDel(b.dataset.mtdel)}});
+  $('mtOpen').addEventListener('click',()=>{renderMt();d.showModal();loadCh()})}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 function checkIn(day,note){if(!S.days[day])S.days[day]={note:note||''};else if(note!=null)S.days[day].note=note}
