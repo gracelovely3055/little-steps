@@ -431,7 +431,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-46</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-47</p>
   </div></dialog>
 </div></main>
 <script>
@@ -520,7 +520,7 @@ const label=(g,i)=>g.names&&g.names[i-1]?String(g.names[i-1]).split('｜')[0].tr
 const noteOf=(g,i)=>{const n=g&&g.names&&g.names[i-1];const j=n?String(n).indexOf('｜'):-1;return j>=0?String(n).slice(j+1).trim():''};
 let GV={};try{GV=JSON.parse(localStorage.getItem('dwe-gv')||'{}')}catch(e){}
 const manyG=c=>c.groups.length>=8;const pagedG=c=>manyG(c)||(sbsOn()&&c.groups.length>=2);
-const gvAuto={};const sbsOn=()=>{try{return isOwner()}catch(e){return false}};
+const gvAuto={};const sbsOn=()=>true;
 const gDone=(c,g)=>{const K=new Set();for(const e of S.clog)if(e.c===c.id)for(const k of e.k)K.add(k);for(let i=1;i<=g.count;i++)if(!K.has(g.id+':'+i))return false;return g.count>0};
 function gStrip(c,cur,vis){const K=new Set();for(const e of S.clog)if(e.c===c.id)for(const k of e.k)K.add(k);const dn=g=>{if(!g.count)return false;for(let i=1;i<=g.count;i++)if(!K.has(g.id+':'+i))return false;return true};
   const gs=c.groups.filter(vis),secs=[...new Set(gs.map(g=>g.sec||''))].filter(Boolean),two=secs.length>1;const list=two?gs.filter(g=>(g.sec||'')===(cur.sec||'')):gs;
