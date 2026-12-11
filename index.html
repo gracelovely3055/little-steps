@@ -431,7 +431,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-47</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-48</p>
   </div></dialog>
 </div></main>
 <script>
@@ -526,7 +526,7 @@ function gStrip(c,cur,vis){const K=new Set();for(const e of S.clog)if(e.c===c.id
   const gs=c.groups.filter(vis),secs=[...new Set(gs.map(g=>g.sec||''))].filter(Boolean),two=secs.length>1;const list=two?gs.filter(g=>(g.sec||'')===(cur.sec||'')):gs;
   let h='<div class="gsw"><button class="gvs" data-gvs="-1" hidden></button><button class="gvs" data-gvs="1" hidden></button>';
   if(two)h+='<div class="gstrip gsec">'+secs.map(x=>`<button data-gvsec="${esc(x)}" aria-selected="${x===(cur.sec||'')}">${esc(x)}</button>`).join('')+'</div>';
-  h+='<div class="gstrip'+(two?' glsn':' gsec')+'">'+list.map(g=>`<button data-gvsel="${esc(g.id)}" aria-selected="${g.id===cur.id}">${esc(two?g.name.replace(/^Lesson\s*/i,''):g.name)}${dn(g)?'<i class="gck">✓</i>':''}</button>`).join('')+'</div></div>';
+  h+='<div class="gstrip'+(two?' glsn':' gsec')+'">'+list.map(g=>`<button data-gvsel="${esc(g.id)}" aria-selected="${g.id===cur.id}">${esc(two?g.name.replace(/^Lesson\s*/i,''):g.name)}</button>`).join('')+'</div></div>';
   setTimeout(()=>document.querySelectorAll('.gstrip').forEach(el=>{const b=el.querySelector('[aria-selected=true]');if(b){const l=b.offsetLeft-el.clientWidth/2+b.offsetWidth/2;el.scrollLeft=Math.max(0,l)}}),0);return h}
 function gvOf(c){let g=c.groups.find(x=>x.id===GV[c.id]);if(sbsOn()&&pagedG(c)&&!gvAuto[c.id]){gvAuto[c.id]=1;if(!g||gDone(c,g)){const st=g?c.groups.indexOf(g):0;const nx=c.groups.slice(st).find(x=>!gDone(c,x))||c.groups.find(x=>!gDone(c,x));if(nx){g=nx;GV[c.id]=g.id;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(e){}}}}return g||c.groups[0]}
 const numLb=(g,i)=>{const n=label(g,i);return /^p\.\s*\d/i.test(n)?n:i+'. '+n};
