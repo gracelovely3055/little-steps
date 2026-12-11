@@ -278,7 +278,7 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 #fbIn{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical}#fbBox{margin-top:10px;max-height:50vh;overflow:auto}#fbBox .fbi{padding:10px 0;border-top:1px solid var(--line);white-space:pre-wrap;font-size:14px}#fbBox .fbi small{display:block;color:var(--mute);margin-bottom:2px}
 #mtOpen{margin-left:auto;flex:none;position:relative;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}#mtOpen[hidden]{display:none}#mtOpen svg{width:100%;height:100%;display:block}#mtOpen:active{transform:scale(.92)}#mtN{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f0607f;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}#mtN[hidden]{display:none}
 #usBox{margin-top:10px}#usBox .usn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#usBox .usn div{background:var(--soft);border-radius:14px;padding:10px 4px;text-align:center}#usBox .usn b{display:block;font-size:22px}#usBox .usn small{color:var(--mute);font-size:12px}#usBox h4{margin:14px 0 4px;font-size:14px}#usBox .usr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}#usBox .usr .em{font-weight:600;word-break:break-all}#usBox .usr span:last-child{color:var(--mute)}#usBox details{margin-top:10px;font-size:13px}#usBox summary{cursor:pointer;font-weight:600;padding:4px 0}
-#mtBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#mtBody .chi:first-child{border-top:0}#mtBody .chi>div{flex:1;min-width:0}#mtBody .chi b{display:block}#mtBody .chi small{color:var(--mute)}#mtBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#mtBody .mtnew{display:block;width:100%;margin:10px 0 4px;padding:10px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--cob);font-size:15px}#mtBody .chi button{padding:6px 12px}#mtBody h3{font-size:14px;color:var(--mute);margin:16px 0 2px}
+#mtBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#mtBody .chi:first-child{border-top:0}#mtBody .chi>div{flex:1;min-width:0}#mtBody .chi b{display:block}#mtBody .chi small{color:var(--mute)}#mtBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#mtBody .mtnew{display:block;width:100%;margin:10px 0 4px;padding:10px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--cob);font-size:15px}#mtBody .chi button{padding:6px 12px}#mtBody .mtback{width:auto;padding:6px 14px;border-radius:14px;margin-bottom:10px;font-size:14px;color:var(--mute)}#mtBody .editor{margin-top:6px}#mtBody h3{font-size:14px;color:var(--mute);margin:16px 0 2px}
 #chBody .chi{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}#chBody .chi:first-child{border-top:0}#chBody .chi>div{flex:1;min-width:0}#chBody .chi b{display:block}#chBody .chi small{color:var(--mute)}#chBody .chi button{flex:none;width:auto;padding:6px 14px;border-radius:14px}#chBody .chi .dot{flex:none;width:14px;height:14px;border-radius:50%}
 #gate .gl{display:flex;justify-content:space-between;gap:8px}
 #gate .gl button{background:none;border:0;color:var(--cob2);font:inherit;font-size:14px;padding:6px 2px;cursor:pointer}
@@ -419,7 +419,7 @@ html.gated #tabbar{display:none}
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-22</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-23</p>
   </div></dialog>
 </div></main>
 <script>
@@ -498,7 +498,7 @@ function allBk(){const data={};for(const p of PR.list){let o=null;if(p.id===PR.c
 function putAll(o,L){dirty=false;clearTimeout(timer);{const Xs=L.map(p=>o.data[p.id]);shareColls(Xs);SHB=mergeBooks(Xs,Array.isArray(o.books)?JSON.parse(JSON.stringify(o.books)):[]);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}for(const p of PR.list)try{localStorage.removeItem(lsKey(p.id))}catch(e){}for(const p of L)try{localStorage.setItem(lsKey(p.id),JSON.stringify(o.data[p.id]))}catch(e){}PR={cur:L.some(p=>p.id===o.cur)?o.cur:L[0].id,list:L.map(p=>({id:p.id,name:p.name||'我的進度'}))};prSave();noSave=true;loadPf(PR.cur)}
 let ss={};try{ss=JSON.parse(sessionStorage.getItem('dwe-ui')||'{}')}catch(e){}
 let view=ss.view?new Date(ss.view[0],ss.view[1],1):new Date(new Date().getFullYear(),new Date().getMonth(),1);
-let cMenu=false,qOpen=false;
+let cMenu=false,qOpen=false,mEdit=false;
 let editing=ss.editing||null,tab=ss.tab||(S.collections[0]&&S.collections[0].id),lens=ss.lens||{},rmMode=false,ruleOpen=new Set(),pick=new Set(),lastK=null,ckDate=todayS(),msg='',selDay=ss.sel&&ss.sel<=todayS()?ss.sel:todayS();
 const uiSave=()=>{try{sessionStorage.setItem('dwe-ui',JSON.stringify({view:[view.getFullYear(),view.getMonth()],editing,tab,lens,sel:selDay,y:scrollY}))}catch(e){}};
 let art=null,canSave=true,timer=null,dirty=false;
@@ -577,6 +577,17 @@ function renderAchs(){
   const act=S.achievements.map((a,i)=>a.todo||a.won?'':H[i]).join(''),td=S.achievements.map((a,i)=>a.todo?H[i]:'').join('');
   $('achs').innerHTML=act+(td?`<h3 class="todoh">待辦挑戰</h3>${td}`:'');
 }
+function collEd(c){return editing==='c:'+c.id?`<div class="editor" style="margin-bottom:12px">
+      <label>教材名稱<input data-cf="name" value="${esc(c.name)}" maxlength="30"></label>
+      <label>單位<input data-cf="unit" value="${esc(c.unit)}" maxlength="6" placeholder="張、首…"></label>
+      <label class="chk"><input type="checkbox" data-cf="showCnt"${c.hideCnt?'':' checked'}>顯示打卡次數</label>
+      <label class="chk"><input type="checkbox" data-cf="noDay"${c.noDay?' checked':''}>不計入打卡天數</label>
+      ${c.groups.map((g,i)=>manyG(c)&&g.id!==gvOf(c).id?'':`<div class="wide editor" style="background:var(--card);margin:0">
+        <label>分組名稱<input data-gf="name" data-gi="${i}" value="${esc(g.name)}" maxlength="20"></label>
+        <label>數量<input data-gf="count" data-gi="${i}" type="number" min="0" max="3000" step="1" value="${g.count}"${g.names.length?' disabled title="已填名稱，數量依名稱行數"':''}></label>
+        <label class="wide">名稱（選填，一行一個；填了就用名稱代替號碼）<textarea data-gf="names" data-gi="${i}" placeholder="例如：&#10;Hello Song&#10;Rain, Rain, Go Away">${esc(g.names.join('\n'))}</textarea></label>
+        <div class="wide row2"><button class="danger" data-gdel="${i}"${c.groups.length>1?'':' disabled'}>刪除這個分組</button></div></div>`).join('')}
+      <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';}
 const visC=()=>S.collections.filter(c=>!c.arch);
 function renderTabs(){
   {const v=visC();if(!v.some(c=>c.id===tab))tab=v[0]?v[0].id:null}
@@ -600,17 +611,7 @@ function renderColl(){
   const a=ln==='all'?null:achs.find(x=>x.id===ln);const r=a?achCalc(a):null;
   const per={};if(!a)for(const e of S.clog)if(e.c===c.id)for(const k of e.k){const p=per[k]||(per[k]={n:0,days:new Set()});p.n++;p.days.add(e.d)}
   const P=r?r.per:per,isList=!!(a&&a.g&&a.g.startsWith('list:')),inK=k=>!a||r.keys.has(k),inScope=g=>!a||a.g==='*'||a.g===g.id||(isList&&a.g==='list:'+g.id),col=a?a.color:'#2f5bd3';
-  const ed=editing==='c:'+c.id?`<div class="editor" style="margin-bottom:12px">
-      <label>教材名稱<input data-cf="name" value="${esc(c.name)}" maxlength="30"></label>
-      <label>單位<input data-cf="unit" value="${esc(c.unit)}" maxlength="6" placeholder="張、首…"></label>
-      <label class="chk"><input type="checkbox" data-cf="showCnt"${c.hideCnt?'':' checked'}>顯示打卡次數</label>
-      <label class="chk"><input type="checkbox" data-cf="noDay"${c.noDay?' checked':''}>不計入打卡天數</label>
-      ${c.groups.map((g,i)=>manyG(c)&&g.id!==gvOf(c).id?'':`<div class="wide editor" style="background:var(--card);margin:0">
-        <label>分組名稱<input data-gf="name" data-gi="${i}" value="${esc(g.name)}" maxlength="20"></label>
-        <label>數量<input data-gf="count" data-gi="${i}" type="number" min="0" max="3000" step="1" value="${g.count}"${g.names.length?' disabled title="已填名稱，數量依名稱行數"':''}></label>
-        <label class="wide">名稱（選填，一行一個；填了就用名稱代替號碼）<textarea data-gf="names" data-gi="${i}" placeholder="例如：&#10;Hello Song&#10;Rain, Rain, Go Away">${esc(g.names.join('\n'))}</textarea></label>
-        <div class="wide row2"><button class="danger" data-gdel="${i}"${c.groups.length>1?'':' disabled'}>刪除這個分組</button></div></div>`).join('')}
-      <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';
+  const ed=mEdit?'':collEd(c);
   const gsel=c.groups.length>1&&!manyG(c)?`<select id="qGroup" aria-label="分組">${c.groups.map(g=>`<option value="${g.id}"${ss.qg===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`:'';
   $('coll').innerHTML=`
     <div class="viewbar"><label>顯示<select id="lens" aria-label="顯示">${achs.map(x=>`<option value="${x.id}"${x.id===ln?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="all"${ln==='all'?' selected':''}>全部紀錄</option></select></label></div>
@@ -992,6 +993,8 @@ function mtUpd(id){const x=MT.find(y=>y.id===id);const L=x&&mtHas(x.data);if(!L)
 function renderMtBtn(){const b=$('mtOpen');if(!b)return;const n=MT.filter(x=>!mtHas(x.data)||mtNew(x)).length;b.hidden=false;const c=$('mtN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`教材庫（${n} 個新的）`:'教材庫')}
 function mtInfo(c){const gs=(c&&c.groups)||[],t=gs.reduce((a,g)=>a+(+g.count||0),0);return (gs.length>1?gs.length+' 組・':'')+'共 '+t+' '+(c.unit||'項')}
 function renderMt(){const el=$('mtBody');let h='';const own=isOwner();
+  if(mEdit){const c=coll(tab);if(c&&editing==='c:'+c.id){let gs='';if(manyG(c)){const cur=gvOf(c);gs='<div class="viewbar"><label>'+esc(c.unit==='步'?'課程':'分組')+'<select id="gEdSel">'+c.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===cur.id?' selected':'')+'>'+esc((g.sec?g.sec+' · ':'')+g.name)+'</option>').join('')+'</select></label></div>'}
+    el.innerHTML='<button class="mtback" data-mback="1">← 返回教材庫</button>'+gs+collEd(c);return}mEdit=false}
   const mine=S.collections.filter(c=>!c.arch),arc=S.collections.filter(c=>c.arch);
   h+='<h3>我的教材</h3>'+(mine.length?mine.map(c=>{const p=own&&mtPubOf(c.id);return `<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button><button data-march="${esc(c.id)}">封存</button>${own?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
     +'<button class="mtnew" data-addcoll="1">＋ 新增教材</button>';
@@ -1017,14 +1020,15 @@ async function usShow(){const bx=$('usBox'),b=$('usGo');if(!bx.hidden){bx.hidden
 async function fbShow(){const bx=$('fbBox');if(!bx.hidden){bx.hidden=true;return}bx.hidden=false;bx.innerHTML='<p class="note">讀取中…</p>';
   try{const{data,error}=await SB.from('dwe_feedback').select('text,email,created_at').order('created_at',{ascending:false}).limit(200);if(error)throw error;
     bx.innerHTML=(data||[]).length?data.map(f=>`<div class="fbi"><small>${esc(String(f.created_at).slice(0,10).replace(/-/g,'/'))}・${esc(f.email||'')}</small>${esc(f.text)}</div>`).join(''):'<p class="note">還沒有回饋。</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗</p>'}}
-function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn()}
+function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn();if(mEdit){const md=$('mtDlg');if(md&&md.open)renderMt();else mEdit=false}}
 
 {const d=$('chDlg');$('chX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.chgo)chStart(b.dataset.chgo);else if(b.dataset.chdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定下架？';return}chDel(b.dataset.chdel)}});
   $('chOpen').addEventListener('click',()=>{renderCh();d.showModal();loadCh()})}
-{const d=$('mtDlg');$('mtX').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.addcoll){d.close();setTab('today');setTimeout(()=>{const x=$('cards');if(x)x.scrollIntoView({behavior:'smooth'})},80);return}
-  if(b.dataset.medit){const id=b.dataset.medit;d.close();tab=id;editing='c:'+id;pick.clear();lastK=null;uiSave();setTab('today');render();setTimeout(()=>{const x=$('cards');if(x)x.scrollIntoView({behavior:'smooth'})},80);return}
+{const d=$('mtDlg'),el0=d;$('mtX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{if(mEdit){mEdit=false;editing=null;uiSave();render()}});d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.addcoll){mEdit=true;return}
+  if(b.dataset.mback){editing=null;mEdit=false;uiSave();render();renderMt();return}
+  if(b.dataset.medit){const id=b.dataset.medit;tab=id;editing='c:'+id;mEdit=true;pick.clear();lastK=null;uiSave();render();el0.scrollTop=0;return}
   if(b.dataset.march){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定封存？';return}const c=coll(b.dataset.march);if(c){c.arch=true;if(editing==='c:'+c.id)editing=null;change();renderMt();showToast(`已封存「${c.name}」，紀錄都保留著`,null)}return}
   if(b.dataset.munarch){const c=coll(b.dataset.munarch);if(c){delete c.arch;tab=c.id;change();renderMt();showToast(`已取回「${c.name}」`,null)}return}
   if(b.dataset.mtadd)mtAdd(b.dataset.mtadd);else if(b.dataset.mtupd){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定更新？（打卡紀錄會保留）';return}mtUpd(b.dataset.mtupd)}else if(b.dataset.mtpub){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定？';return}b.disabled=true;mtPub(b.dataset.mtpub)}else if(b.dataset.mtdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定下架？';return}chDel(b.dataset.mtdel)}});
@@ -1188,6 +1192,7 @@ document.addEventListener('change',ev=>{
   if(el.id==='pkEnd'){ckEnd=el.value&&el.value>ckDate?el.value:'';el.value=ckEnd;return}
   if(el.id==='qDate'||el.id==='pkDate'){ckDate=el.value||todayS();for(const x of ['qDate','pkDate'])if($(x))$(x).value=ckDate;if($('pkEnd')){$('pkEnd').min=ckDate;if(ckEnd&&ckEnd<=ckDate){ckEnd='';$('pkEnd').value=''}}return}
   if(el.id==='qGroup'){ss.qg=el.value;return}
+  if(el.id==='gEdSel'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}renderColl();renderMt()}return}
   if(el.id==='gView'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}pick.clear();lastK=null;renderColl()}return}
   if(dd.a){const a=S.achievements.find(i=>i.id===dd.id);if(a)setA(a,dd.a,el.value);return}
   if(dd.f==='aCnt'){const a=S.achievements.find(i=>i.id===dd.id);if(a){a.hideCnt=!el.checked;change();return}}
