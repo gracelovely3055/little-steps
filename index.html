@@ -407,7 +407,7 @@ html.gated #tabbar{display:none}
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-11</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-12</p>
   </div></dialog>
 </div></main>
 <script>
@@ -782,7 +782,16 @@ const THEMES={def:['預設',null,'#7486ec','#ec7aa6'],
  mint:['薄荷綠',{cob:'#5fbf9b',cob2:'#3fa37f',tom:'#f08aa0',h1:'#dff6ec',h2:'#e8f7ff',h3:'#fff4e0',bg:'#f7fcfa',soft:'#eef9f4',track:'#e6f5ee',line:'#dff0e8'}],
  butter:['奶油黃',{cob:'#e7a93c',cob2:'#cf8f22',tom:'#ec7aa6',h1:'#fff3d6',h2:'#ffe9e0',h3:'#fff8e6',bg:'#fffcf5',soft:'#fff7e6',track:'#fbf0dc',line:'#f4e8cf'}],
  sky:['天空藍',{cob:'#5aa9e6',cob2:'#3d8fd0',tom:'#f29bb5',h1:'#dff0ff',h2:'#e6f7ff',h3:'#eef0ff',bg:'#f7fbff',soft:'#eef6fe',track:'#e5f1fc',line:'#deebf8'}],
- lav:['薰衣草紫',{cob:'#a07be0',cob2:'#865fcc',tom:'#ec7aa6',h1:'#efe5ff',h2:'#f7e8ff',h3:'#ffe8f6',bg:'#fbf8ff',soft:'#f5effe',track:'#efe7fb',line:'#ebe2f7'}]};
+ lav:['薰衣草紫',{cob:'#a07be0',cob2:'#865fcc',tom:'#ec7aa6',h1:'#efe5ff',h2:'#f7e8ff',h3:'#ffe8f6',bg:'#fbf8ff',soft:'#f5effe',track:'#efe7fb',line:'#ebe2f7'}],
+ peach:['蜜桃橘',{cob:'#f08a5d',cob2:'#d96f40',tom:'#5aa9e6',h1:'#ffe6d9',h2:'#fff3e0',h3:'#ffe9ec',bg:'#fffaf6',soft:'#fff1e8',track:'#fde8dc',line:'#f8e2d6'}],
+ berry:['草莓紅',{cob:'#e05a6d',cob2:'#c44357',tom:'#3fae80',h1:'#ffe0e4',h2:'#fff0f0',h3:'#fff6e6',bg:'#fff9f9',soft:'#ffeff1',track:'#fde6e9',line:'#f8dfe3'}],
+ ocean:['海洋藍',{cob:'#2f8fc9',cob2:'#1f74a8',tom:'#f2b134',h1:'#d6ecfb',h2:'#d9f4f2',h3:'#e8f0ff',bg:'#f5fafd',soft:'#e9f4fb',track:'#dfeef8',line:'#d6e7f3'}],
+ forest:['森林綠',{cob:'#4f9a5a',cob2:'#3a7f45',tom:'#e9a13b',h1:'#e1f1dc',h2:'#f3f6dc',h3:'#e6f3ee',bg:'#f8fbf6',soft:'#eef6eb',track:'#e4f0e0',line:'#dcead7'}],
+ lemon:['檸檬黃',{cob:'#d9b800',cob2:'#b89a00',tom:'#4fb3d9',h1:'#fff9c9',h2:'#f2fbd9',h3:'#fffbe6',bg:'#fffef5',soft:'#fffbe0',track:'#fbf5d2',line:'#f3edc8'}],
+ cocoa:['可可棕',{cob:'#a5734f',cob2:'#8a5a38',tom:'#e98aa8',h1:'#f3e6da',h2:'#fbf1e6',h3:'#f6ebe1',bg:'#fdfaf7',soft:'#f7efe8',track:'#f0e5db',line:'#ebdfd4'}],
+ morandi:['莫蘭迪灰',{cob:'#7d9596',cob2:'#647d7e',tom:'#c99a8b',h1:'#e6ecea',h2:'#efebe6',h3:'#ebe7ee',bg:'#f8f8f6',soft:'#f0f2f0',track:'#e6e9e7',line:'#e1e4e2'}],
+ navy:['星夜藍',{cob:'#3c4f9a',cob2:'#2b3c80',tom:'#e8b84a',h1:'#dfe3f6',h2:'#e9e6f7',h3:'#fdf3dc',bg:'#f7f8fd',soft:'#eef0fa',track:'#e3e6f4',line:'#dde0ef'}],
+ candy:['糖果彩虹',{cob:'#ef6fa0',cob2:'#d8558a',tom:'#36c2b4',h1:'#ffe0ef',h2:'#e0f7f4',h3:'#fff6d6',bg:'#fffafc',soft:'#fff0f6',track:'#fbe5ef',line:'#f6dfe9'}]};
 function applyTheme(){const r=document.documentElement.style,cur=THEMES[S.theme]?S.theme:'def',t=THEMES[cur][1];
   for(const k in DK)r.removeProperty('--'+k);if(t)for(const k in t)r.setProperty('--'+k,`light-dark(${t[k]},${DK[k]})`);
   const el=$('thm');if(el)el.innerHTML=Object.entries(THEMES).map(([k,v])=>`<button data-thm="${k}" aria-pressed="${k===cur}"><i style="background:linear-gradient(135deg,${v[1]?v[1].cob:v[2]} 50%,${v[1]?v[1].tom:v[3]} 50%)"></i>${v[0]}</button>`).join('')}
