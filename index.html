@@ -403,7 +403,7 @@ html.gated #tabbar{display:none}
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-2</p>
   </div></dialog>
 </div></main>
 <script>
@@ -913,7 +913,7 @@ function bookClick(b){
   return false}
 const OWNER='66f0b63d-db59-4fb4-aa9e-cfffacf4e51f';let CH=[];
 function isOwner(){try{return UID===OWNER}catch(e){return false}}
-async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;CH=data||[]}catch(e){CH=[]}renderChBtn();if($('chDlg').open)renderCh()}
+async function loadCh(){if(!SB||!UID)return;try{const{data,error}=await SB.from('dwe_challenges').select('id,data,created_at').eq('active',true).order('created_at',{ascending:false});if(error)throw error;CH=data||[]}catch(e){CH=[]}renderChBtn();if(isOwner())renderAchs();if($('chDlg').open)renderCh()}
 function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner()))}
 function renderChBtn(){const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner();b.textContent=n?`挑戰（${n} 個新的）`:'挑戰'}
 function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
