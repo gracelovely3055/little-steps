@@ -193,6 +193,8 @@ textarea{padding:8px 12px;min-height:110px;resize:vertical}
 #pickbar{position:sticky;bottom:10px;z-index:3}
 #pickbar .pickbar{position:static}
 .pickbar button{white-space:nowrap;padding:0 12px}
+.inote{margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--soft);font-size:14px;line-height:1.6;white-space:pre-wrap}.inote b{display:block;margin-bottom:2px}.gvbar select{min-width:12em}
+.tile .ni{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:color-mix(in srgb,var(--cob) 14%,#fff);color:var(--cob);font-size:11px;font-style:normal;line-height:1.6;vertical-align:1px}
 .idet{margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--cob);box-shadow:var(--sh)}
 .idet .ttl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .idet .ttl span{color:var(--mute);font-size:14px}
@@ -414,7 +416,7 @@ html.gated #tabbar{display:none}
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-16</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-17</p>
   </div></dialog>
 </div></main>
 <script>
@@ -498,7 +500,11 @@ const uiSave=()=>{try{sessionStorage.setItem('dwe-ui',JSON.stringify({view:[view
 let art=null,canSave=true,timer=null,dirty=false;
 
 const coll=id=>S.collections.find(c=>c.id===id);
-const label=(g,i)=>g.names&&g.names[i-1]?g.names[i-1]:String(i);
+const label=(g,i)=>g.names&&g.names[i-1]?String(g.names[i-1]).split('｜')[0].trim():String(i);
+const noteOf=(g,i)=>{const n=g&&g.names&&g.names[i-1];const j=n?String(n).indexOf('｜'):-1;return j>=0?String(n).slice(j+1).trim():''};
+let GV={};try{GV=JSON.parse(localStorage.getItem('dwe-gv')||'{}')}catch(e){}
+const manyG=c=>c.groups.length>=8;
+function gvOf(c){const g=c.groups.find(x=>x.id===GV[c.id]);return g||c.groups[0]}
 const numLb=(g,i)=>{const n=label(g,i);return /^p\.\s*\d/i.test(n)?n:i+'. '+n};
 const scopeGroups=a=>{const c=coll(a.c);if(!c)return[];return a.g==='*'?c.groups:c.groups.filter(g=>g.id===a.g)};
 const listG=a=>{const c=coll(a.c);return c&&a.g&&a.g.startsWith('list:')?c.groups.find(x=>x.id===a.g.slice(5)):null};
@@ -579,7 +585,7 @@ function itemDet(c,k){
 }
 function renderPick(){
   const el=$('pickbar'),c=coll(tab);if(!el||!c)return;
-  const ho=!!lastK&&histK===lastK;el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目"><b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${lastK?`<button id="pkHist" aria-pressed="${ho}">打卡紀錄</button>`:''}<button id="pkClr">清除選取</button></div>`:'');
+  const ho=!!lastK&&histK===lastK;let nt='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目"><b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${lastK?`<button id="pkHist" aria-pressed="${ho}">打卡紀錄</button>`:''}<button id="pkClr">清除選取</button></div>`:'');
 }
 function renderColl(){
   const wsc=[...document.querySelectorAll('#coll .wall')].map(w=>w.scrollTop);
@@ -594,22 +600,23 @@ function renderColl(){
       <label>單位<input data-cf="unit" value="${esc(c.unit)}" maxlength="6" placeholder="張、首…"></label>
       <label class="chk"><input type="checkbox" data-cf="showCnt"${c.hideCnt?'':' checked'}>顯示打卡次數</label>
       <label class="chk"><input type="checkbox" data-cf="noDay"${c.noDay?' checked':''}>不計入打卡天數</label>
-      ${c.groups.map((g,i)=>`<div class="wide editor" style="background:var(--card);margin:0">
+      ${c.groups.map((g,i)=>manyG(c)&&g.id!==gvOf(c).id?'':`<div class="wide editor" style="background:var(--card);margin:0">
         <label>分組名稱<input data-gf="name" data-gi="${i}" value="${esc(g.name)}" maxlength="20"></label>
         <label>數量<input data-gf="count" data-gi="${i}" type="number" min="0" max="3000" step="1" value="${g.count}"${g.names.length?' disabled title="已填名稱，數量依名稱行數"':''}></label>
         <label class="wide">名稱（選填，一行一個；填了就用名稱代替號碼）<textarea data-gf="names" data-gi="${i}" placeholder="例如：&#10;Hello Song&#10;Rain, Rain, Go Away">${esc(g.names.join('\n'))}</textarea></label>
         <div class="wide row2"><button class="danger" data-gdel="${i}"${c.groups.length>1?'':' disabled'}>刪除這個分組</button></div></div>`).join('')}
       <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';
-  const gsel=c.groups.length>1?`<select id="qGroup" aria-label="分組">${c.groups.map(g=>`<option value="${g.id}"${ss.qg===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`:'';
+  const gsel=c.groups.length>1&&!manyG(c)?`<select id="qGroup" aria-label="分組">${c.groups.map(g=>`<option value="${g.id}"${ss.qg===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`:'';
   $('coll').innerHTML=`
     <div class="qrow qtools ctools"><button data-edit="c:${c.id}">編輯教材</button><button data-addcoll="1">＋ 新增教材</button></div>${ed}
     <div class="viewbar"><label>顯示<select id="lens" aria-label="顯示">${achs.map(x=>`<option value="${x.id}"${x.id===ln?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="all"${ln==='all'?' selected':''}>全部紀錄</option></select></label></div>
-    ${c.groups.map(g=>{if(a&&!inScope(g))return '';const named=g.names.length>0;let ok=0;
+    ${manyG(c)?(()=>{const cur=gvOf(c);let h='<div class="viewbar gvbar"><label>'+esc(c.unit==='步'?'課程':'分組')+'<select id="gView" aria-label="分組">';let sec=null;for(const g of c.groups){if(a&&!inScope(g))continue;const s2=g.sec||'';if(s2!==sec){if(sec!==null&&sec!=='')h+='</optgroup>';if(s2)h+='<optgroup label="'+esc(s2)+'">';sec=s2}let dn=0;for(let i=1;i<=g.count;i++){const p=P[g.id+':'+i];if(p&&(a?(a.mode==='days'?p.days.size:p.n)>=a.n:p.n>0))dn++}h+='<option value="'+esc(g.id)+'"'+(g.id===cur.id?' selected':'')+'>'+esc(g.name)+(g.count&&dn>=g.count?' ✓':dn?' ('+dn+'/'+g.count+')':'')+'</option>'}if(sec)h+='</optgroup>';return h+'</select></label></div>'})():''}
+    ${c.groups.map(g=>{if(a&&!inScope(g))return '';if(manyG(c)&&g.id!==gvOf(c).id)return '';const named=g.names.length>0;let ok=0;
       const tiles=Array.from({length:g.count},(_,j)=>{const i=j+1,k=g.id+':'+i,p=P[k];if(isList&&!inK(k))return '';const v=p?(a&&a.mode==='days'?p.days.size:p.n):0;
         const full=a?inK(k)&&v>=a.n:v>0&&false;if(full)ok++;
         const cls=(full?'full':v>0&&a?'part':'')+(isList&&!inK(k)?' out':'')+(pick.has(k)?' picked':'');const lb=named?numLb(g,i):i;
-        return `<button class="tile ${cls}" style="--c:${esc(col)}" data-tap="${k}" aria-pressed="${pick.has(k)}" title="${esc(label(g,i))}：${v}${a&&a.mode==='days'?' 天':' 次'}">${esc(lb)}${v&&!(a?a.hideCnt:c.hideCnt)?`<small>${a?v+'/'+a.n:v+' 次'}</small>`:''}</button>`}).join('');
-      return `<div class="grp"><h3>${esc(g.name)}<span>${a&&inScope(g)?`已達標 ${ok} / ${isList?r.total:g.count}`:`共 ${g.count} ${esc(c.unit)}`}</span></h3><div class="wall${named?' named':''}">${tiles}</div></div>`}).join('')}<div id="pickbar"></div>
+        return `<button class="tile ${cls}" style="--c:${esc(col)}" data-tap="${k}" aria-pressed="${pick.has(k)}" title="${esc(label(g,i))}：${v}${a&&a.mode==='days'?' 天':' 次'}">${named&&noteOf(g,i)?'<span>'+esc(lb)+'<i class="ni">說明</i></span>':esc(lb)}${v&&!(a?a.hideCnt:c.hideCnt)?`<small>${a?v+'/'+a.n:v+' 次'}</small>`:''}</button>`}).join('');
+      return `<div class="grp"><h3>${esc(g.name)}<span>${a&&inScope(g)?`已達標 ${ok} / ${isList?r.total:g.count}`:`共 ${g.count} ${esc(c.unit)}`}</span></h3><div class="wall${named?' named':''}">${tiles}</div></div>`}).join('')}<div id="noteBox"></div><div id="pickbar"></div>
     <div class="quick" style="margin-top:16px">
       <div class="qrow">${gsel}<input type="text" id="qIn" inputmode="numeric" placeholder="號碼，例如 1-20, 35, 40" aria-label="號碼範圍"></div>
       <div class="qrow"><input type="date" id="qDate" value="${esc(ckDate)}" aria-label="打卡日期"><button class="go" id="qGo">打卡</button></div>
@@ -1078,7 +1085,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='toToday'){const n=new Date();view=new Date(n.getFullYear(),n.getMonth(),1);selDay=todayS();uiSave();renderCal();return}
   if(b.id==='prevM'||b.id==='nextM'){view=new Date(view.getFullYear(),view.getMonth()+(b.id==='prevM'?-1:1),1);uiSave();renderCal();return}
   if(b.id==='rmBtn'){rmMode=!rmMode;renderColl();return}
-  if(b.id==='qGo'&&c){const gs=$('qGroup');const r=parseKeys(c,gs?gs.value:c.groups[0].id,$('qIn').value);
+  if(b.id==='qGo'&&c){const gs=$('qGroup')||$('gView');const r=parseKeys(c,gs?gs.value:c.groups[0].id,$('qIn').value);
     msg=r.bad.length?`看不懂或超出範圍：${r.bad.join('、')}（${r.g?r.g.name+' 只有 1 到 '+r.g.count:''}）`:r.keys.length?`已打卡 ${r.keys.length} ${c.unit}`:'請先輸入號碼';
     if(r.keys.length&&!r.bad.length){cCheck(c,r.keys);$('qIn').value=''}else renderColl();msg='';return}
   if(b.id==='pkGo'&&c){const ks=[...pick];pick.clear();if(ckEnd&&ckEnd>ckDate){const e=ckEnd;ckEnd='';cCheckRange(c,ks,ckDate,e)}else{ckEnd='';cCheck(c,ks)}return}
@@ -1138,6 +1145,7 @@ document.addEventListener('change',ev=>{
   if(el.id==='pkEnd'){ckEnd=el.value&&el.value>ckDate?el.value:'';el.value=ckEnd;return}
   if(el.id==='qDate'||el.id==='pkDate'){ckDate=el.value||todayS();for(const x of ['qDate','pkDate'])if($(x))$(x).value=ckDate;if($('pkEnd')){$('pkEnd').min=ckDate;if(ckEnd&&ckEnd<=ckDate){ckEnd='';$('pkEnd').value=''}}return}
   if(el.id==='qGroup'){ss.qg=el.value;return}
+  if(el.id==='gView'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}pick.clear();lastK=null;renderColl()}return}
   if(dd.a){const a=S.achievements.find(i=>i.id===dd.id);if(a)setA(a,dd.a,el.value);return}
   if(dd.f==='aCnt'){const a=S.achievements.find(i=>i.id===dd.id);if(a){a.hideCnt=!el.checked;change();return}}
   if(dd.f==='color'){const a=S.achievements.find(i=>i.id===dd.id);if(a){a.color=el.value;change();return}}
