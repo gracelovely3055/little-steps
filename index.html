@@ -467,7 +467,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-48</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-49</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1483,6 +1483,8 @@ function schTpl(k){
   if(k==='blue'){const L=[1,2,3].map(n=>({name:'第 '+n+' 課',audio:`Play Along ${n} + Story and Songs ${n}（平日 1 小時、週末 3 小時）`,weeks:[{wd:`Sing Along ${n} (vocabulary)`,we:'Play Along '+n},{wd:`Straight Play ${n} - stories`,we:'Play Along '+n},{wd:`Straight Play ${n} - clips`,we:`Let's Play ${n} - songs+clips`}]}));
     L.push({name:'複習週',audio:'Story and Songs 1-3',weeks:[{wd:'一三五 Sing Along 1-3・二四 Straight Play stories 1-3',we:'六 Straight Play stories 1-3・日 clips 任選'}]});
     return {name:'深藍（一歲三個月）',lessons:L,items:[{id:'i1',name:'510 卡',every:2,per:5,from:1,unit:'張'},{id:'i2',name:'百變卡',every:3,per:1,from:1,unit:'張'},{id:'i3',name:'點讀',every:2,per:1,from:1,unit:'頁'}]}}
+  if(k==='taq'){const cs=visC(),T=cs.find(c=>/talk\s*along/i.test(c.name)),Q=cs.find(c=>/qna|questions/i.test(c.name));
+    return {name:'Talk Along＋QnA',weeks:[{wd:'',we:'',audio:''}],items:[{id:'i1',name:'Talk Along',every:1,per:5,from:1,unit:'張',c:T?T.id:''},{id:'i2',name:'QnA',every:1,per:1,from:1,unit:'張',c:Q?Q.id:''}]}}
   if(k==='loop'){const cs=visC(),V=cs.find(c=>/video|影片/i.test(c.name)),M=cs.find(c=>/music|音/i.test(c.name));const mg=M?M.groups.filter(g=>!(/^sing along$/i.test(g.name.trim())&&M.groups.some(h=>/^sing along\s*cd/i.test(h.name)))):[];const tot=(c,gs)=>c?(gs||c.groups).reduce((a,g)=>a+(+g.count||0),0):0;const n=Math.max(tot(V),tot(M,mg),7);
     const it=(id,nm,c)=>({id,name:nm,every:1,per:1,from:1,unit:'',c:c?c.id:''});
     const ia=it('i2','音檔',M);if(M&&mg.length<M.groups.length)ia.gs=mg.map(g=>g.id);
@@ -1543,7 +1545,7 @@ function schToggle(kk){const kind=kk[0],k=kk.slice(1),sc=kind==='d'?S.daily:S.sc
 /* --- editor --- */
 let schPick=false,schOL=null,schMode='w';
 function dlyEd(el){const dl=S.daily;const ti=$('schTi');if(ti)ti.textContent='每天固定做';
-  if(!dl||schPick){el.innerHTML='<p class="note" style="margin:0 0 10px">選一份範本開始，之後都可以改。</p>'+[['loop','影音輪一次（每天換一支影片、一首音檔）']].map(([k,n])=>`<button class="schtp" data-dlytpl="${k}">${n}</button>`).join('')+(dl?'<button data-schcancel="1" style="margin-top:10px">取消</button>':'');return}
+  if(!dl||schPick){el.innerHTML='<p class="note" style="margin:0 0 10px">選一份範本開始，之後都可以改。</p>'+[['taq','Talk Along＋QnA（每天 5 張 Talk Along、1 張 QnA）']].map(([k,n])=>`<button class="schtp" data-dlytpl="${k}">${n}</button>`).join('')+(dl?'<button data-schcancel="1" style="margin-top:10px">取消</button>':'');return}
   const sc={start:todayS()};let h=(dl.items||[]).map((it,ii)=>`<div class="schI"><label class="w">教材<select data-si="${ii}" data-if="c"><option value="">不對應教材（自己寫）</option>${visC().map(c=>`<option value="${esc(c.id)}"${it.c===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>${it.c&&coll(it.c)?'':`<label class="w">要做什麼<input data-si="${ii}" data-if="name" value="${esc(it.name||'')}" maxlength="30" placeholder="例如：刷卡"></label>`}<label>幾天換一次<input type="number" min="0" max="60" data-si="${ii}" data-if="every" value="${+it.every||0}"></label><label>一次幾個<input type="number" min="1" max="100" data-si="${ii}" data-if="per" value="${+it.per||1}"></label><label>今天第幾個<input type="number" min="1" max="9999" data-si="${ii}" data-if="from" value="${schNow(it,sc)}"></label><label>單位<input data-si="${ii}" data-if="unit" value="${esc(it.unit||'')}" maxlength="4" placeholder="張"></label><button class="schx" data-schdi="${ii}" aria-label="刪除">✕</button></div>`).join('')
     +'<p class="note" style="margin:4px 0 8px">幾天換一次填 0 就是每天一樣，不顯示號碼。</p><button class="mtnew" data-schai="1">＋ 加一項</button>';
   h+=`<div class="row2" style="margin-top:16px"><button data-schpick="1">換範本</button><button class="danger" data-dlydel="1">全部清掉</button><button class="go" data-schdone="1" style="margin-left:auto">完成</button></div>`;
