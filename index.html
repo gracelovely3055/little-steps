@@ -343,6 +343,9 @@ html.gated #tabbar{display:none}
 .gsp{display:grid;gap:6px}.gsh{font-size:13.5px;color:var(--mute)}.gsh small{margin-left:6px}.gss{font-size:12.5px;color:var(--mute);margin-top:4px}.gsw{display:flex;flex-wrap:wrap;gap:6px}
 .editor label.gsc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;cursor:pointer}.gsc input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--cob)}.editor label.gsc.on{border-color:var(--cob);background:color-mix(in srgb,var(--cob) 10%,#fff)}
 #usBox .usn{grid-template-columns:repeat(6,1fr)}#usBox .usn div{grid-column:span 2}#usBox .usn div.t{grid-column:span 3}
+.calsum{margin:0 0 10px;font-size:13px;color:var(--mute)}.calsum b{color:var(--ink);font-family:Fredoka,sans-serif;font-size:15px}
+html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.nwf{display:flex;gap:8px;margin-top:10px}.nwf input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -385,7 +388,7 @@ html.gated #tabbar{display:none}
     <div class="calmode" id="pfB"></div>
     <div class="shelf" id="shelf"></div>
   </section>
-  <section class="card" id="calendar" data-pg="log" aria-label="打卡月曆">
+  <section class="card" id="calendar" data-pg="log" aria-label="打卡月曆"><p id="calSum" class="calsum" hidden></p>
     <div class="calbox">
       <div>
         <div class="calh"><button id="prevM" aria-label="上個月">‹</button><h2 id="monT" style="margin:0"></h2><span style="display:flex;gap:6px;align-items:center"><button id="toToday" style="width:auto;padding:0 12px;font-size:14px;border-radius:999px">今天</button><button id="nextM" aria-label="下個月">›</button></span></div>
@@ -435,13 +438,13 @@ html.gated #tabbar{display:none}
     <div class="sh"><span class="ic" style="--ic:#3fae80" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><h2>設定</h2></div><button id="bkClose" class="bkx" aria-label="關閉">✕</button></div>
     <div id="bkBody">
     <div>整體風格<div class="thm" id="thm"></div></div>
-    <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label>
+    <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label><button id="pfAdd2" hidden style="margin-top:10px">＋ 新增孩子的進度</button>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-23</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-24</p>
   </div></dialog>
 </div></main>
 <script>
@@ -574,7 +577,8 @@ function dayTags(){const c={};for(const p of pfList())for(const e of (p.X&&p.X.l
 function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t=>`<option value="${esc(t)}">`).join('')}
   $('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
   const s=streaks();const live=S.achievements.filter(a=>!a.todo),got=live.filter(a=>a.won).length;
-  $('stats').innerHTML=[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']]
+  const st2=isTry();document.documentElement.classList.toggle('st2',st2);{const cs=$('calSum');if(cs){cs.hidden=!st2;cs.innerHTML=`最長連續 <b>${s.best}</b> 天・累計打卡 <b>${s.total}</b> 天`}}
+  $('stats').innerHTML=(st2?[['hot',s.cur,'連續天數'],['',got+' / '+live.length,'已完成挑戰']]:[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']])
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const cd=$('ckDay'),t0=todayS(),RG=false;if(cd){if(RG)cd.removeAttribute('max');else cd.max=t0;if(!cd.value||(!RG&&cd.value>t0))cd.value=t0}{const c2=$('ckDay2');$('ckTo').hidden=c2.hidden=!RG;if(RG){c2.min=cd.value;if(c2.value&&c2.value<=cd.value)c2.value=''}}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
   {const wt=$('whoTop');if(wt)wt.innerHTML=whoHTML()}
@@ -632,7 +636,8 @@ function collEd(c){return editing==='c:'+c.id?`<div class="editor" style="margin
         <label>數量<input data-gf="count" data-gi="${i}" type="number" min="0" max="3000" step="1" value="${g.count}"${g.names.length?' disabled title="已填名稱，數量依名稱行數"':''}></label>
         <label class="wide">名稱（選填，一行一個；填了就用名稱代替號碼）<textarea data-gf="names" data-gi="${i}" placeholder="例如：&#10;Hello Song&#10;Rain, Rain, Go Away">${esc(g.names.join('\n'))}</textarea></label>
         <div class="wide row2"><button class="danger" data-gdel="${i}"${c.groups.length>1?'':' disabled'}>刪除這個分組</button></div></div>`).join('')}
-      <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';}
+      <div class="wide row2"><button data-gadd="1">＋ 新增分組</button>${isTry()&&mEdit?`<button data-march="${c.id}">封存</button>`:''}<button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';}
+let mtNF=false,chNF=false;
 const visC=()=>S.collections.filter(c=>!c.arch);
 function renderTabs(){
   {const v=visC();if(!v.some(c=>c.id===tab))tab=v[0]?v[0].id:null}
@@ -1034,15 +1039,16 @@ const chDefM=(d,a)=>d&&d.def&&(a.id===d.src||(a.name===d.name&&a.c===d.c));
 function chActive(id){const x=CH.find(y=>y.id===id),d=x&&x.data;return S.achievements.some(a=>(a.ch===id||chDefM(d,a))&&!a.won)}
 function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner())||chDefM(x&&x.data,a))}
 function renderChBtn(){const fl=$('fbList');if(fl)fl.hidden=!isOwner();const uw=$('usWrap');if(uw)uw.hidden=!isOwner();const aw=$('anWrap');if(aw)aw.hidden=!isOwner();const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner()&&!chMgr();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰');renderMtBtn()}
+function chNewB(){return isTry()&&chNF?'<div class="nwf"><input id="chNm" maxlength="40" placeholder="挑戰名稱" aria-label="挑戰名稱"><button class="go" data-chnew="1" data-chok="1">建立</button><button data-chncl="1">取消</button></div>':'<button class="mtnew" data-chnew="1">＋ 新增挑戰</button>'}
 function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(gsIds(d.g)){const ids=gsIds(d.g);sc+=' '+gsName((c.groups||[]).filter(g=>ids.includes(g.id)),c.groups||[])}else if(d.g&&d.g.startsWith('sec:'))sc+=' '+d.g.slice(4);else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
 function renderCh(){const el=$('chBody');let top='';
   if(chMgr()){if(chEdit){const ix=S.achievements.findIndex(a=>a.id===editing);if(ix>=0){el.innerHTML='<button class="mtback" data-chback="1">'+(chTab()?'← 返回':'← 返回貼紙挑戰')+'</button>'+achEd(S.achievements[ix],ix);return}chEdit=false}
     const mine=S.achievements.filter(a=>!a.won&&!(chTodo()&&a.todo)),tds=chTodo()?S.achievements.filter(a=>a.todo&&!a.won):[];
     const myRow=a=>{const r=achCalc(a);return `<div class="chi"><span class="dot" style="background:${esc(a.color||'#ccc')}"></span><div><b>${esc(a.name)}</b><small>${a.todo?'待辦・':''}${esc(scopeName(a))}${a.todo?'':`・${r.done} / ${r.total} ${esc(r.unit)}`}</small></div>${chTab()&&chPg!=='mgr'?'':`<button data-chedit="${esc(a.id)}">編輯</button>`}</div>`};
     let mh='';if(chGrp()){const gs=[];for(const a of mine){const c=coll(a.c),k=c?c.name:'其他';let g=gs.find(x=>x.k===k);if(!g)gs.push(g={k,L:[]});g.L.push(a)}const ord=S.collections.map(c=>c.name);gs.sort((x,y)=>(ord.indexOf(x.k)+1||999)-(ord.indexOf(y.k)+1||999));mh=gs.map(g=>`<h4 class="chg">${esc(g.k)}</h4>`+g.L.map(myRow).join('')).join('')}else mh=mine.map(myRow).join('');
-    top='<h3>我的挑戰</h3>'+(mine.length?mh:'<p class="empty">目前沒有進行中的挑戰。</p>')+'<button class="mtnew" data-chnew="1">＋ 新增挑戰</button>'+(tds.length?'<h3>待辦挑戰</h3>'+tds.map(a=>{const c=coll(a.c);return `<div class="chi"><span class="dot" style="background:${esc(a.color||'#ccc')}"></span><div><b>${esc(a.name)}</b><small>${esc(scopeName(a))}</small></div><button class="go" data-astart="${esc(a.id)}">開始</button><button data-chedit="${esc(a.id)}">編輯</button></div>`}).join(''):'')+'<h3>可以加入的挑戰</h3>';
+    top='<h3>我的挑戰</h3>'+(mine.length?mh:'<p class="empty">目前沒有進行中的挑戰。</p>')+chNewB()+(tds.length?'<h3>待辦挑戰</h3>'+tds.map(a=>{const c=coll(a.c);return `<div class="chi"><span class="dot" style="background:${esc(a.color||'#ccc')}"></span><div><b>${esc(a.name)}</b><small>${esc(scopeName(a))}</small></div><button class="go" data-astart="${esc(a.id)}">開始</button><button data-chedit="${esc(a.id)}">編輯</button></div>`}).join(''):'')+'<h3>可以加入的挑戰</h3>';
     if(chTab()){const tabs=chPg==='mgr'?'<button class="mtback" data-chpg="mine">← 返回我的挑戰</button>':'<div class="chf chpg" role="tablist">'+[['mine','我的挑戰'],['find','找挑戰']].map(([k,v])=>`<button role="tab" data-chpg="${k}" aria-selected="${k===chPg}">${v}${k==='find'&&CH.filter(x=>!chAdded(x.id)).length?'<i class="chdot"></i>':''}</button>`).join('')+'</div>';
-      if(chPg!=='find'){el.innerHTML=tabs+(chPg==='mgr'?'<h3>我的挑戰</h3>':'')+(mine.length?mh:'<p class="empty">還沒有進行中的挑戰，去「找挑戰」挑一個吧！</p>')+(chPg==='mgr'?'<button class="mtnew" data-chnew="1">＋ 新增挑戰</button>'+(tds.length?'<h3>待辦挑戰</h3>'+tds.map(a=>`<div class="chi"><span class="dot" style="background:${esc(a.color||'#ccc')}"></span><div><b>${esc(a.name)}</b><small>${esc(scopeName(a))}</small></div><button class="go" data-astart="${esc(a.id)}">開始</button><button data-chedit="${esc(a.id)}">編輯</button></div>`).join(''):''):`<button class="chlink" data-chpg="mgr">新增・編輯${tds.length?'・待辦（'+tds.length+'）':''}</button>`);return}
+      if(chPg!=='find'){el.innerHTML=tabs+(chPg==='mgr'?'<h3>我的挑戰</h3>':'')+(mine.length?mh:'<p class="empty">還沒有進行中的挑戰，去「找挑戰」挑一個吧！</p>')+(chPg==='mgr'?chNewB()+(tds.length?'<h3>待辦挑戰</h3>'+tds.map(a=>`<div class="chi"><span class="dot" style="background:${esc(a.color||'#ccc')}"></span><div><b>${esc(a.name)}</b><small>${esc(scopeName(a))}</small></div><button class="go" data-astart="${esc(a.id)}">開始</button><button data-chedit="${esc(a.id)}">編輯</button></div>`).join(''):''):`<button class="chlink" data-chpg="mgr">新增・編輯${tds.length?'・待辦（'+tds.length+'）':''}</button>`);return}
       top=tabs}
     if(chGrp()&&CH.length){const ks=chKeys();if(chF&&!ks.includes(chF))chF='';top+='<div class="chf" role="tablist">'+[['','全部'],...ks.map(k=>[k,k])].map(([k,v])=>`<button role="tab" data-chf="${esc(k)}" aria-selected="${k===chF}">${esc(v)}</button>`).join('')+'</div>'}}
   if(!CH.length){el.innerHTML=top+'<p class="empty">目前沒有挑戰。</p>';return}
@@ -1092,8 +1098,8 @@ function renderMt(){const el=$('mtBody');let h='';const own=isOwner();
   if(mEdit){const c=coll(tab);if(c&&editing==='c:'+c.id){let gs='';if(manyG(c)){const cur=gvOf(c);gs='<div class="viewbar"><label>'+esc(c.unit==='步'?'課程':'分組')+'<select id="gEdSel">'+c.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===cur.id?' selected':'')+'>'+esc((g.sec?g.sec+' · ':'')+g.name)+'</option>').join('')+'</select></label></div>'}
     el.innerHTML='<button class="mtback" data-mback="1">← 返回教材庫</button>'+gs+collEd(c);return}mEdit=false}
   const mine=S.collections.filter(c=>!c.arch),arc=S.collections.filter(c=>c.arch);
-  const so=mtSort;h+='<h3 class="mth">我的教材'+(mine.length>1?`<button class="mtsort" data-mtsort="1">${so?'完成':'排序'}</button>`:'')+'</h3>'+(mine.length?mine.map((c,ix)=>{const p=own&&mtPubOf(c.id);return so?`<div class="chi"><div><b>${esc(c.name)}</b></div><button data-mmv="-1" data-id="${esc(c.id)}"${ix?'':' disabled'} aria-label="上移">↑</button><button data-mmv="1" data-id="${esc(c.id)}"${ix<mine.length-1?'':' disabled'} aria-label="下移">↓</button></div>`:`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button><button data-march="${esc(c.id)}">封存</button>${own?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
-    +'<button class="mtnew" data-addcoll="1">＋ 新增教材</button>';
+  const so=mtSort;h+='<h3 class="mth">我的教材'+(mine.length>1?`<button class="mtsort" data-mtsort="1">${so?'完成':'排序'}</button>`:'')+'</h3>'+(mine.length?mine.map((c,ix)=>{const p=own&&mtPubOf(c.id);return so?`<div class="chi"><div><b>${esc(c.name)}</b></div><button data-mmv="-1" data-id="${esc(c.id)}"${ix?'':' disabled'} aria-label="上移">↑</button><button data-mmv="1" data-id="${esc(c.id)}"${ix<mine.length-1?'':' disabled'} aria-label="下移">↓</button></div>`:`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button>${isTry()?'':`<button data-march="${esc(c.id)}">封存</button>`}${own?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
+    +(mtNF?'<div class="nwf"><input id="mtNm" maxlength="30" placeholder="教材名稱" aria-label="教材名稱"><button class="go" data-mtnok="1">建立</button><button data-mtncl="1">取消</button></div>':'<button class="mtnew" data-addcoll="1">＋ 新增教材</button>');
   if(arc.length)h+='<h3>已封存</h3>'+arc.map(c=>`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}・紀錄都還在</small></div><button class="go" data-munarch="${esc(c.id)}">取回</button></div>`).join('');
   h+='<h3>可以加入的教材</h3>'+(MT.length?MT.map(x=>{const d=x.data||{},c=d.coll||{},had=mtHas(d);return `<div class="chi"><div><b>${esc(c.name||'教材')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(mtInfo(c))}</small></div>${had?(had.arch?`<button class="go" data-munarch="${esc(had.id)}">取回</button>`:mtNew(x)?`<button class="go" data-mtupd="${esc(x.id)}">有新版本，更新</button>`:'<button disabled>已加入</button>'):`<button class="go" data-mtadd="${esc(x.id)}">加入</button>`}${own?`<button class="danger" data-mtdel="${esc(x.id)}">下架</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有。</p>');
   el.innerHTML=h}
@@ -1117,19 +1123,24 @@ async function fbShow(){const bx=$('fbBox');if(!bx.hidden){bx.hidden=true;return
   try{const{data,error}=await SB.from('dwe_feedback').select('text,email,created_at').order('created_at',{ascending:false}).limit(200);if(error)throw error;
     bx.innerHTML=(data||[]).length?data.map(f=>`<div class="fbi"><small>${esc(String(f.created_at).slice(0,10).replace(/-/g,'/'))}・${esc(f.email||'')}</small>${esc(f.text)}</div>`).join(''):'<p class="note">還沒有回饋。</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗</p>'}}
 let pfAddC=false;
-function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn();{const h=PR.list.length>1?PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join(''):'';for(const id of ['pfA']){const el=$(id);if(el)el.innerHTML=h}const pb=$('pfB');if(pb)pb.innerHTML=h;const pc=$('pfC');if(pc)pc.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join('')+(pfAddC?`<span class="pfnew"><input id="pfNameC" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOkC" class="go">建立</button><button id="pfCancelC">取消</button></span>`:`<button id="pfAddC" aria-label="新增孩子">＋</button>`)}if(mEdit){const md=$('mtDlg');if(md&&md.open)renderMt();else mEdit=false}{const cd=$('chDlg');if(cd&&cd.open)renderCh();else chEdit=false}}
+function render(){applyTheme();award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn();{const h=PR.list.length>1?PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join(''):'';for(const id of ['pfA']){const el=$(id);if(el)el.innerHTML=h}const pb=$('pfB');if(pb)pb.innerHTML=h;const pc=$('pfC');if(pc)pc.style.display=isTry()&&PR.list.length<2&&!pfAddC?'none':'';if(pc)pc.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join('')+(pfAddC?`<span class="pfnew"><input id="pfNameC" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOkC" class="go">建立</button><button id="pfCancelC">取消</button></span>`:`<button id="pfAddC" aria-label="新增孩子">＋</button>`)}if(mEdit){const md=$('mtDlg');if(md&&md.open)renderMt();else mEdit=false}{const cd=$('chDlg');if(cd&&cd.open)renderCh();else chEdit=false}}
 
-{const d=$('chDlg');$('chX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{if(chEdit){chEdit=false;editing=null;uiSave();render()}});d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
+{const d=$('chDlg');$('chX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{chNF=false;if(chEdit){chEdit=false;editing=null;uiSave();render()}});d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.chedit){editing=b.dataset.chedit;chEdit=true;uiSave();render();renderCh();d.scrollTop=0;return}
-  if(b.dataset.chnew){const id='a'+uid(),c0=coll(tab)||S.collections.find(x=>!x.arch)||S.collections[0];S.achievements.push({id,name:'挑戰 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;chEdit=true;change();renderCh();d.scrollTop=0;return}
+  if(b.dataset.chncl){chNF=false;renderCh();return}
+  if(b.dataset.chnew&&isTry()&&!b.dataset.chok){chNF=true;renderCh();const i=$('chNm');if(i)i.focus();return}
+  if(b.dataset.chnew){let nm='';if(b.dataset.chok){const i=$('chNm');nm=i?i.value.trim():'';if(!nm){if(i)i.focus();return}chNF=false}const id='a'+uid(),c0=coll(tab)||S.collections.find(x=>!x.arch)||S.collections[0];S.achievements.push({id,name:nm||'挑戰 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;chEdit=true;change();renderCh();d.scrollTop=0;return}
   if(b.dataset.chpg){chPg=b.dataset.chpg;renderCh();d.scrollTop=0;return}
   if(b.dataset.chf!==undefined){chF=b.dataset.chf;renderCh();const s2=d.querySelector('.chf [aria-selected=true]');if(s2)s2.scrollIntoView({block:'nearest',inline:'nearest'});return}
   if(b.dataset.chback){editing=null;chEdit=false;uiSave();render();renderCh();return}
   if(b.dataset.chgo)chStart(b.dataset.chgo);else if(b.dataset.chdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定下架？';return}chDel(b.dataset.chdel)}});
   $('chOpen').addEventListener('click',()=>{{const c=coll(tab);chF=c?c.name:''}chPg=CH.some(x=>!chAdded(x.id))||!S.achievements.some(a=>!a.won&&!a.todo)?'find':'mine';renderCh();{const s2=d.querySelector('.chf [aria-selected=true]');if(s2)s2.scrollIntoView({block:'nearest',inline:'nearest'})}d.showModal();loadCh()})}
-{const d=$('mtDlg'),el0=d;$('mtX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{mtSort=false;if(mEdit){mEdit=false;editing=null;uiSave();render()}});d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
+{const d=$('mtDlg'),el0=d;$('mtX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{mtSort=false;mtNF=false;if(mEdit){mEdit=false;editing=null;uiSave();render()}});d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mtsort){mtSort=!mtSort;renderMt();return}
   if(b.dataset.mmv){const L=S.collections,vis=L.filter(c=>!c.arch),i=vis.findIndex(c=>c.id===b.dataset.id),j=i+(+b.dataset.mmv);if(i<0||j<0||j>=vis.length)return;const a=L.indexOf(vis[i]),z=L.indexOf(vis[j]);[L[a],L[z]]=[L[z],L[a]];change();renderMt();return}
+  if(b.dataset.addcoll&&isTry()){e.stopPropagation();mtNF=true;renderMt();const i=$('mtNm');if(i)i.focus();return}
+  if(b.dataset.mtncl){mtNF=false;renderMt();return}
+  if(b.dataset.mtnok){const i=$('mtNm'),n=i?i.value.trim():'';if(!n){if(i)i.focus();return}mtNF=false;const id='c'+uid();S.collections.push({id,name:n,unit:'項',groups:[{id:'g'+uid(),name:'全部',count:20,names:[]}]});tab=id;editing='c:'+id;mEdit=true;change();renderMt();el0.scrollTop=0;return}
   if(b.dataset.addcoll){mEdit=true;return}
   if(b.dataset.mback){editing=null;mEdit=false;uiSave();render();renderMt();return}
   if(b.dataset.medit){const id=b.dataset.medit;tab=id;editing='c:'+id;mEdit=true;pick.clear();lastK=null;uiSave();render();el0.scrollTop=0;return}
@@ -1193,7 +1204,7 @@ let pfAdd=false;
 function renderPf(){const el=$('pf');if(!el)return;
   el.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}">${esc(p.name)}</button>`).join('')+(pfAdd?`<span class="pfnew"><input id="pfName" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOk" class="go">建立</button><button id="pfCancel">取消</button></span>`:`<button id="pfAddBtn" aria-label="新增進度">＋</button>`);
   const bn=$('pfRen');if(bn){const p=PR.list.find(x=>x.id===PR.cur);if(document.activeElement!==bn)bn.value=p?p.name:''}
-  const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2;delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
+  {const a2=$('pfAdd2');if(a2)a2.hidden=!(isTry()&&PR.list.length<2)}const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2;delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
 let noSave=false;
 function loadPf(id){const prevC=S&&S.collections,prevT=S&&S.theme;if(noSave)noSave=false;else{if(PR.list.some(p=>p.id===PR.cur))dirty=true;save()}PR.cur=id;prSave();LS=lsKey(id);let st=null;try{st=localStorage.getItem(LS)}catch(e){}
   let o=null;try{o=st&&JSON.parse(st)}catch(e){}if(!o||!Array.isArray(o.collections)){o=freshS();if(Array.isArray(prevC)&&prevC.length)o.collections=clone(prevC);try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
@@ -1279,6 +1290,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='pfAddC'){pfAddC=true;render();$('pfNameC').focus();return}
   if(b.id==='pfCancelC'){pfAddC=false;render();return}
   if(b.id==='pfOkC'){const n=$('pfNameC').value.trim();pfAddC=false;if(!n){render();return}const id='p'+uid();PR.list.push({id,name:n});loadPf(id);return}
+  if(b.id==='pfAdd2'){$('backup').close();setTab('today');pfAddC=true;render();const i=$('pfNameC');if(i){i.scrollIntoView({block:'center'});i.focus()}return}
   if(b.id==='pfAddBtn'){pfAdd=true;renderPf();$('pfName').focus();return}
   if(b.id==='pfOk'){const n=$('pfName').value.trim();pfAdd=false;if(!n){renderPf();return}const id='p'+uid();PR.list.push({id,name:n});loadPf(id);return}
   if(b.id==='pfDel'){if(PR.list.length<2)return;const p=PR.list.find(x=>x.id===PR.cur);if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`確定刪除「${p.name}」？再按一次`;return}
@@ -1317,6 +1329,7 @@ document.addEventListener('click',ev=>{
   if(d.dnote||d.dday||d.undo){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
     if(b.closest('#calendar')&&calOther()){withPf(calPf,()=>calUndo(d));change()}else calUndo(d);return}
 });
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.isComposing)return;const m={mtNm:'[data-mtnok]',chNm:'[data-chok]'}[ev.target.id];if(m){ev.preventDefault();const b=document.querySelector(m);if(b)b.click()}});
 document.addEventListener('change',ev=>{
   if(ev.target.id==='pfRen'){const p=PR.list.find(x=>x.id===PR.cur),v=ev.target.value.trim();if(p&&v){p.name=v;prSave()}renderPf();return}
   const el=ev.target,dd=el.dataset;
