@@ -467,7 +467,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-45</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-46</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1507,6 +1507,9 @@ function schRows(sc,d){const at=schAt(sc,d);if(!at||at.before!=null||at.after)re
   {const f=we?'we':'wd',v=schTxt(at.W,f);if(v)rows.push({k:'v',t:'影片',x:v,ln:schRefs(at.W[SCH_F[f][0]]),lc:schLc(at.W[SCH_F[f][0]])})}{const v=schTxt(at.W,'audio');if(v)rows.push({k:'a',t:'音檔',x:v,ln:schRefs(at.W.ak),lc:schLc(at.W.ak)})}
   return{at,rows,we}}
 function dlyMig(){const sc=S.sched;if(sc&&sc.items){if(!S.daily){const dn={};for(const[d,a]of Object.entries(sc.done||{})){const i=a.filter(k=>/^i:/.test(k));if(i.length)dn[d]=i}S.daily={items:sc.items.map(it=>({...it,since:it.since||sc.start})),done:dn}}delete sc.items;if(sc.done)for(const d of Object.keys(sc.done)){sc.done[d]=sc.done[d].filter(k=>!/^i:/.test(k));if(!sc.done[d].length)delete sc.done[d]}}}
+function dlyFull(dl,d){const r=dlyRows(dl,d);const dn=new Set((dl.done||{})[d]||[]);return r.length>0&&r.every(x=>schRowDone(x,dn,d))}
+function dlyProg(dl,t){const dt=parse(t),wd=(dt.getDay()+6)%7,mon=schAdd(t,-wd);let wk=0;for(let i=0;i<=wd;i++)if(dlyFull(dl,schAdd(mon,i)))wk++;
+  const first=(dl.items||[]).map(it=>it.since).filter(Boolean).sort()[0]||t;let st=0,d=dlyFull(dl,t)?t:schAdd(t,-1);while(st<400&&d>=first&&dlyFull(dl,d)){st++;d=schAdd(d,-1)}return{wk,wn:wd+1,st}}
 function dlyRows(dl,d){const rows=[],sc={start:d};for(const it of (dl&&dl.items)||[]){const c=it.c&&coll(it.c),ks=schItemKeys(it,0,d,sc);rows.push({k:'i:'+it.id,t:c?c.name:(it.name||'每天固定做'),x:c&&c.groups.length>1&&ks.length?ks.map(l=>l.lb).join('、'):schItemTxt(it,0,d,sc).trim(),ln:ks,lc:c?{name:''}:null})}return rows}
 const schLc=a=>{const n=[...new Set(schRefs(a).map(r=>r.c.name))];return n.length?{name:n.join('、')}:null};
 const schLogged=(d,c,k)=>S.clog.some(e=>e.d===d&&e.c===c.id&&(e.k||[]).includes(k));
@@ -1519,7 +1522,7 @@ function renderSched(){const on=SCH_ON(),el=$('sched');
   const list=(rows,dn,kind,msg)=>{const D=r=>schRowDone(r,dn,t);const all=rows.length&&rows.every(D);return '<ul class="schl">'+rows.map(r=>{const on2=D(r),lk=r.lc?r.lc.name:'';return `<li><button class="schr${on2?' on':''}" data-schk="${esc(kind+r.k)}" aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${esc(r.t)}</small>${r.x?esc(r.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`}).join('')+'</ul>'+(all?`<p class="schok">${msg}</p>`:'')};
   const show=(e,v)=>{if(!e)return false;e.hidden=!v;e.style.display=v?'':'none';return v};
   const dl=S.daily,de=$('daily');
-  if(show(de,on&&!!dl&&(dl.items||[]).length>0)){const rows=dlyRows(dl,t);de.innerHTML=`<div class="schh"><div><b>每天固定做</b></div><button class="schg" data-dlyedit="1" aria-label="每天固定做設定">⚙</button></div>`+list(rows,new Set((dl.done||{})[t]||[]),'d','今天的固定項目都完成了！')}
+  if(show(de,on&&!!dl&&(dl.items||[]).length>0)){const rows=dlyRows(dl,t);const pr=dlyProg(dl,t);de.innerHTML=`<div class="schh"><div><b>每天固定做</b><small>這週完成 ${pr.wk}/${pr.wn} 天${pr.st?`・連續 ${pr.st} 天`:''}</small></div><button class="schg" data-dlyedit="1" aria-label="每天固定做設定">⚙</button></div>`+list(rows,new Set((dl.done||{})[t]||[]),'d','今天的固定項目都完成了！')}
   if(!el)return;const sc=S.sched;if(!show(el,on&&!!sc))return;schMig(sc);const{at,rows,we}=schRows(sc,t);const dn=new Set(((sc.done||{})[t])||[]);
   let h=`<div class="schh"><div><b>這週課表</b><small>${esc(sc.name||'課表')}${at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:''}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`;
   if(!at)h+='<p class="note">還沒設定開始日期，按右上角設定。</p>';
