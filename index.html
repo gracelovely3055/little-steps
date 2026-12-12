@@ -347,6 +347,7 @@ html.gated #tabbar{display:none}
 html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .nwf{display:flex;gap:8px;margin-top:10px}.nwf input{flex:1;min-width:0}
 .plan li.psel{flex-wrap:wrap}.plks{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}.plk{min-height:30px;padding:0 12px;border-radius:999px;font-size:13px;background:#fff;border:1px solid var(--line);box-shadow:none}.plk{color:var(--mute)}.plk[aria-pressed=true]{border-color:var(--cob);background:color-mix(in srgb,var(--cob) 22%,#fff);color:var(--ink);font-weight:700}.plk[aria-pressed=true]::before{content:'✓ '}.plok{min-height:30px;padding:0 14px;border-radius:999px;font-size:13px;margin-left:auto}
+#cal .day{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -445,7 +446,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-31</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-32</p>
   </div></dialog>
 </div></main>
 <script>
@@ -640,7 +641,7 @@ function collEd(c){return editing==='c:'+c.id?`<div class="editor" style="margin
         <label class="wide">名稱（選填，一行一個；填了就用名稱代替號碼）<textarea data-gf="names" data-gi="${i}" placeholder="例如：&#10;Hello Song&#10;Rain, Rain, Go Away">${esc(g.names.join('\n'))}</textarea></label>
         <div class="wide row2"><button class="danger" data-gdel="${i}"${c.groups.length>1?'':' disabled'}>刪除這個分組</button></div></div>`).join('')}
       <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';}
-let mtNF=false,chNF=false;
+let mtNF=false,chNF=false,lastDay={d:'',t:0};
 const visC=()=>S.collections.filter(c=>!c.arch);
 function renderTabs(){
   {const v=visC();if(!v.some(c=>c.id===tab))tab=v[0]?v[0].id:null}
@@ -807,7 +808,7 @@ function renderDay(){
     else what=`${e.t==='補'?'補打卡':e.t==='規劃'?'規劃':'打卡'}${e.note?'：'+esc(e.note):''}${e.tag?`<span class="dtag">${esc(e.tag)}</span>`:''}`;
     return `<li><span class="when num">${esc(e.t||'')}</span><span class="what">${what}</span><button class="undo" data-undo="${esc(e.id)}" data-src="${e.src}">撤回</button></li>`}).join('')}</ul>`;
   if(plOn()){const P=PLS().filter(x=>x.d===s);if(P.length){dayTxt+=(dayTxt?'\n\n':'')+'規劃：'+P.map(x=>(x.tag?'🏷'+x.tag+' ':'')+plTxt(x)).join('、')}
-    h=h.replace('</h3>','</h3><div class="plan">'+(P.length?'<ul>'+P.map(x=>`<li class="${plDone(x)?'pdone':''}${plSel===x.id?' psel':''}"><button class="plt" data-plsel="${esc(x.id)}" aria-expanded="${plSel===x.id}"><span class="dtag pltag">${plDone(x)?'✓ 規劃':'規劃'}</span>${x.tag?`<span class="dtag">${esc(x.tag)}</span>`:''}${esc(plTxt(x))}</button>${plSel===x.id?`<button class="plx" data-pldel="${esc(x.id)}">刪除</button>`+plDoRow(x,s):''}</li>`).join('')+'</ul>':'')+(plForm===s?`<div class="plf"><input id="plIn" maxlength="80" placeholder="要做什麼？例如 SBS 2-3"><input id="plTag" maxlength="20" list="tagList" placeholder="標籤（選填）" autocomplete="off"><label>連續到（選填）<input id="plTo" type="date" min="${s}" value=""></label><div class="plr"><button class="go" id="plGo">加入規劃</button><button data-plx="1">取消</button></div></div>`:`<div class="pla">${P.some(x=>x.c&&!plDone(x)&&coll(x.c))&&s<=todayS()?`<button class="plall" data-plall="${s}">全部打卡</button>`:''}<button class="pladd" data-pladd="${s}">＋ 寫規劃</button></div>`)+'</div>')}
+    h=h.replace('</h3>','</h3><div class="plan">'+(P.length?'<ul>'+P.map(x=>`<li class="${plDone(x)?'pdone':''}${plSel===x.id?' psel':''}"><button class="plt" data-plsel="${esc(x.id)}" aria-expanded="${plSel===x.id}">${isTry()&&!x.c?(x.done?'<span class="dtag pltag">✓</span>':''):`<span class="dtag pltag">${plDone(x)?'✓ 規劃':'規劃'}</span>`}${x.tag?`<span class="dtag">${esc(x.tag)}</span>`:''}${esc(plTxt(x))}</button>${plSel===x.id?`<button class="plx" data-pldel="${esc(x.id)}">刪除</button>`+plDoRow(x,s):''}</li>`).join('')+'</ul>':'')+(plForm===s?`<div class="plf"><input id="plIn" maxlength="80" placeholder="要做什麼？例如 SBS 2-3"><input id="plTag" maxlength="20" list="tagList" placeholder="標籤（選填）" autocomplete="off"><label>連續到（選填）<input id="plTo" type="date" min="${s}" value=""></label><div class="plr"><button class="go" id="plGo">${isTry()?'加入':'加入規劃'}</button><button data-plx="1">取消</button></div></div>`:`<div class="pla">${P.some(x=>x.c&&!plDone(x)&&coll(x.c))&&s<=todayS()?`<button class="plall" data-plall="${s}">全部打卡</button>`:''}${isTry()?'':`<button class="pladd" data-pladd="${s}">＋ 寫規劃</button>`}</div>`)+'</div>')}
   $('dayDet').innerHTML=h;
 }
 function keysText(c,ks){const out=ks.slice(0,12).map(k=>{const[gid,i]=k.split(':');const g=c&&c.groups.find(x=>x.id===gid);return g?(c.groups.length>1?g.name+' ':'')+label(g,+i):k});return out.join('、')+(ks.length>12?` 等 ${ks.length} ${c?c.unit:'項'}`:'')}
@@ -1267,7 +1268,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='rmBtn'){rmMode=!rmMode;renderColl();return}
   if(d.pladd){plForm=d.pladd;renderDay();const x=$('plIn');if(x)x.focus();return}
   if(d.plx){plForm=null;renderDay();return}
-  if(b.id==='plGo'){const nt=$('plIn').value.trim(),tg=$('plTag').value.trim().slice(0,20),to=$('plTo').value,st=plForm||selDay;if(!nt){$('plIn').focus();return}const x=parse(st),y=parse(to&&to>st?to:st);let n=0;while(ds(x)<=ds(y)&&n<93){const e={id:uid(),d:ds(x),note:nt,ts:Date.now()};if(tg)e.tag=tg;PLS().push(e);x.setDate(x.getDate()+1);n++}plForm=null;change();showToast(n>1?`已規劃 ${n} 天 ✓`:'已加入規劃 ✓');return}
+  if(b.id==='plGo'){const nt=$('plIn').value.trim(),tg=$('plTag').value.trim().slice(0,20),to=$('plTo').value,st=plForm||selDay;if(!nt){$('plIn').focus();return}const x=parse(st),y=parse(to&&to>st?to:st);let n=0;while(ds(x)<=ds(y)&&n<93){const e={id:uid(),d:ds(x),note:nt,ts:Date.now()};if(tg)e.tag=tg;PLS().push(e);x.setDate(x.getDate()+1);n++}plForm=null;change();showToast(n>1?(isTry()?`已加入 ${n} 天 ✓`:`已規劃 ${n} 天 ✓`):(isTry()?'已加入 ✓':'已加入規劃 ✓'));return}
   if(d.plall){const o=ckDate;ckDate=d.plall;let n=0;for(const x of PLS())if(x.d===d.plall&&x.c&&!x.done){const c2=coll(x.c);if(c2){const ks=plLeft(x);if(ks.length){cCheck(c2,ks);n++}x.done=1}}ckDate=o;change();if(n)showToast('已打卡 ✓');return}
   if(d.pldo){const x=PLS().find(y=>y.id===d.pldo),c2=x&&coll(x.c);if(c2){const ks=plLeft(x).filter(k=>!plPick||plPick.id!==x.id||plPick.k.has(k));const o=ckDate;ckDate=x.d;if(ks.length)cCheck(c2,ks);ckDate=o;if(!plLeft(x).length)x.done=1;plPick=null;change();showToast('已打卡 ✓')}return}
   if(d.plsel){plSel=plSel===d.plsel?null:d.plsel;plPick=null;renderDay();return}
@@ -1329,7 +1330,7 @@ document.addEventListener('click',ev=>{
   if(d.del){const it=S.items.find(i=>i.id===d.del);if(b.dataset.sure){S.items=S.items.filter(i=>i.id!==d.del);editing=null;change()}else{b.dataset.sure=1;b.textContent=`確定刪除「${it.name}」？再按一次`}return}
   if(d.apub){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定發布給所有人？';return}chPub(d.apub);return}
   if(d.adel){const a=S.achievements.find(i=>i.id===d.adel);if(b.dataset.sure){S.achievements=S.achievements.filter(i=>i.id!==d.adel);editing=null;change();if(chEdit){chEdit=false;renderCh()}}else{b.dataset.sure=1;b.textContent=`確定刪除「${a.name}」？再按一次`}return}
-  if(d.day){selDay=d.day;uiSave();renderCal();return}
+  if(d.day){const now2=Date.now(),dbl=isTry()&&lastDay.d===d.day&&now2-lastDay.t<450;lastDay={d:d.day,t:dbl?0:now2};selDay=d.day;if(dbl&&plOn()){plForm=d.day}uiSave();renderCal();if(dbl){const x=$('plIn');if(x){x.scrollIntoView({block:'center'});x.focus()}}return}
   if(d.dnote||d.dday||d.undo){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定撤回？';b.classList.add('danger');return}
     if(b.closest('#calendar')&&calOther()){withPf(calPf,()=>calUndo(d));change()}else calUndo(d);return}
 });
