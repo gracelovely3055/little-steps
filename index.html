@@ -431,7 +431,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-70</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1211-71</p>
   </div></dialog>
 </div></main>
 <script>
@@ -654,7 +654,7 @@ function renderColl(){
         const cls=(full?'full':v>0&&a?'part':'')+(isList&&!inK(k)?' out':'')+(pick.has(k)?' picked':'')+(RI&&!hR&&(RI.N[k]||0)>RI.rd(g)?' rd':'');const lb=named?numLb(g,i):i;
         return `<button class="tile ${cls}" style="--c:${esc(col)}" data-tap="${k}" aria-pressed="${pick.has(k)}" title="${esc(label(g,i))}：${v}${a&&a.mode==='days'?' 天':' 次'}">${named&&noteOf(g,i)?'<span>'+esc(lb)+'<i class="ni">說明</i></span>':esc(lb)}${v&&!(a?a.hideCnt:c.hideCnt)?`<small>${a?v+'/'+a.n:v+' 次'}</small>`:''}</button>`}).join('');
       if(RI){const n=RI.rd(g);let d=0;for(let i=1;i<=g.count;i++)if((RI.N[g.id+':'+i]||0)>n)d++;return `<div class="grp lgrp"><div class="wall${named?' named':''} sbsw">${tiles}</div></div>`}
-      return `<div class="grp"><h3>${sbsOn()&&pagedG(c)&&!manyG(c)?'':esc(g.name)}${sbsOn()&&manyG(c)?`<button class="gall" data-gall="${esc(g.id)}">整課打卡</button>`:''}<span>${a&&inScope(g)?`已達標 ${ok} / ${isList?r.total:g.count}`:`共 ${g.count} ${esc(c.unit)}`}</span></h3><div class="wall${named?' named':''}">${tiles}</div></div>`}).join('')}<div id="noteBox"></div><div id="pickbar"></div>
+      return `<div class="grp"><h3>${sbsOn()&&pagedG(c)&&!manyG(c)?'':esc(g.name)}${sbsOn()&&manyG(c)?`<button class="gall" data-gall="${esc(g.id)}">整課打卡</button>`:''}<span>${a&&inScope(g)?`${ok} / ${isList?r.total:g.count}`:`共 ${g.count} ${esc(c.unit)}`}</span></h3><div class="wall${named?' named':''}">${tiles}</div></div>`}).join('')}<div id="noteBox"></div><div id="pickbar"></div>
     ${qOpen||msg?`<div class="quick" style="margin-top:16px">${whoHTML()}
       <div class="qrow">${gsel}<input type="text" id="qIn" inputmode="numeric" placeholder="號碼，例如 1-20, 35, 40" aria-label="號碼範圍"></div>
       <div class="qrow"><input type="date" id="qDate" value="${esc(ckDate)}" aria-label="打卡日期"><button class="go" id="qGo">打卡</button><button class="qclose" data-qclose="1">收起</button></div>
