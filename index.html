@@ -444,7 +444,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-26</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-27</p>
   </div></dialog>
 </div></main>
 <script>
@@ -577,7 +577,7 @@ function dayTags(){const c={};for(const p of pfList())for(const e of (p.X&&p.X.l
 function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t=>`<option value="${esc(t)}">`).join('')}
   $('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
   const s=streaks();const live=S.achievements.filter(a=>!a.todo),got=live.filter(a=>a.won).length;
-  const st2=isTry();document.documentElement.classList.toggle('st2',st2);{const cs=$('calSum');if(cs){cs.hidden=!st2;cs.innerHTML=`最長連續 <b>${s.best}</b> 天・累計打卡 <b>${s.total}</b> 天`}}
+  const st2=false;document.documentElement.classList.toggle('st2',st2);{const cs=$('calSum');if(cs){cs.hidden=!st2;cs.innerHTML=`最長連續 <b>${s.best}</b> 天・累計打卡 <b>${s.total}</b> 天`}}
   $('stats').innerHTML=(st2?[['hot',s.cur,'連續天數'],['',got+' / '+live.length,'已完成挑戰']]:[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']])
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const cd=$('ckDay'),t0=todayS(),RG=false;if(cd){if(RG)cd.removeAttribute('max');else cd.max=t0;if(!cd.value||(!RG&&cd.value>t0))cd.value=t0}{const c2=$('ckDay2');$('ckTo').hidden=c2.hidden=!RG;if(RG){c2.min=cd.value;if(c2.value&&c2.value<=cd.value)c2.value=''}}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
