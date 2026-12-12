@@ -436,7 +436,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-7</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-8</p>
   </div></dialog>
 </div></main>
 <script>
@@ -592,7 +592,7 @@ function achEd(a,ix){if(editing!==a.id)return '';const c=coll(a.c);return `<div 
       <label class="chk"><input type="checkbox" data-f="aCnt" data-id="${a.id}"${a.hideCnt?'':' checked'}>顯示打卡次數</label>
       <div class="wide row2"><button data-amv="-1" data-id="${a.id}"${ix?'':' disabled'}>↑ 上移</button><button data-amv="1" data-id="${a.id}"${ix<S.achievements.length-1?'':' disabled'}>↓ 下移</button><button class="danger" data-adel="${a.id}">刪除這個挑戰</button>${isOwner()?`<button data-apub="${a.id}">${CH.some(x=>x.data&&x.data.src===a.id)?'已發布（再發布一次）':'發布成挑戰'}</button>`:''}<button data-close="1" style="margin-left:auto">完成</button></div>
     </div>`}
-const dsA=()=>true;const plOn=()=>isTry();const PLS=()=>S.plans||(S.plans=[]);const chMgr=()=>true;let chEdit=false;const chGrp=()=>true;const chTodo=()=>true;const isTry=()=>{try{return isOwner()||UID==='407730f1-0ca2-4e9b-a79f-0fd112af3ac7'}catch(e){return false}};const chAuto=()=>true,chTab=()=>true;let chPg='mine';let chF='';
+const dsA=()=>true;const plOn=()=>isTry();const PLS=()=>S.plans||(S.plans=[]);const plTxt=x=>x.c?(()=>{const c=coll(x.c);return (c?c.name:'（已刪除的教材）')+' '+keysText(c,x.k||[])})():x.note||'';const chMgr=()=>true;let chEdit=false;const chGrp=()=>true;const chTodo=()=>true;const isTry=()=>{try{return isOwner()||UID==='407730f1-0ca2-4e9b-a79f-0fd112af3ac7'}catch(e){return false}};const chAuto=()=>true,chTab=()=>true;let chPg='mine';let chF='';
 const chKey=d=>{const c=coll(d.c)||(d.coll&&S.collections.find(y=>y.name===d.coll.name));return (c&&c.name)||(d.coll&&d.coll.name)||'其他'};
 function chKeys(){const ks=new Set(CH.map(x=>chKey(x.data||{})));const o=S.collections.map(c=>c.name).filter(n=>ks.has(n));for(const k of ks)if(!o.includes(k))o.push(k);return o}
 function renderAchs(){
@@ -638,7 +638,7 @@ function itemDet(c,k){
 }
 function renderPick(){
   const el=$('pickbar'),c=coll(tab);if(!el||!c)return;
-  const ho=!!lastK&&histK===lastK;let nt='',pkN='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(c.tapName&&g&&g.names&&g.names[+i-1])pkN=`<div class="pkname">${esc(i+'. '+label(g,+i))}</div>`;if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目">${pkN}${whoHTML()}<b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${lastK?`<button id="pkHist" aria-pressed="${ho}">打卡紀錄</button>`:''}<button id="pkClr">清除選取</button></div>`:'');
+  const ho=!!lastK&&histK===lastK;let nt='',pkN='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(c.tapName&&g&&g.names&&g.names[+i-1])pkN=`<div class="pkname">${esc(i+'. '+label(g,+i))}</div>`;if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目">${pkN}${whoHTML()}<b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${plOn()?'<button id="pkPlan">規劃</button>':''}${lastK?`<button id="pkHist" aria-pressed="${ho}">打卡紀錄</button>`:''}<button id="pkClr">清除選取</button></div>`:'');
 }
 function renderColl(){
   const wsc=[...document.querySelectorAll('#coll .wall')].map(w=>w.scrollTop);
@@ -789,8 +789,8 @@ function renderDay(){
     else if(e.src==='k'){const x=(S.books||[]).find(y=>y.id===e.b);what=`共讀《${esc(x?x.title:'已刪除的書')}》`}
     else what=`${e.t==='補'?'補打卡':e.t==='規劃'?'規劃':'打卡'}${e.note?'：'+esc(e.note):''}${e.tag?`<span class="dtag">${esc(e.tag)}</span>`:''}`;
     return `<li><span class="when num">${esc(e.t||'')}</span><span class="what">${what}</span><button class="undo" data-undo="${esc(e.id)}" data-src="${e.src}">撤回</button></li>`}).join('')}</ul>`;
-  if(plOn()){const P=PLS().filter(x=>x.d===s);if(P.length){dayTxt+=(dayTxt?'\n\n':'')+'規劃：'+P.map(x=>(x.tag?'🏷'+x.tag+' ':'')+x.note).join('、')}
-    h=h.replace('</h3>','</h3><div class="plan">'+(P.length?'<ul>'+P.map(x=>`<li class="nrow"><span><span class="dtag pltag">規劃</span>${x.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(x.tag)}</span>`:''}${esc(x.note)}</span><button class="undo" data-pldel="${esc(x.id)}">刪除</button></li>`).join('')+'</ul>':'')+(plForm===s?`<div class="plf"><input id="plIn" maxlength="80" placeholder="要做什麼？例如 SBS 2-3"><input id="plTag" maxlength="20" list="tagList" placeholder="標籤（選填）" autocomplete="off"><label>連續到（選填）<input id="plTo" type="date" min="${s}" value=""></label><div class="plr"><button class="go" id="plGo">加入規劃</button><button data-plx="1">取消</button></div></div>`:`<button class="pladd" data-pladd="${s}">＋ 寫規劃</button>`)+'</div>')}
+  if(plOn()){const P=PLS().filter(x=>x.d===s);if(P.length){dayTxt+=(dayTxt?'\n\n':'')+'規劃：'+P.map(x=>(x.tag?'🏷'+x.tag+' ':'')+plTxt(x)).join('、')}
+    h=h.replace('</h3>','</h3><div class="plan">'+(P.length?'<ul>'+P.map(x=>`<li class="nrow"><span><span class="dtag pltag">${x.done?'✓ 已完成':'規劃'}</span>${x.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(x.tag)}</span>`:''}${esc(plTxt(x))}</span>${x.c&&!x.done&&x.d<=todayS()&&coll(x.c)?`<button class="undo go" data-pldo="${esc(x.id)}">打卡</button>`:''}<button class="undo" data-pldel="${esc(x.id)}">刪除</button></li>`).join('')+'</ul>':'')+(plForm===s?`<div class="plf"><input id="plIn" maxlength="80" placeholder="要做什麼？例如 SBS 2-3"><input id="plTag" maxlength="20" list="tagList" placeholder="標籤（選填）" autocomplete="off"><label>連續到（選填）<input id="plTo" type="date" min="${s}" value=""></label><div class="plr"><button class="go" id="plGo">加入規劃</button><button data-plx="1">取消</button></div></div>`:`<button class="pladd" data-pladd="${s}">＋ 寫規劃</button>`)+'</div>')}
   $('dayDet').innerHTML=h;
 }
 function keysText(c,ks){const out=ks.slice(0,12).map(k=>{const[gid,i]=k.split(':');const g=c&&c.groups.find(x=>x.id===gid);return g?(c.groups.length>1?g.name+' ':'')+label(g,+i):k});return out.join('、')+(ks.length>12?` 等 ${ks.length} ${c?c.unit:'項'}`:'')}
@@ -1239,6 +1239,7 @@ document.addEventListener('click',ev=>{
   if(d.pladd){plForm=d.pladd;renderDay();const x=$('plIn');if(x)x.focus();return}
   if(d.plx){plForm=null;renderDay();return}
   if(b.id==='plGo'){const nt=$('plIn').value.trim(),tg=$('plTag').value.trim().slice(0,20),to=$('plTo').value,st=plForm||selDay;if(!nt){$('plIn').focus();return}const x=parse(st),y=parse(to&&to>st?to:st);let n=0;while(ds(x)<=ds(y)&&n<93){const e={id:uid(),d:ds(x),note:nt,ts:Date.now()};if(tg)e.tag=tg;PLS().push(e);x.setDate(x.getDate()+1);n++}plForm=null;change();showToast(n>1?`已規劃 ${n} 天 ✓`:'已加入規劃 ✓');return}
+  if(d.pldo){const x=PLS().find(y=>y.id===d.pldo),c2=x&&coll(x.c);if(c2){const o=ckDate;ckDate=x.d;cCheck(c2,x.k.slice());ckDate=o;x.done=1;change();showToast('已打卡 ✓')}return}
   if(d.pldel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？';b.classList.add('danger');return}S.plans=PLS().filter(x=>x.id!==d.pldel);change();return}
   if(d.tdopen){$('todaybox').classList.toggle('open');renderStats();return}
   if(d.goal&&c){lens[c.id]=lens[c.id]===d.goal?'all':d.goal;pick.clear();lastK=null;uiSave();renderColl();return}
@@ -1250,6 +1251,7 @@ document.addEventListener('click',ev=>{
     msg=r.bad.length?`看不懂或超出範圍：${r.bad.join('、')}（${r.g?r.g.name+' 只有 1 到 '+r.g.count:''}）`:r.keys.length?`已打卡 ${r.keys.length} ${c.unit}`:'請先輸入號碼';
     if(r.keys.length&&!r.bad.length){const b4=pSnap(c);applyWho(()=>cCheck(c,r.keys));pToast(c,b4,whoNames());$('qIn').value=''}else renderColl();msg='';return}
   if(b.id==='pkGo'&&c){const ks=[...pick];pick.clear();const b4=pSnap(c);if(ckEnd&&ckEnd>ckDate){const e=ckEnd;ckEnd='';applyWho(()=>cCheckRange(c,ks,ckDate,e))}else{ckEnd='';applyWho(()=>cCheck(c,ks))}pToast(c,b4,whoNames());return}
+  if(b.id==='pkPlan'&&c){const ks=[...pick];if(!ks.length)return;pick.clear();const st=ckDate,en=ckEnd&&ckEnd>st?ckEnd:st;ckEnd='';let n=0;applyWho(()=>{const x=parse(st),y=parse(en);n=0;while(ds(x)<=ds(y)&&n<93){PLS().push({id:uid(),d:ds(x),c:c.id,k:ks.slice(),ts:Date.now()});x.setDate(x.getDate()+1);n++}});change();const[,m1,d1]=st.split('-');showToast((whoNames()?whoNames().replace('打卡','規劃')+'\n':'')+`已規劃 ${ks.length} ${c.unit||'項'}・${+m1}/${+d1}${n>1?' 起 '+n+' 天':''} ✓`);return}
   if(b.id==='pkRm'&&c){const ks=[...pick];pick.clear();let n=0;for(const k of ks)if(cRemove(c,k))n++;if(!n)renderColl();return}
   if(b.id==='pkClr'){pick.clear();lastK=null;renderColl();return}
   if(d.tab){tab=d.tab;rmMode=false;pick.clear();lastK=null;uiSave();renderTabs();renderColl();return}
