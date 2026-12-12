@@ -357,6 +357,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .schwn{flex:none;font-size:15px;align-self:center}.schLh .schsum{flex:1;min-width:0;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important}.schL:not(.cl) .schLh .schsum{display:none}.schL.cl .schW{display:none!important}.schL{border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;background:var(--soft)}.schLh{display:flex;gap:8px}.schLh input{flex:1;font-weight:700}
 .schW{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.schW>span{font-size:13px;font-weight:700;color:var(--ink)}.schW label{grid-column:1/-1;margin-top:0!important;grid-template-columns:3em 1fr;align-items:center}.schLh .schtg{min-height:0;height:40px;padding:0 12px;box-shadow:none}.schL.cl .schW,.schL.cl .schA,.schL.cl .schadd{display:none!important}.schW .schx{grid-row:1;grid-column:2;height:30px;width:30px}.schL small.schsum{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}.schL:not(.cl) small.schsum{display:none}
 .schx{min-height:0;height:34px;width:34px;padding:0;border-radius:10px;box-shadow:none;color:var(--mute)}.schadd{margin-top:8px;min-height:32px;font-size:13px}
+.schlib{list-style:none;margin:0;padding:0;display:grid;gap:6px}.schlib li{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.schlib li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schlib li.on{background:var(--soft)}.schlib li small{color:var(--mute)}.schlib li button{min-height:0;height:34px;padding:0 12px;box-shadow:none}.schlib .schx{width:34px;padding:0}
 .schF{grid-column:1/-1;display:grid;grid-template-columns:3em 1fr;gap:6px;align-items:start}.schF>span{font-size:13px;color:var(--mute);padding-top:7px}.schcs{display:flex;flex-wrap:wrap;gap:6px}.schc{min-height:0;height:auto;padding:6px 10px;border-radius:999px;font-size:13.5px;box-shadow:none;background:#fff;border:1px solid var(--line)}.schc i{font-style:normal;color:var(--mute);margin-left:6px;font-size:11px}.schc.tx{border-style:dashed;color:var(--mute)}.schpl{min-height:0;height:32px;width:32px;padding:0;border-radius:999px;box-shadow:none}.schpk{grid-column:1/-1;display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:6px}.schpk select{width:100%}.schA{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .schI{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}.schI .w{grid-column:1/-1}
 .schlk{display:block;font-style:normal;font-size:12px;color:var(--cob2);margin-top:2px}.schtp{display:block;width:100%;margin-top:8px;text-align:left}.hideb{display:flex;flex-wrap:wrap;gap:14px}
@@ -466,7 +467,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-44</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-45</p>
   </div></dialog>
 </div></main>
 <script>
@@ -587,7 +588,7 @@ function achCalc(a){
     if(before<a.n&&after>=a.n){done++;if(done===total)doneDate=e.d}}
   return{total,done,per,keys:valid,doneDate:total>0&&done>=total?doneDate:null,unit:c?c.unit:''};
 }
-function dayActive(d){return (((S.sched&&S.sched.done)||{})[d]||[]).length>0||(((S.daily&&S.daily.done)||{})[d]||[]).length>0||S.log.some(e=>e.d===d)||(S.blog||[]).some(e=>e.d===d)||S.clog.some(e=>e.d===d&&!(coll(e.c)||{}).noDay)}
+function dayActive(d){return (((S.sched&&S.sched.done)||{})[d]||[]).length>0||(S.schedSaved||[]).some(o=>((o.done||{})[d]||[]).length>0)||(((S.daily&&S.daily.done)||{})[d]||[]).length>0||S.log.some(e=>e.d===d)||(S.blog||[]).some(e=>e.d===d)||S.clog.some(e=>e.d===d&&!(coll(e.c)||{}).noDay)}
 function streaks(){
   const set=new Set(Object.keys(S.days));let cur=0;const d=new Date();
   if(!set.has(ds(d)))d.setDate(d.getDate()-1);
@@ -1544,13 +1545,14 @@ function dlyEd(el){const dl=S.daily;const ti=$('schTi');if(ti)ti.textContent='�
   el.innerHTML=h}
 function schEd(){const el=$('schBody');if(!el)return;try{dlyMig()}catch(e){}if(schMode==='d')return dlyEd(el);{const ti=$('schTi');if(ti)ti.textContent='每週課表'}const sc=S.sched;schMig(sc);
   if(!sc||schPick){el.innerHTML='<p class="note" style="margin:0 0 10px">選一份範本開始，之後都可以改。</p>'+[['empty','空白課表']].map(([k,n])=>`<button class="schtp" data-schtpl="${k}">${n}</button>`).join('')+(sc?'<button data-schcancel="1" style="margin-top:10px">取消</button>':'');return}
-  let h=`<label>課表名稱<input data-sf="name" value="${esc(sc.name||'')}" maxlength="30"></label>`;
+  const lib=S.schedSaved||[];let h=`<h3 style="margin-top:0">我的課表</h3><ul class="schlib"><li class="on"><b>${esc(sc.name||'課表')}</b><small>使用中</small></li>${lib.map((o,i)=>`<li><b>${esc(o.name||'課表')}</b><button data-schuse="${i}">使用這份</button><button class="schx" data-schrmlib="${i}" aria-label="刪除 ${esc(o.name||'課表')}">✕</button></li>`).join('')}</ul><div class="row2" style="margin:8px 0 14px"><button class="mtnew" data-schnew="1">＋ 新增一份</button><button class="mtnew" data-schdup="1">複製這份</button></div>`;
+  h+=`<label>課表名稱<input data-sf="name" value="${esc(sc.name||'')}" maxlength="30"></label>`;
   const cur=schAt(sc,todayS());const cw=cur&&cur.wi!=null?cur.wi:0;const opt=sc.weeks.map((W,i)=>`<option value="${i}"${cw===i?' selected':''}>第 ${i+1} 週</option>`).join('');
   h+=`<div class="schst"><label>目前在<select id="schCurL">${opt}</select></label><label>這週從哪天開始<input type="date" id="schCurD" value="${esc(schAdd(sc.start||todayS(),cw*7))}"></label></div>`;
   if(schOL==null)schOL=cw;h+='<h3>每一週</h3>'+sc.weeks.map((W,wi)=>`<div class="schL${schOL===wi?'':' cl'}"><div class="schLh"><b class="schwn">第 ${wi+1} 週</b><small class="schsum">${esc(schTxt(W,'wd'))}</small><button class="schtg" data-schol="${wi}">${schOL===wi?'收起':'展開'}</button>${schOL===wi&&sc.weeks.length>1?`<button class="danger" data-schdw="${wi}">刪除</button>`:''}</div>`
     +`<div class="schW">${schFld('平日',W,wi,'wd')}${schFld('週末',W,wi,'we')}${schFld('音檔',W,wi,'audio')}</div></div>`).join('')
     +'<div class="row2" style="margin-top:10px"><button class="mtnew" data-schaw="1">＋ 下一週（號碼 +1）</button><button class="mtnew" data-schaw="0">＋ 複製上一週</button></div>';
-  h+=`<div class="row2" style="margin-top:16px"><button data-schpick="1">換範本</button><button class="danger" data-schdel="1">刪除課表</button><button class="go" data-schdone="1" style="margin-left:auto">完成</button></div>`;
+  h+=`<div class="row2" style="margin-top:16px"><button class="danger" data-schdel="1">刪除這份課表</button><button class="go" data-schdone="1" style="margin-left:auto">完成</button></div>`;
   el.innerHTML=h}
 let schPk=null;
 function schFld(t,o,wi,f){const id=wi+':'+f,R=schRefs(o[SCH_F[f][0]]);let h=`<div class="schF"><span>${t}</span><div class="schcs">`+R.map((r,i)=>`<button class="schc" data-schrm="${id}:${i}" aria-label="移除 ${esc(r.sl)}">${esc(r.sl)}<i aria-hidden="true">✕</i></button>`).join('')+(o[f]?`<button class="schc tx" data-schrmt="${id}">${esc(o[f])}<i aria-hidden="true">✕</i></button>`:'')+`<button class="schpl" data-schpk="${id}" aria-label="加${t}">＋</button></div></div>`;
@@ -1576,7 +1578,10 @@ function renderHide(){const el=$('hideBox');if(!el)return;const h=S.hide||{};el.
     if(x.schpick){schPick=true;schEd();return}
     if(x.schdone){d.close();return}
     if(!sc)return;
-    if(x.schdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？';return}S.sched=null;change();d.close();return}
+    if(x.schdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？';return}const lib=S.schedSaved||[];S.sched=lib.length?lib.shift():null;schOL=null;change();if(S.sched)schEd();else d.close();return}
+    if(x.schuse!=null){const lib=S.schedSaved||[];const o=lib.splice(+x.schuse,1)[0];if(!o)return;lib.unshift(sc);S.schedSaved=lib;S.sched=o;schOL=null;schPk=null;change();schEd();showToast('改用「'+(o.name||'課表')+'」',null);return}
+    if(x.schrmlib!=null){if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML='確定？';return}(S.schedSaved||[]).splice(+x.schrmlib,1);change();schEd();return}
+    if(x.schnew||x.schdup){const t=x.schdup?JSON.parse(JSON.stringify(sc)):schTpl('empty');if(x.schdup){t.name=(sc.name||'課表')+' 複本';t.done={}}else{delete t.items;t.done={}}t.start=x.schdup?sc.start:todayS();(S.schedSaved=S.schedSaved||[]).unshift(sc);S.sched=t;schMig(t);schOL=null;schPk=null;change();schEd();d.querySelector('[data-sf=name]')?.focus();return}
     if(x.schaw!=null){const p=sc.weeks[sc.weeks.length-1]||{};const inc=a=>(a||[]).map(r=>{const R=schRef(r);return x.schaw==='1'&&R&&R.n+1<=R.g.count?{c:r.c,k:R.g.id+':'+(R.n+1)}:{c:r.c,k:r.k}});sc.weeks.push({wd:p.wd||'',we:p.we||'',audio:p.audio||'',wdk:inc(p.wdk),wek:inc(p.wek),ak:inc(p.ak)});schOL=sc.weeks.length-1;change();schEd();d.querySelector('.schL:not(.cl)')?.scrollIntoView({block:'center'});return}
     if(x.schdw!=null){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定？';return}sc.weeks.splice(+x.schdw,1);schOL=-1;change();schEd();return}
     const fo=id=>{const[wi,f]=id.split(':');return{o:sc.weeks[+wi],f}};
