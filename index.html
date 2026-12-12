@@ -340,6 +340,8 @@ html.gated #tabbar{display:none}
 .cv.gen b{text-shadow:none}
 .cv.gen::before{background:rgb(255 255 255/.8);box-shadow:0 6px 0 rgb(255 255 255/.6)}
 .bk.set .cv{box-shadow:inset 5px 0 0 rgb(0 0 0/.06),5px -5px 0 -1px var(--card),5px -5px 0 0 color-mix(in srgb,var(--c,#7486ec) 35%,#fff),10px -10px 0 -1px var(--card),10px -10px 0 0 color-mix(in srgb,var(--c,#7486ec) 22%,#fff),0 4px 10px rgb(60 50 120/.1)}
+.gsp{display:grid;gap:6px}.gsh{font-size:13.5px;color:var(--mute)}.gsh small{margin-left:6px}.gss{font-size:12.5px;color:var(--mute);margin-top:4px}.gsw{display:flex;flex-wrap:wrap;gap:6px}
+.editor label.gsc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;cursor:pointer}.gsc input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--cob)}.editor label.gsc.on{border-color:var(--cob);background:color-mix(in srgb,var(--cob) 10%,#fff)}
 </style>
 </head>
 <body>
@@ -438,7 +440,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-17</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-18</p>
   </div></dialog>
 </div></main>
 <script>
@@ -541,11 +543,13 @@ const rMark=n=>n>0?'✓'+(n>1?n:''):'';
 function gvOf(c){let g=c.groups.find(x=>x.id===GV[c.id]);if(sbsOn()&&pagedG(c)&&!gvAuto[c.id]&&rndOn(c)){gvAuto[c.id]=1;const I=rInfo(c);if(!g||I.rd(g)>I.R){const st=g?c.groups.indexOf(g):0;const nx=c.groups.slice(st).find(x=>I.rd(x)<=I.R)||c.groups.find(x=>I.rd(x)<=I.R);if(nx){g=nx;GV[c.id]=g.id;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(e){}}}}
   if(sbsOn()&&pagedG(c)&&!gvAuto[c.id]){gvAuto[c.id]=1;if(!g||gDone(c,g)){const st=g?c.groups.indexOf(g):0;const nx=c.groups.slice(st).find(x=>!gDone(c,x))||c.groups.find(x=>!gDone(c,x));if(nx){g=nx;GV[c.id]=g.id;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(e){}}}}return g||c.groups[0]}
 const numLb=(g,i)=>{const n=label(g,i);return /^p\.\s*\d/i.test(n)?n:i+'. '+n};
-const gInA=(a,g)=>!a.g||a.g==='*'||a.g===g.id||a.g==='list:'+g.id||(a.g.startsWith('sec:')&&(g.sec||'')===a.g.slice(4));
-const scopeGroups=a=>{const c=coll(a.c);if(!c)return[];return a.g==='*'?c.groups:a.g&&a.g.startsWith('sec:')?c.groups.filter(g=>(g.sec||'')===a.g.slice(4)):c.groups.filter(g=>g.id===a.g)};
+const gsIds=v=>v&&String(v).startsWith('gs:')?String(v).slice(3).split(',').filter(Boolean):null;
+const gInA=(a,g)=>(gsIds(a.g)||[]).includes(g.id)||!a.g||a.g==='*'||a.g===g.id||a.g==='list:'+g.id||(a.g.startsWith('sec:')&&(g.sec||'')===a.g.slice(4));
+const scopeGroups=a=>{const c=coll(a.c);if(!c)return[];const gs=gsIds(a.g);if(gs)return c.groups.filter(g=>gs.includes(g.id));return a.g==='*'?c.groups:a.g&&a.g.startsWith('sec:')?c.groups.filter(g=>(g.sec||'')===a.g.slice(4)):c.groups.filter(g=>g.id===a.g)};
+const gsName=G=>!G.length?'（未選分組）':G.length<=3?G.map(g=>g.name).join('、'):G.slice(0,2).map(g=>g.name).join('、')+' 等 '+G.length+' 組';
 const listG=a=>{const c=coll(a.c);return c&&a.g&&a.g.startsWith('list:')?c.groups.find(x=>x.id===a.g.slice(5)):null};
 const scopeKeys=a=>{if(a.g&&a.g.startsWith('list:')){const g=listG(a);return g?[...new Set(a.list||[])].filter(i=>i>=1&&i<=g.count).map(i=>g.id+':'+i):[]}return scopeGroups(a).flatMap(g=>Array.from({length:g.count},(_,j)=>g.id+':'+(j+1)))};
-const scopeName=a=>{const c=coll(a.c);if(!c)return'（已刪除的教材）';if(a.g&&a.g.startsWith('list:')){const g=listG(a);return c.name+(c.groups.length>1&&g?' '+g.name:'')+' 指定 '+scopeKeys(a).length+' '+c.unit}if(a.g==='*')return c.name+' 全部';if(a.g&&a.g.startsWith('sec:'))return c.name+' '+a.g.slice(4);const g=c.groups.find(x=>x.id===a.g);return c.name+' '+(g?g.name:'（已刪除的分組）')};
+const scopeName=a=>{const c=coll(a.c);if(!c)return'（已刪除的教材）';if(a.g&&a.g.startsWith('list:')){const g=listG(a);return c.name+(c.groups.length>1&&g?' '+g.name:'')+' 指定 '+scopeKeys(a).length+' '+c.unit}if(a.g==='*')return c.name+' 全部';if(gsIds(a.g))return c.name+' '+gsName(scopeGroups(a));if(a.g&&a.g.startsWith('sec:'))return c.name+' '+a.g.slice(4);const g=c.groups.find(x=>x.id===a.g);return c.name+' '+(g?g.name:'（已刪除的分組）')};
 function achCalc(a){
   const c=coll(a.c);const valid=new Set(scopeKeys(a));const total=valid.size;
   const per={},ent=S.clog.filter(e=>e.c===a.c&&e.d>=a.start&&!(a.sinceTs&&e.d===a.start&&(e.ts||0)<a.sinceTs)).sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
@@ -586,7 +590,7 @@ function achEd(a,ix){if(editing!==a.id)return '';const c=coll(a.c);return `<div 
       <label class="wide">挑戰名稱<input data-a="name" data-id="${a.id}" value="${esc(a.name)}" maxlength="40"></label>
       <label class="wide">說明（選填）<input data-a="desc" data-id="${a.id}" value="${esc(a.desc||'')}" maxlength="80"></label>
       <label>教材<select data-a="c" data-id="${a.id}">${S.collections.map(x=>`<option value="${x.id}"${x.id===a.c?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-      <label>範圍<select data-a="g" data-id="${a.id}"><option value="*">全部</option>${(c?c.groups:[]).map(g=>`<option value="${g.id}"${g.id===a.g?' selected':''}>${esc(g.name)}</option>`).join('')}${(c?c.groups:[]).map(g=>`<option value="list:${g.id}"${'list:'+g.id===a.g?' selected':''}>${c.groups.length>1?esc(g.name)+' ':''}指定號碼</option>`).join('')}</select></label>${a.g&&a.g.startsWith('list:')?`<label class="wide">號碼<textarea data-a="list" data-id="${a.id}" inputmode="numeric" placeholder="1, 5, 8, 46-52">${esc((a.list||[]).join(', '))}</textarea></label>`:''}
+      <label>範圍<select data-a="g" data-id="${a.id}"><option value="*">全部</option>${isTry()&&c&&c.groups.length>1?`<option value="gs:"${gsIds(a.g)?' selected':''}>選幾個分組…</option>`:''}${a.g&&a.g.startsWith('sec:')?`<option value="${esc(a.g)}" selected>${esc(a.g.slice(4))}</option>`:''}${(c?c.groups:[]).map(g=>`<option value="${g.id}"${g.id===a.g?' selected':''}>${esc(g.name)}</option>`).join('')}${(c?c.groups:[]).map(g=>`<option value="list:${g.id}"${'list:'+g.id===a.g?' selected':''}>${c.groups.length>1?esc(g.name)+' ':''}指定號碼</option>`).join('')}</select></label>${a.g&&a.g.startsWith('list:')?`<label class="wide">號碼<textarea data-a="list" data-id="${a.id}" inputmode="numeric" placeholder="1, 5, 8, 46-52">${esc((a.list||[]).join(', '))}</textarea></label>`:''}${gsIds(a.g)&&c?gsPick(a,c):''}
       <label>每一項至少<input data-a="n" data-id="${a.id}" type="number" inputmode="numeric" min="1" step="1" value="${a.n}"></label>
       <label>計算方式<select data-a="mode" data-id="${a.id}"><option value="times"${a.mode==='times'?' selected':''}>次（同一天可算多次）</option><option value="days"${a.mode==='days'?' selected':''}>天（同一天只算一次）</option></select></label>
       ${a.todo?'':`<label>起始日<input data-a="start" data-id="${a.id}" type="date" value="${esc(a.start)}"></label>`}
@@ -651,7 +655,7 @@ function renderColl(){
   const DA=dsA();let ln=lens[c.id];if(ln!=='all'&&!achs.some(a=>a.id===ln))ln=DA?'all':achs[0]?achs[0].id:'all';
   const a=ln==='all'?null:achs.find(x=>x.id===ln);const r=a?achCalc(a):null;
   const per={};if(!a)for(const e of S.clog)if(e.c===c.id)for(const k of e.k){const p=per[k]||(per[k]={n:0,days:new Set()});p.n++;p.days.add(e.d)}
-  const DAu=DA&&!a;const P=r?r.per:per,RA=DA?achs.map(x=>[x,achCalc(x)]):[],mv=(x,q)=>q?(x.mode==='days'?q.days.size:q.n):0,needK=k=>DA&&!!a&&r.keys.has(k)&&mv(a,r.per[k])<a.n,isList=!!(a&&a.g&&a.g.startsWith('list:')),inK=k=>!a||r.keys.has(k),inScope=g=>!a||a.g==='*'||a.g===g.id||(isList&&a.g==='list:'+g.id)||(!!a.g&&a.g.startsWith('sec:')&&(g.sec||'')===a.g.slice(4)),col=a?a.color:'#2f5bd3';const RI=rndOn(c)?rInfo(c):null;const hR=!!a;const gvC=pagedG(c)?(()=>{let g=gvOf(c);if(a&&!inScope(g))g=c.groups.find(inScope)||g;return g})():null;
+  const DAu=DA&&!a;const P=r?r.per:per,RA=DA?achs.map(x=>[x,achCalc(x)]):[],mv=(x,q)=>q?(x.mode==='days'?q.days.size:q.n):0,needK=k=>DA&&!!a&&r.keys.has(k)&&mv(a,r.per[k])<a.n,isList=!!(a&&a.g&&a.g.startsWith('list:')),inK=k=>!a||r.keys.has(k),inScope=g=>!a||a.g==='*'||(gsIds(a.g)||[]).includes(g.id)||a.g===g.id||(isList&&a.g==='list:'+g.id)||(!!a.g&&a.g.startsWith('sec:')&&(g.sec||'')===a.g.slice(4)),col=a?a.color:'#2f5bd3';const RI=rndOn(c)?rInfo(c):null;const hR=!!a;const gvC=pagedG(c)?(()=>{let g=gvOf(c);if(a&&!inScope(g))g=c.groups.find(inScope)||g;return g})():null;
   const ed=mEdit?'':collEd(c);
   const gsel=c.groups.length>1&&!pagedG(c)?`<select id="qGroup" aria-label="分組">${c.groups.map(g=>`<option value="${g.id}"${ss.qg===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`:'';
   $('coll').innerHTML=`
@@ -1029,7 +1033,7 @@ const chDefM=(d,a)=>d&&d.def&&(a.id===d.src||(a.name===d.name&&a.c===d.c));
 function chActive(id){const x=CH.find(y=>y.id===id),d=x&&x.data;return S.achievements.some(a=>(a.ch===id||chDefM(d,a))&&!a.won)}
 function chAdded(id){const x=CH.find(y=>y.id===id),src=x&&x.data&&x.data.src;return S.achievements.some(a=>a.ch===id||(src&&a.id===src&&isOwner())||chDefM(x&&x.data,a))}
 function renderChBtn(){const fl=$('fbList');if(fl)fl.hidden=!isOwner();const uw=$('usWrap');if(uw)uw.hidden=!isOwner();const aw=$('anWrap');if(aw)aw.hidden=!isOwner();const b=$('chOpen');if(!b)return;const n=CH.filter(x=>!chAdded(x.id)).length;b.hidden=!CH.length&&!isOwner()&&!chMgr();const c=$('chN');c.hidden=!n;c.textContent=n;b.setAttribute('aria-label',n?`挑選貼紙挑戰（${n} 個新的）`:'挑選貼紙挑戰');renderMtBtn()}
-function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(d.g&&d.g.startsWith('sec:'))sc+=' '+d.g.slice(4);else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
+function chRule(d){const c=(S.collections.find(x=>x.id===d.c)||S.collections.find(x=>x.name===(d.coll||{}).name)||d.coll||{});let sc=c.name||'';if(d.g&&d.g.startsWith('list:'))sc+=` 指定 ${(d.list||[]).length} ${c.unit||'項'}`;else if(gsIds(d.g)){const ids=gsIds(d.g);sc+=' '+gsName((c.groups||[]).filter(g=>ids.includes(g.id)))}else if(d.g&&d.g.startsWith('sec:'))sc+=' '+d.g.slice(4);else if(d.g&&d.g!=='*'){const g=(c.groups||[]).find(x=>x.id===d.g);sc+=' '+(g?g.name:'')}else sc+=' 全部';return `${sc}，每${c.unit||'項'}${d.mode==='days'?'累計打卡':'打卡'} ${d.n} ${d.mode==='days'?'天':'次'}`}
 function renderCh(){const el=$('chBody');let top='';
   if(chMgr()){if(chEdit){const ix=S.achievements.findIndex(a=>a.id===editing);if(ix>=0){el.innerHTML='<button class="mtback" data-chback="1">'+(chTab()?'← 返回':'← 返回貼紙挑戰')+'</button>'+achEd(S.achievements[ix],ix);return}chEdit=false}
     const mine=S.achievements.filter(a=>!a.won&&!(chTodo()&&a.todo)),tds=chTodo()?S.achievements.filter(a=>a.todo&&!a.won):[];
@@ -1053,7 +1057,7 @@ function chChain(){if(!chAuto()||!CH.length)return;const out=[];
     const nx=chOfC(c).find(x=>(x.data||{}).g==='sec:'+ord[i+1]);if(!nx)continue;a.nx=1;fl=true;if(chAdded(nx.id))continue;const b=chStart(nx.id,true);if(b)out.push(b)}
   if(fl&&!out.length)change();if(out.length){change();renderChBtn();showToast(`完成了！接著開始「${out.map(a=>a.name).join('、')}」`,null)}}
 function chStart(id,q){const x=CH.find(y=>y.id===id);if(!x||chActive(id))return;const d=x.data||{};let cid=d.c,g=d.g||'*';
-  if(!coll(cid)){const byName=d.coll&&S.collections.find(y=>y.name===d.coll.name);if(byName){cid=byName.id;if(g!=='*'&&!g.startsWith('sec:')){const gid=g.replace(/^list:/,'');if(!byName.groups.some(z=>z.id===gid))g='*'}}else if(d.coll){S.collections.push(clone(d.coll));cid=d.coll.id}else return}
+  if(!coll(cid)){const byName=d.coll&&S.collections.find(y=>y.name===d.coll.name);if(byName){cid=byName.id;if(gsIds(g)){const k=gsIds(g).filter(x=>byName.groups.some(z=>z.id===x));g=k.length?'gs:'+k.join(','):'*'}else if(g!=='*'&&!g.startsWith('sec:')){const gid=g.replace(/^list:/,'');if(!byName.groups.some(z=>z.id===gid))g='*'}}else if(d.coll){S.collections.push(clone(d.coll));cid=d.coll.id}else return}
   const st=todayS();let since=0;for(const y of S.achievements)if(y.ch===id&&y.won&&y.won>=st)since=Date.now();
   const a={id:'a'+uid(),name:d.name||'挑戰',c:cid,g,n:d.n||1,mode:d.mode||'days',start:st,color:d.color||COLORS[0],style:d.style||'solid',ch:id};if(since)a.sinceTs=since;if(Array.isArray(d.list))a.list=d.list.slice();if(d.hideCnt)a.hideCnt=true;if(d.desc)a.desc=d.desc;
   S.achievements.push(a);ruleOpen.add(a.id);if(q)return a;change();renderCh();renderChBtn();showToast(`已開始「${a.name}」`,null)}
@@ -1073,7 +1077,7 @@ function mtMap(L,N){const M={},GM={};const one=L.groups.length===1&&N.groups.len
       if(j){used.add(j);M[og.id+':'+i]=ng.id+':'+j}}}
   return {M,GM,LG:new Set(L.groups.map(g=>g.id))}}
 function mtRemap(X,cid,mp){let lost=0;for(const e of X.clog||[])if(e.c===cid){e.k=e.k.map(k=>{if(mp.M[k])return mp.M[k];if(mp.LG.has(k.split(':')[0]))lost++;return k})}
-  for(const a of X.achievements||[])if(a.c===cid&&a.g&&a.g!=='*'){const lst=a.g.startsWith('list:'),og=lst?a.g.slice(5):a.g,ng=mp.GM[og];
+  for(const a of X.achievements||[])if(a.c===cid&&gsIds(a.g)){const k=[...new Set(gsIds(a.g).map(x=>mp.GM[x]).filter(Boolean))];a.g=k.length?'gs:'+k.join(','):'*'}else if(a.c===cid&&a.g&&a.g!=='*'&&!a.g.startsWith('sec:')){const lst=a.g.startsWith('list:'),og=lst?a.g.slice(5):a.g,ng=mp.GM[og];
     if(!ng){a.g='*';delete a.list;continue}a.g=(lst?'list:':'')+ng;if(lst&&Array.isArray(a.list))a.list=a.list.map(n=>{const m=mp.M[og+':'+n];return m?+m.split(':')[1]:null}).filter(Boolean)}
   return lost}
 function mtUpd(id){const x=MT.find(y=>y.id===id);const L=x&&mtHas(x.data);if(!L)return;const N=clone(x.data.coll);if(!N||!Array.isArray(N.groups))return;
@@ -1195,13 +1199,17 @@ function loadPf(id){const prevC=S&&S.collections,prevT=S&&S.theme;if(noSave)noSa
   o.items=o.items||[];o.days=o.days||{};o.log=o.log||[];o.achievements=o.achievements||[];o.clog=o.clog||[];if(o.books){mergeBooks([o],SHB);try{localStorage.setItem(BK,JSON.stringify(SHB))}catch(e){}}S=fixFFW(o);S.books=SHB;collSig=JSON.stringify(S.collections);if(prevT&&S.theme!==prevT){S.theme=prevT;dirty=true}
   pick.clear();lastK=null;editing=null;stkSel=null;tab=S.collections[0]&&S.collections[0].id;render();setSt('')}
 function save(){if(!dirty)return;dirty=false;uiSave();try{SHB=S.books||(S.books=[]);localStorage.setItem(BK,JSON.stringify(SHB));localStorage.setItem(LS,JSON.stringify(stripB(S)));pushColls();lsOk=true;setSt('已存在這台裝置 ✓');cloudQ()}catch(e){lsOk=false;setSt('這個瀏覽器無法儲存，請用備份碼保存')}}
+function gsPick(a,c){const sel=gsIds(a.g);let h='<div class="wide gsp"><div class="gsh">選擇分組 <small>'+sel.filter(x=>c.groups.some(g=>g.id===x)).length+' / '+c.groups.length+'</small></div>',sec=null;
+  for(const g of c.groups){const s2=g.sec||'';if(s2!==sec){if(sec!==null)h+='</div>';h+=(s2?'<div class="gss">'+esc(s2)+'</div>':'')+'<div class="gsw">';sec=s2}
+    h+=`<label class="gsc${sel.includes(g.id)?' on':''}"><input type="checkbox" data-a="gs" data-id="${esc(a.id)}" data-gid="${esc(g.id)}"${sel.includes(g.id)?' checked':''}>${esc(g.name)}</label>`}
+  return h+'</div></div>'}
 function setA(a,f,v){
   if(f==='n'){v=parseInt(v,10);if(!(v>=1))return;a.n=v}
   else if(f==='name')a.name=v.trim()||'未命名挑戰';
   else if(f==='start'){if(!/^\d{4}-\d\d-\d\d$/.test(v))return;a.start=v}
   else if(f==='c'){a.c=v;a.g='*'}
   else if(f==='list'){const s=new Set();for(const p of v.split(/[,，、\s]+/).filter(Boolean)){const m=p.match(/^(\d+)(?:[-~～－](\d+))?$/);if(!m)continue;let x=+m[1],y=m[2]?+m[2]:x;if(x>y)[x,y]=[y,x];if(y-x>3000)continue;for(let i=x;i<=y;i++)if(i>=1)s.add(i)}a.list=[...s].sort((x,y)=>x-y)}
-  else if(f==='g'){a.g=v;if(v.startsWith('list:')&&!a.list)a.list=[]}
+  else if(f==='g'){if(v==='gs:'&&!gsIds(a.g)){const c=coll(a.c),cur=c&&c.groups.find(g=>g.id===a.g.replace(/^list:/,''));v='gs:'+(cur?cur.id:'')}a.g=v;if(v.startsWith('list:')&&!a.list)a.list=[]}
   else a[f]=v;
   change();
 }
@@ -1317,6 +1325,7 @@ document.addEventListener('change',ev=>{
   if(el.id==='qGroup'){ss.qg=el.value;return}
   if(el.id==='gEdSel'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}renderColl();renderMt()}return}
   if(el.id==='gView'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}pick.clear();lastK=null;renderColl()}return}
+  if(dd.a==='gs'){const a=S.achievements.find(i=>i.id===dd.id);if(a){const c=coll(a.c),k=new Set(gsIds(a.g)||[]);el.checked?k.add(dd.gid):k.delete(dd.gid);a.g='gs:'+(c?c.groups.map(g=>g.id).filter(x=>k.has(x)):[...k]).join(',');change()}return}
   if(dd.a){const a=S.achievements.find(i=>i.id===dd.id);if(a)setA(a,dd.a,el.value);return}
   if(dd.f==='aCnt'){const a=S.achievements.find(i=>i.id===dd.id);if(a){a.hideCnt=!el.checked;change();return}}
   if(dd.f==='color'){const a=S.achievements.find(i=>i.id===dd.id);if(a){a.color=el.value;change();return}}
