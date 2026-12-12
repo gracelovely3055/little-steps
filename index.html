@@ -219,7 +219,7 @@ button.chip{min-height:32px;padding:2px 12px;color:var(--ink)}
 .day.today{box-shadow:inset 0 0 0 2.5px var(--cob)}
 .day.sel{background:var(--cob);color:#fff;box-shadow:0 3px 0 var(--cob2)}
 .day.sel.on::after{color:var(--sun)}
-.day.fut{opacity:.35;cursor:default}
+.day.fut{opacity:.5}
 .day.pad{visibility:hidden}
 .det{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
 .det h3{margin:0 0 4px;font-size:17px}
@@ -434,7 +434,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-4</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-5</p>
   </div></dialog>
 </div></main>
 <script>
@@ -514,7 +514,7 @@ function putAll(o,L){dirty=false;clearTimeout(timer);{const Xs=L.map(p=>o.data[p
 let ss={};try{ss=JSON.parse(sessionStorage.getItem('dwe-ui')||'{}')}catch(e){}
 let view=ss.view?new Date(ss.view[0],ss.view[1],1):new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let cMenu=false,qOpen=false,mEdit=false;
-let editing=ss.editing||null,tab=ss.tab||(S.collections[0]&&S.collections[0].id),lens=ss.lens||{},rmMode=false,ruleOpen=new Set(),pick=new Set(),lastK=null,ckDate=todayS(),msg='',selDay=ss.sel&&ss.sel<=todayS()?ss.sel:todayS();
+let editing=ss.editing||null,tab=ss.tab||(S.collections[0]&&S.collections[0].id),lens=ss.lens||{},rmMode=false,ruleOpen=new Set(),pick=new Set(),lastK=null,ckDate=todayS(),msg='',selDay=ss.sel||todayS();
 const uiSave=()=>{try{sessionStorage.setItem('dwe-ui',JSON.stringify({view:[view.getFullYear(),view.getMonth()],editing,tab,lens,sel:selDay,y:scrollY}))}catch(e){}};
 let art=null,canSave=true,timer=null,dirty=false;
 
@@ -729,7 +729,7 @@ function renderCal1(){
   for(let i=0;i<first;i++)h+='<span class="day pad"></span>';
   for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const on=dayHas(S,s);const fut=s>t&&!S.days[s];
     const nt=on&&S.days[s].note?'：'+S.days[s].note:'';
-    h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}" data-day="${s}"${fut?' disabled':''} title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}</button>`}
+    h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}" data-day="${s}" title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}</button>`}
   $('cal').innerHTML=h;renderDay();
 }
 function renderCalAll(){
@@ -738,7 +738,7 @@ function renderCalAll(){
   let h='日一二三四五六'.split('').map(d=>`<span class="dw">${d}</span>`).join('');
   for(let i=0;i<first;i++)h+='<span class="day pad"></span>';
   for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const who=PL.filter(p=>dayHas(p.X,s));const fut=s>t&&!who.length;
-    h+=`<button class="day${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}" data-day="${s}"${fut?' disabled':''} aria-label="${m+1}月${d}日${who.length?'，'+who.map(p=>p.name).join('、')+'已打卡':''}">${d}${who.length?`<span class="dots">${who.map(p=>`<i style="background:${pfCol(p)}"></i>`).join('')}</span>`:''}</button>`}
+    h+=`<button class="day${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}" data-day="${s}" aria-label="${m+1}月${d}日${who.length?'，'+who.map(p=>p.name).join('、')+'已打卡':''}">${d}${who.length?`<span class="dots">${who.map(p=>`<i style="background:${pfCol(p)}"></i>`).join('')}</span>`:''}</button>`}
   $('cal').innerHTML=h;renderDay();
 }
 function daySum(X,s){const rows=[],tl=[];
