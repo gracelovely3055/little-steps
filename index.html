@@ -446,7 +446,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-33</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-34</p>
   </div></dialog>
 </div></main>
 <script>
@@ -765,7 +765,7 @@ function daySum(X,s){const rows=[],tl=[];
   for(const c of X.collections||[]){if(!cfColl(X,c))continue;const cnt={},order=[];for(const e of X.clog||[])if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
     if(!order.length)continue;
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
-      return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean);
+      return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>lbC(c,g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean);
     tl.push(`${c.name} ${order.length} ${c.unit}`,...byT);rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byT.map(esc).join('<br>')}</li>`)}
   {const T=(X.log||[]).filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&X.days[s]&&X.days[s].note)T.unshift({note:X.days[s].note});for(const e of T){tl.push(`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li class="nrow"><span>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</span>${e.id?`<button class="undo" data-undo="${esc(e.id)}" data-src="b">撤回</button>`:`<button class="undo" data-dnote="${s}">撤回</button>`}</li>`)}}
   if(!calF&&X===S&&S.days[s]&&!dayActive(s)&&!S.days[s].note)rows.push(`<li class="nrow"><span>只有打卡、沒有內容</span><button class="undo" data-dday="${s}">撤回打卡</button></li>`);
@@ -791,7 +791,7 @@ function renderDay(){
   for(const c of S.collections){if(!cfColl(S,c))continue;const cnt={},order=[];for(const e of S.clog)if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
     if(!order.length)continue;
     const byT=c.groups.map(g=>{const ks=order.filter(k=>k.startsWith(g.id+':')).sort((a,b)=>+a.split(':')[1]-+b.split(':')[1]);
-      return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>label(g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean),byG=byT.map(esc);
+      return ks.length?(c.groups.length>1?g.name+'：':'')+ks.map(k=>lbC(c,g,+k.split(':')[1])+(cnt[k]>1?'×'+cnt[k]:'')).join('、'):''}).filter(Boolean),byG=byT.map(esc);
     tl.push('',`${c.name} ${order.length} ${c.unit}`,...byT);
     rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byG.join('<br>')}</li>`)}
   {const T=S.log.filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&on&&S.days[s].note)T.unshift({note:S.days[s].note});for(const e of T){tl.push('',`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li class="nrow"><span>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</span>${e.id?`<button class="undo" data-undo="${esc(e.id)}" data-src="b">撤回</button>`:`<button class="undo" data-dnote="${s}">撤回</button>`}</li>`)}}
@@ -811,7 +811,8 @@ function renderDay(){
     h=h.replace('</h3>','</h3><div class="plan">'+(P.length?'<ul>'+P.map(x=>`<li class="${plDone(x)?'pdone':''}${plSel===x.id?' psel':''}"><button class="plt" data-plsel="${esc(x.id)}" aria-expanded="${plSel===x.id}">${isTry()&&!x.c?(x.done?'<span class="dtag pltag">✓</span>':''):`<span class="dtag pltag">${plDone(x)?'✓ 規劃':'規劃'}</span>`}${x.tag?`<span class="dtag">${esc(x.tag)}</span>`:''}${esc(plTxt(x))}</button>${plSel===x.id?`<button class="plx" data-pldel="${esc(x.id)}">刪除</button>`+plDoRow(x,s):''}</li>`).join('')+'</ul>':'')+(plForm===s?`<div class="plf"><input id="plIn" maxlength="80" placeholder="${isTry()?'要記錄些什麼嗎':'要做什麼？例如 SBS 2-3'}"><input id="plTag" maxlength="20" list="tagList" placeholder="標籤（選填）" autocomplete="off"><label>連續到（選填）<input id="plTo" type="date" min="${s}" value=""></label><div class="plr"><button class="go" id="plGo">${isTry()?'加入':'加入規劃'}</button><button data-plx="1">取消</button></div></div>`:`<div class="pla">${P.some(x=>x.c&&!plDone(x)&&coll(x.c))&&s<=todayS()?`<button class="plall" data-plall="${s}">全部打卡</button>`:''}${isTry()?'':`<button class="pladd" data-pladd="${s}">＋ 寫規劃</button>`}</div>`)+'</div>')}
   $('dayDet').innerHTML=h;
 }
-function keysText(c,ks){const out=ks.slice(0,12).map(k=>{const[gid,i]=k.split(':');const g=c&&c.groups.find(x=>x.id===gid);return g?(c.groups.length>1?g.name+' ':'')+label(g,+i):k});return out.join('、')+(ks.length>12?` 等 ${ks.length} ${c?c.unit:'項'}`:'')}
+const numOnly=c=>{try{return isTry()&&!!c&&/^qna/i.test(c.name||'')}catch(e){return false}};const lbC=(c,g,i)=>numOnly(c)?String(i):label(g,i);
+function keysText(c,ks){const out=ks.slice(0,12).map(k=>{const[gid,i]=k.split(':');const g=c&&c.groups.find(x=>x.id===gid);return g?(c.groups.length>1?g.name+' ':'')+lbC(c,g,+i):k});return out.join('、')+(ks.length>12?` 等 ${ks.length} ${c?c.unit:'項'}`:'')}
 function renderLog(){
   if(!$('log'))return;
   const L=[...S.log.map(e=>({...e,src:'b'})),...S.clog.map(e=>({...e,src:'c'}))].sort((x,y)=>(y.ts||0)-(x.ts||0)||(y.d+y.t).localeCompare(x.d+x.t)).slice(0,60);
