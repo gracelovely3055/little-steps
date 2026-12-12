@@ -343,7 +343,7 @@ html.gated #tabbar{display:none}
 .gsp{display:grid;gap:6px}.gsh{font-size:13.5px;color:var(--mute)}.gsh small{margin-left:6px}.gss{font-size:12.5px;color:var(--mute);margin-top:4px}.gsw{display:flex;flex-wrap:wrap;gap:6px}
 .editor label.gsc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;cursor:pointer}.gsc input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--cob)}.editor label.gsc.on{border-color:var(--cob);background:color-mix(in srgb,var(--cob) 10%,#fff)}
 #usBox .usn{grid-template-columns:repeat(6,1fr)}#usBox .usn div{grid-column:span 2}#usBox .usn div.t{grid-column:span 3}
-.calsum{margin:0 0 10px;font-size:13px;color:var(--mute)}.calsum b{color:var(--ink);font-family:Fredoka,sans-serif;font-size:15px}
+.calsum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.calsum[hidden]{display:none}.calsum div{display:flex;align-items:baseline;gap:6px;padding:10px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}.calsum small{font-size:12.5px;color:var(--mute);margin-right:auto}.calsum b{font-family:Fredoka,sans-serif;font-size:24px;line-height:1;color:var(--ink)}.calsum i{font-style:normal;font-size:12.5px;color:var(--mute)}
 html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .nwf{display:flex;gap:8px;margin-top:10px}.nwf input{flex:1;min-width:0}
 </style>
@@ -388,7 +388,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     <div class="calmode" id="pfB"></div>
     <div class="shelf" id="shelf"></div>
   </section>
-  <section class="card" id="calendar" data-pg="log" aria-label="打卡月曆"><p id="calSum" class="calsum" hidden></p>
+  <section class="card" id="calendar" data-pg="log" aria-label="打卡月曆"><div id="calSum" class="calsum" hidden></div>
     <div class="calbox">
       <div>
         <div class="calh"><button id="prevM" aria-label="上個月">‹</button><h2 id="monT" style="margin:0"></h2><span style="display:flex;gap:6px;align-items:center"><button id="toToday" style="width:auto;padding:0 12px;font-size:14px;border-radius:999px">今天</button><button id="nextM" aria-label="下個月">›</button></span></div>
@@ -444,7 +444,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-24</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-25</p>
   </div></dialog>
 </div></main>
 <script>
@@ -577,7 +577,7 @@ function dayTags(){const c={};for(const p of pfList())for(const e of (p.X&&p.X.l
 function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t=>`<option value="${esc(t)}">`).join('')}
   $('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
   const s=streaks();const live=S.achievements.filter(a=>!a.todo),got=live.filter(a=>a.won).length;
-  const st2=isTry();document.documentElement.classList.toggle('st2',st2);{const cs=$('calSum');if(cs){cs.hidden=!st2;cs.innerHTML=`最長連續 <b>${s.best}</b> 天・累計打卡 <b>${s.total}</b> 天`}}
+  const st2=isTry();document.documentElement.classList.toggle('st2',st2);{const cs=$('calSum');if(cs){cs.hidden=!st2;cs.innerHTML=`<div><small>最長連續</small><b>${s.best}</b><i>天</i></div><div><small>累計打卡</small><b>${s.total}</b><i>天</i></div>`}}
   $('stats').innerHTML=(st2?[['hot',s.cur,'連續天數'],['',got+' / '+live.length,'已完成挑戰']]:[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']])
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   const cd=$('ckDay'),t0=todayS(),RG=false;if(cd){if(RG)cd.removeAttribute('max');else cd.max=t0;if(!cd.value||(!RG&&cd.value>t0))cd.value=t0}{const c2=$('ckDay2');$('ckTo').hidden=c2.hidden=!RG;if(RG){c2.min=cd.value;if(c2.value&&c2.value<=cd.value)c2.value=''}}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
@@ -636,7 +636,7 @@ function collEd(c){return editing==='c:'+c.id?`<div class="editor" style="margin
         <label>數量<input data-gf="count" data-gi="${i}" type="number" min="0" max="3000" step="1" value="${g.count}"${g.names.length?' disabled title="已填名稱，數量依名稱行數"':''}></label>
         <label class="wide">名稱（選填，一行一個；填了就用名稱代替號碼）<textarea data-gf="names" data-gi="${i}" placeholder="例如：&#10;Hello Song&#10;Rain, Rain, Go Away">${esc(g.names.join('\n'))}</textarea></label>
         <div class="wide row2"><button class="danger" data-gdel="${i}"${c.groups.length>1?'':' disabled'}>刪除這個分組</button></div></div>`).join('')}
-      <div class="wide row2"><button data-gadd="1">＋ 新增分組</button>${isTry()&&mEdit?`<button data-march="${c.id}">封存</button>`:''}<button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';}
+      <div class="wide row2"><button data-gadd="1">＋ 新增分組</button><button class="danger" data-cdel="${c.id}">刪除這個教材</button><button data-close="1" style="margin-left:auto">完成</button></div></div>`:'';}
 let mtNF=false,chNF=false;
 const visC=()=>S.collections.filter(c=>!c.arch);
 function renderTabs(){
@@ -1098,7 +1098,7 @@ function renderMt(){const el=$('mtBody');let h='';const own=isOwner();
   if(mEdit){const c=coll(tab);if(c&&editing==='c:'+c.id){let gs='';if(manyG(c)){const cur=gvOf(c);gs='<div class="viewbar"><label>'+esc(c.unit==='步'?'課程':'分組')+'<select id="gEdSel">'+c.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===cur.id?' selected':'')+'>'+esc((g.sec?g.sec+' · ':'')+g.name)+'</option>').join('')+'</select></label></div>'}
     el.innerHTML='<button class="mtback" data-mback="1">← 返回教材庫</button>'+gs+collEd(c);return}mEdit=false}
   const mine=S.collections.filter(c=>!c.arch),arc=S.collections.filter(c=>c.arch);
-  const so=mtSort;h+='<h3 class="mth">我的教材'+(mine.length>1?`<button class="mtsort" data-mtsort="1">${so?'完成':'排序'}</button>`:'')+'</h3>'+(mine.length?mine.map((c,ix)=>{const p=own&&mtPubOf(c.id);return so?`<div class="chi"><div><b>${esc(c.name)}</b></div><button data-mmv="-1" data-id="${esc(c.id)}"${ix?'':' disabled'} aria-label="上移">↑</button><button data-mmv="1" data-id="${esc(c.id)}"${ix<mine.length-1?'':' disabled'} aria-label="下移">↓</button></div>`:`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button>${isTry()?'':`<button data-march="${esc(c.id)}">封存</button>`}${own?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
+  const so=mtSort;h+='<h3 class="mth">我的教材'+(mine.length>1?`<button class="mtsort" data-mtsort="1">${so?'完成':'排序'}</button>`:'')+'</h3>'+(mine.length?mine.map((c,ix)=>{const p=own&&mtPubOf(c.id);return so?`<div class="chi"><div><b>${esc(c.name)}</b></div><button data-mmv="-1" data-id="${esc(c.id)}"${ix?'':' disabled'} aria-label="上移">↑</button><button data-mmv="1" data-id="${esc(c.id)}"${ix<mine.length-1?'':' disabled'} aria-label="下移">↓</button></div>`:`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button><button data-march="${esc(c.id)}">封存</button>${own?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
     +(mtNF?'<div class="nwf"><input id="mtNm" maxlength="30" placeholder="教材名稱" aria-label="教材名稱"><button class="go" data-mtnok="1">建立</button><button data-mtncl="1">取消</button></div>':'<button class="mtnew" data-addcoll="1">＋ 新增教材</button>');
   if(arc.length)h+='<h3>已封存</h3>'+arc.map(c=>`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}・紀錄都還在</small></div><button class="go" data-munarch="${esc(c.id)}">取回</button></div>`).join('');
   h+='<h3>可以加入的教材</h3>'+(MT.length?MT.map(x=>{const d=x.data||{},c=d.coll||{},had=mtHas(d);return `<div class="chi"><div><b>${esc(c.name||'教材')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(mtInfo(c))}</small></div>${had?(had.arch?`<button class="go" data-munarch="${esc(had.id)}">取回</button>`:mtNew(x)?`<button class="go" data-mtupd="${esc(x.id)}">有新版本，更新</button>`:'<button disabled>已加入</button>'):`<button class="go" data-mtadd="${esc(x.id)}">加入</button>`}${own?`<button class="danger" data-mtdel="${esc(x.id)}">下架</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有。</p>');
