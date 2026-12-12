@@ -324,7 +324,7 @@ html.gated #tabbar{display:none}
 .mode[aria-pressed=true],.chip.sure{background:color-mix(in srgb,var(--cob) 62%,#fff)}
 .shbar button[aria-pressed="true"],.tagc button[aria-pressed="true"]{background:color-mix(in srgb,var(--cob) 55%,#fff);border-color:transparent}
 .acts[hidden]{display:none}
-#todaybox .ckrow{flex:1 1 100%;display:flex;gap:8px}#todaybox .ckrow #tagIn{flex:1;min-width:0}#ckDay{flex:none;width:auto}
+#todaybox .ckrow{flex:1 1 100%;display:flex;gap:8px}#todaybox .ckrow{flex-wrap:wrap;align-items:center}#todaybox .ckrow #tagIn{flex:1;min-width:0}#todaybox .ckrow:has(#ckDay2:not([hidden])) #tagIn{flex:1 1 100%}#todaybox .ckrow:has(#ckDay2:not([hidden])) #ckDay,#todaybox .ckrow:has(#ckDay2:not([hidden])) #ckDay2{flex:1 1 0;min-width:0}#ckTo{color:var(--mute)}#ckDay2{flex:none;width:auto}#ckTo[hidden],#ckDay2[hidden]{display:none}#ckDay{flex:none;width:auto}
 .dtag{display:inline-block;font-size:12.5px;font-weight:700;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--cob) 16%,#fff);color:var(--cob2);margin-left:6px;vertical-align:1px}
 .fsel{font:inherit;font-size:14px;font-weight:700;padding:6px 28px 6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);width:auto!important;max-width:60%;min-height:0}
 .pf button[aria-pressed=true]{background:color-mix(in srgb,var(--cob) 55%,#fff)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
@@ -365,7 +365,7 @@ html.gated #tabbar{display:none}
       <div id="whoTop"></div>
       <button class="go" id="checkBtn">今天打卡</button>
       <input id="noteIn" placeholder="今天做了什麼？（選填）" maxlength="120">
-      <div class="ckrow"><input id="ckDay" type="date" aria-label="日期"><input id="tagIn" placeholder="標籤（選填）" maxlength="20" list="tagList" autocomplete="off"></div><datalist id="tagList"></datalist>
+      <div class="ckrow"><input id="ckDay" type="date" aria-label="日期"><span id="ckTo" hidden>～</span><input id="ckDay2" type="date" aria-label="結束日期" hidden><input id="tagIn" placeholder="標籤（選填）" maxlength="20" list="tagList" autocomplete="off"></div><datalist id="tagList"></datalist>
     </div>
   </section>
   <section class="card" id="cards" data-pg="today" aria-label="教材打卡">
@@ -434,7 +434,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-5</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-6</p>
   </div></dialog>
 </div></main>
 <script>
@@ -567,11 +567,11 @@ function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t
   const s=streaks();const live=S.achievements.filter(a=>!a.todo),got=live.filter(a=>a.won).length;
   $('stats').innerHTML=[['hot',s.cur,'連續天數'],['',s.best,'最長連續'],['',s.total,'累計打卡'],['',got+' / '+live.length,'已完成挑戰']]
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
-  const cd=$('ckDay'),t0=todayS();if(cd){cd.max=t0;if(!cd.value||cd.value>t0)cd.value=t0}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
+  const cd=$('ckDay'),t0=todayS(),RG=isTry();if(cd){if(RG)cd.removeAttribute('max');else cd.max=t0;if(!cd.value||(!RG&&cd.value>t0))cd.value=t0}{const c2=$('ckDay2');$('ckTo').hidden=c2.hidden=!RG;if(RG){c2.min=cd.value;if(c2.value&&c2.value<=cd.value)c2.value=''}}const dd=cd&&cd.value||t0,isT=dd===t0,[,mm,dn]=dd.split('-');
   {const wt=$('whoTop');if(wt)wt.innerHTML=whoHTML()}
   {const A=dsA(),tb=$('todaybox');document.documentElement.classList.toggle('dsa',A);let x=$('tdx');if(A){if(!x){x=document.createElement('div');x.id='tdx';tb.prepend(x)}const on0=!!S.days[t0];x.innerHTML=`<span class="okc${on0?' on':''}">${on0?'✓':''}</span><div><b>${on0?'今天已打卡':'今天還沒打卡'}</b><small>${s.cur?'連續 '+s.cur+' 天・':''}打教材就會自動算</small></div><button data-tdopen="1" aria-expanded="${tb.classList.contains('open')}">${tb.classList.contains('open')?'收起':'備註・補打卡'}</button>`}else if(x)x.remove()}
   const on=!!S.days[dd];const b=$('checkBtn');
-  b.textContent=isT?(on?'✓ 今天已打卡':'今天打卡'):(on?`✓ ${+mm}/${+dn} 已打卡`:`補打卡 ${+mm}/${+dn}`);b.classList.toggle('done',on);
+  {const e2=RG&&$('ckDay2').value;if(e2&&e2>dd){const[,m2,d2]=e2.split('-');b.textContent=`${dd>t0?'規劃':'打卡'} ${+mm}/${+dn}～${+m2}/${+d2}`;b.classList.remove('done')}else{b.textContent=isT?(on?'✓ 今天已打卡':'今天打卡'):dd>t0?`規劃 ${+mm}/${+dn}`:(on?`✓ ${+mm}/${+dn} 已打卡`:`補打卡 ${+mm}/${+dn}`);b.classList.toggle('done',on&&dd<=t0)}}
   if(document.activeElement!==$('noteIn'))$('noteIn').value=on&&isT?S.days[dd].note||'':'';
 }
 const barHTML=(name,p,color,style)=>{const w=Math.max(0,Math.min(100,p));return `<div class="bar" role="progressbar" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(w)}"><div class="fill s-${esc(style||'solid')}" style="width:${w}%;background-color:${esc(color)}"></div><span class="pct">${Math.floor(p)}%</span></div>`};
@@ -693,7 +693,7 @@ function renderItems(){
 function pfList(){return PR.list.map((p,i)=>{let X=p.id===PR.cur?S:null;if(!X){try{X=JSON.parse(localStorage.getItem(lsKey(p.id))||'null')}catch(e){}}if(X&&X!==S)X.books=SHB;return{name:p.name,X:X&&X.days?X:null,i}})}
 const DOTC=['#93a3f2','#f2a0c0','#86d2b5','#f1c372','#8cc3ec','#bba3ea'];const kidC=id=>{const i=PR.list.findIndex(p=>p.id===id);return DOTC[(i<0?0:i)%DOTC.length]};const kd=id=>PR.list.length>1?`<i class="kd"></i>`:'';
 const pfCol=p=>DOTC[p.i%DOTC.length];
-document.addEventListener('change',e=>{if(e.target.id==='ckDay'){renderStats();return}if(e.target.id==='calFs'){calF=e.target.value;try{localStorage.setItem('dwe-cal-f',calF)}catch(x){}renderCal()}else if(e.target.id==='shTag'){shelfF=e.target.value;renderBooks()}});
+document.addEventListener('change',e=>{if(e.target.id==='ckDay'||e.target.id==='ckDay2'){renderStats();return}if(e.target.id==='calFs'){calF=e.target.value;try{localStorage.setItem('dwe-cal-f',calF)}catch(x){}renderCal()}else if(e.target.id==='shTag'){shelfF=e.target.value;renderBooks()}});
 let calF=(()=>{try{return localStorage.getItem('dwe-cal-f')||''}catch(e){return ''}})();
 const cfColl=(X,c)=>calF==='book'?false:!calF||calF==='c:'+c.name;
 const cfBook=()=>!calF||calF==='book';
@@ -785,7 +785,7 @@ function renderDay(){
   if(ents.length)h+=`<h4><button id="logFold" class="aname" aria-expanded="${!logFolded}">打卡紀錄 <span class="num" style="color:var(--mute);font-weight:500">${ents.length}</span><span class="chev" aria-hidden="true">▾</span></button></h4><ul class="log"${logFolded?' hidden':''}>${ents.map(e=>{let what;
     if(e.src==='c'){const c=coll(e.c);what=`${esc(c?c.name:'（已刪除的教材）')} <b class="num">${e.k.length}</b> ${esc(c?c.unit:'項')}：${esc(keysText(c,e.k))}`}
     else if(e.src==='k'){const x=(S.books||[]).find(y=>y.id===e.b);what=`共讀《${esc(x?x.title:'已刪除的書')}》`}
-    else what=`${e.t==='補'?'補打卡':'打卡'}${e.note?'：'+esc(e.note):''}${e.tag?`<span class="dtag">${esc(e.tag)}</span>`:''}`;
+    else what=`${e.t==='補'?'補打卡':e.t==='規劃'?'規劃':'打卡'}${e.note?'：'+esc(e.note):''}${e.tag?`<span class="dtag">${esc(e.tag)}</span>`:''}`;
     return `<li><span class="when num">${esc(e.t||'')}</span><span class="what">${what}</span><button class="undo" data-undo="${esc(e.id)}" data-src="${e.src}">撤回</button></li>`}).join('')}</ul>`;
   $('dayDet').innerHTML=h;
 }
@@ -1210,7 +1210,8 @@ document.addEventListener('click',ev=>{
   if(b.id==='dayCopy'){copyTxt(dayTxt,b);return}
   if(b.dataset.calpf){calAll=false;try{localStorage.setItem('dwe-cal-all','0')}catch(e){}calPf=b.dataset.calpf;renderCal();return}
   if(b.dataset.calm){calAll=b.dataset.calm==='1';try{localStorage.setItem('dwe-cal-all',calAll?'1':'0')}catch(e){}renderCal();return}const d=b.dataset;const c=coll(tab);
-  if(b.id==='checkBtn'){const t0=todayS(),cv=$('ckDay').value,t=cv&&cv<=t0?cv:t0;const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);applyWho(()=>{const had=!!S.days[t];checkIn(t,nt);if(!had||nt||tg){const e={id:uid(),d:t,t:t===t0?now():'補',ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}});$('tagIn').value='';if(t!==t0)$('noteIn').value='';change();return}
+  if(b.id==='checkBtn'){const t0=todayS(),cv=$('ckDay').value,RG=isTry(),t=cv&&(RG||cv<=t0)?cv:t0;const nt=$('noteIn').value.trim(),tg=$('tagIn').value.trim().slice(0,20);const e2=RG&&$('ckDay2').value;const ds2=[];if(e2&&e2>t){const x=parse(t),y=parse(e2);while(ds(x)<=ds(y)&&ds2.length<93){ds2.push(ds(x));x.setDate(x.getDate()+1)}}else ds2.push(t);
+    applyWho(()=>{for(const t1 of ds2){const had=!!S.days[t1];checkIn(t1,ds2.length>1?undefined:nt);if(!had||nt||tg){const e={id:uid(),d:t1,t:t1===t0?now():t1>t0?'規劃':'補',ts:Date.now(),note:nt};if(tg)e.tag=tg;S.log.push(e)}}});$('tagIn').value='';if(ds2.length>1||t!==t0){$('noteIn').value='';$('ckDay2').value=''}change();if(ds2.length>1)showToast(`已${t>t0?'規劃':'打卡'} ${ds2.length} 天 ✓`);return}
   if(b.id==='addBtn'){const id='i'+uid();S.items.push({id,name:'新的教材',unit:'本',target:10,cur:0,color:COLORS[S.items.length%COLORS.length],style:'solid',step:1});editing=id;change();return}
   if(b.id==='addAch'){const id='a'+uid();const c0=c||S.collections[0];S.achievements.push({id,name:'挑戰 '+(S.achievements.length+1),c:c0?c0.id:'',g:'*',n:1,mode:'times',start:todayS(),todo:true,color:COLORS[S.achievements.length%COLORS.length],style:'solid'});editing=id;change();return}
   if(d.astart){const a=S.achievements.find(x=>x.id===d.astart);if(a){delete a.todo;a.start=todayS();if(editing===a.id)editing=null;ruleOpen.add(a.id);change();if($('chDlg').open)showToast(`已開始「${a.name}」`,null)}return}
