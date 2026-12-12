@@ -342,6 +342,7 @@ html.gated #tabbar{display:none}
 .bk.set .cv{box-shadow:inset 5px 0 0 rgb(0 0 0/.06),5px -5px 0 -1px var(--card),5px -5px 0 0 color-mix(in srgb,var(--c,#7486ec) 35%,#fff),10px -10px 0 -1px var(--card),10px -10px 0 0 color-mix(in srgb,var(--c,#7486ec) 22%,#fff),0 4px 10px rgb(60 50 120/.1)}
 .gsp{display:grid;gap:6px}.gsh{font-size:13.5px;color:var(--mute)}.gsh small{margin-left:6px}.gss{font-size:12.5px;color:var(--mute);margin-top:4px}.gsw{display:flex;flex-wrap:wrap;gap:6px}
 .editor label.gsc{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;cursor:pointer}.gsc input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--cob)}.editor label.gsc.on{border-color:var(--cob);background:color-mix(in srgb,var(--cob) 10%,#fff)}
+#usBox .usn{grid-template-columns:repeat(6,1fr)}#usBox .usn div{grid-column:span 2}#usBox .usn div.t{grid-column:span 3}
 </style>
 </head>
 <body>
@@ -440,7 +441,7 @@ html.gated #tabbar{display:none}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-20</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-21</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1104,9 +1105,9 @@ async function fbSend(){const t=$('fbIn').value.trim(),m=$('fbMsg');if(!t){m.tex
   const b=$('fbGo');b.disabled=true;m.textContent='送出中…';try{const{error}=await SB.from('dwe_feedback').insert({text:t,email:($('acctEm').textContent||'').slice(0,200)});if(error)throw error;$('fbIn').value='';m.textContent='收到了，謝謝你的回饋！'}catch(e){m.textContent='送出失敗，請稍後再試'}b.disabled=false}
 async function usShow(){const bx=$('usBox'),b=$('usGo');if(!bx.hidden){bx.hidden=true;b.textContent='看使用狀況';return}bx.hidden=false;b.textContent='收起來';bx.innerHTML='<p class="note">讀取中…</p>';
   try{const{data:r,error}=await SB.rpc('dwe_usage');if(error)throw error;const md2=d=>d?String(d).slice(5).replace('-','/'):'—';
-    const us=r.users||[],ms=r.mats||[],act=us.filter(u=>u.l),idle=us.filter(u=>!u.l);
-    const row=u=>`<div class="usr"><span class="em">${esc(u.e||'')}</span><span>${u.l?'最後打卡 '+esc(md2(u.l))+(u.d7?`・7 天內 ${u.d7} 天`:''):'還沒打卡'}${u.k>1?`・${u.k} 個孩子`:''}</span></div>`;
-    bx.innerHTML=`<div class="usn"><div><b>${r.total}</b><small>使用者</small></div><div><b>${r.a7}</b><small>7 天內有打卡</small></div><div><b>${r.a30}</b><small>30 天內有打卡</small></div></div>`
+    r.td=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const us=r.users||[],ms=r.mats||[],act=us.filter(u=>u.l),idle=us.filter(u=>!u.l);
+    const row=u=>`<div class="usr"><span class="em">${esc(u.e||'')}</span><span>${u.l?'最後打卡 '+esc(md2(u.l))+(u.d7?`・7 天內 ${u.d7} 天`:''):'還沒打卡'}${u.k>1?`・${u.k} 個孩子`:''}${u.s?'・'+(u.s===r.td?'今天開過':'最後開啟 '+esc(md2(u.s))):''}</span></div>`;
+    bx.innerHTML=`<div class="usn">${r.seen0!=null?`<div class="t"><b>${r.seen0}</b><small>今天開過</small></div><div class="t"><b>${r.ck0}</b><small>今天打卡</small></div>`:''}<div><b>${r.total}</b><small>使用者</small></div><div><b>${r.a7}</b><small>7 天內有打卡</small></div><div><b>${r.a30}</b><small>30 天內有打卡</small></div></div>`
       +`<h4>最常用的教材（30 天）</h4>`+(ms.length?ms.map(m=>`<div class="usr"><span class="em">${esc(m.n)}</span><span>${m.u} 人・打卡 ${m.c30} 次</span></div>`).join(''):'<p class="note">還沒有紀錄</p>')
       +(r.books30?`<p class="note" style="margin:6px 0 0">30 天內共讀 ${r.books30} 次</p>`:'')
       +`<h4>有打卡的人（${act.length}）</h4>`+(act.map(row).join('')||'<p class="note">還沒有</p>')
