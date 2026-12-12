@@ -467,7 +467,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-47</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-48</p>
   </div></dialog>
 </div></main>
 <script>
@@ -680,7 +680,7 @@ function renderPick(){
   const ho=!!lastK&&histK===lastK;let nt='',pkN='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(c.tapName&&g&&g.names&&g.names[+i-1])pkN=`<div class="pkname">${esc(i+'. '+label(g,+i))}</div>`;if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+(pick.size?`<div class="pickbar" role="region" aria-label="已選項目">${pkN}${whoHTML()}<b>已選 ${pick.size} ${esc(c.unit)}</b><span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span><i class="brk"></i><button class="go" id="pkGo">打卡</button>${plOn()?'<button id="pkPlan">規劃</button>':''}${lastK?`<button id="pkHist" aria-pressed="${ho}">${plOn()?'紀錄':'打卡紀錄'}</button>`:''}<button id="pkClr">${plOn()?'清除':'清除選取'}</button></div>`:'');
 }
 function dlyAchs(c){try{if(!SCH_ON()||!S.daily)return[]}catch(e){return[]}return (S.daily.items||[]).filter(it=>it.c===c.id).map((it,i,A)=>({id:'dly:'+it.id,name:'每天固定做'+(A.length>1?' '+(i+1):''),c:c.id,g:it.gs?'gs:'+it.gs.join(','):'*',n:1,mode:'days',start:it.since||todayS(),color:'#8cc9ae',virt:1}))}
-const achsOf=c=>S.achievements.filter(x=>x.c===c.id&&!x.todo&&!x.won).concat(dlyAchs(c));
+const achsOf=c=>dlyAchs(c).concat(S.achievements.filter(x=>x.c===c.id&&!x.todo&&!x.won));
 function renderColl(){
   const wsc=[...document.querySelectorAll('#coll .wall')].map(w=>w.scrollTop);
   let c=coll(tab);if(c&&c.arch)c=null;if(!c){$('coll').innerHTML='<p class="empty">教材都收在右上角的教材庫裡。</p>';return}
