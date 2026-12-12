@@ -348,7 +348,7 @@ html.st2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .nwf{display:flex;gap:8px;margin-top:10px}.nwf input{flex:1;min-width:0}
 .plan li.psel{flex-wrap:wrap}.plks{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}.plk{min-height:30px;padding:0 12px;border-radius:999px;font-size:13px;background:#fff;border:1px solid var(--line);box-shadow:none}.plk{color:var(--mute)}.plk[aria-pressed=true]{border-color:var(--cob);background:color-mix(in srgb,var(--cob) 22%,#fff);color:var(--ink);font-weight:700}.plk[aria-pressed=true]::before{content:'✓ '}.plok{min-height:30px;padding:0 14px;border-radius:999px;font-size:13px;margin-left:auto}
 #cal .day{touch-action:manipulation}
-#sched .schh{display:flex;align-items:center;gap:10px}#sched .schh>div{flex:1;min-width:0}#sched .schh b{display:block;font-size:18px}#sched .schh small{color:var(--mute);font-size:13px}
+#sched .schh,#daily .schh{display:flex;align-items:center;gap:10px}#sched .schh>div,#daily .schh>div{flex:1;min-width:0}#sched .schh b,#daily .schh b{display:block;font-size:18px}#sched .schh small,#daily .schh small{color:var(--mute);font-size:13px}
 .schg{flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:12px;font-size:18px;color:var(--mute);background:var(--soft);border:1px solid var(--line);box-shadow:none}
 .schl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.schr{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line);cursor:pointer}
 .schr i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ok) 55%,#fff);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}.schr.on i{background:var(--ok);border-color:var(--ok)}
@@ -385,7 +385,8 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
 <nav id="tabbar" aria-label="分頁"><button data-tabgo="today" aria-label="今天"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>今天</span></button><button data-tabgo="books" aria-label="書櫃"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5.5 3.6-1 3 14.6-3.6 1z"/></svg><span>書櫃</span></button><button data-tabgo="log" aria-label="紀錄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>紀錄</span></button><button data-tabgo="set" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>設定</span></button></nav>
 <div id="toast" hidden role="status"><span id="toastT"></span><button id="toastU">撤回</button></div>
 <main class="band" style="padding-top:0"><div class="wrap">
-  <section class="card" id="sched" data-pg="today" aria-label="今天要做" hidden></section>
+  <section class="card" id="sched" data-pg="today" aria-label="這週課表" hidden></section>
+  <section class="card" id="daily" data-pg="today" aria-label="每天固定做" hidden></section>
   <section class="card" id="todaybox" data-pg="today" aria-label="今日打卡">
     <div class="ck">
       <div id="whoTop"></div>
@@ -447,7 +448,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div id="chBody"></div>
   </dialog>
   <dialog class="sheet" id="schDlg" aria-label="課表">
-    <div class="sh"><span class="ic" style="--ic:#5aa58a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></span><div><h2>課表</h2></div><button id="schX" class="bkx" aria-label="關閉">✕</button></div>
+    <div class="sh"><span class="ic" style="--ic:#5aa58a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></span><div><h2 id="schTi">每週課表</h2></div><button id="schX" class="bkx" aria-label="關閉">✕</button></div>
     <div id="schBody"></div>
   </dialog>
   <dialog class="sheet" id="mtDlg" aria-label="教材庫">
@@ -459,13 +460,13 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div id="bkBody">
     <div>整體風格<div class="thm" id="thm"></div></div>
     <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label><button id="pfAdd2" hidden style="margin-top:10px">＋ 新增孩子的進度</button>
-    <div id="schSet" hidden><h3 style="margin:18px 0 8px;font-size:16px">課表</h3><button id="schOpen">設定課表</button><h3 style="margin:18px 0 8px;font-size:16px">顯示的區塊</h3><div id="hideBox" class="hideb"></div></div>
+    <div id="schSet" hidden><h3 style="margin:18px 0 8px;font-size:16px">課表</h3><div class="row2"><button id="schOpen">每週課表</button><button id="dlyOpen">每天固定做</button></div><h3 style="margin:18px 0 8px;font-size:16px">顯示的區塊</h3><div id="hideBox" class="hideb"></div></div>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-42</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-43</p>
   </div></dialog>
 </div></main>
 <script>
@@ -586,7 +587,7 @@ function achCalc(a){
     if(before<a.n&&after>=a.n){done++;if(done===total)doneDate=e.d}}
   return{total,done,per,keys:valid,doneDate:total>0&&done>=total?doneDate:null,unit:c?c.unit:''};
 }
-function dayActive(d){return (((S.sched&&S.sched.done)||{})[d]||[]).length>0||S.log.some(e=>e.d===d)||(S.blog||[]).some(e=>e.d===d)||S.clog.some(e=>e.d===d&&!(coll(e.c)||{}).noDay)}
+function dayActive(d){return (((S.sched&&S.sched.done)||{})[d]||[]).length>0||(((S.daily&&S.daily.done)||{})[d]||[]).length>0||S.log.some(e=>e.d===d)||(S.blog||[]).some(e=>e.d===d)||S.clog.some(e=>e.d===d&&!(coll(e.c)||{}).noDay)}
 function streaks(){
   const set=new Set(Object.keys(S.days));let cur=0;const d=new Date();
   if(!set.has(ds(d)))d.setDate(d.getDate()-1);
@@ -1503,39 +1504,52 @@ function schItemKeys(it,idx,d,sc){const c=it.c&&coll(it.c);if(!c)return[];let a,
   const out=[];let off=0;for(const g of c.groups){if(it.gs&&!it.gs.includes(g.id))continue;for(let i=1;i<=g.count;i++){const n=off+i;if(n>=a&&n<=b)out.push({c,k:g.id+':'+i,lb:g.name+' '+i})}off+=g.count}return out}
 function schRows(sc,d){const at=schAt(sc,d);if(!at||at.before!=null||at.after)return{at,rows:[]};const we=[0,6].includes(parse(d).getDay());const rows=[];
   {const f=we?'we':'wd',v=schTxt(at.W,f);if(v)rows.push({k:'v',t:'影片',x:v,ln:schRefs(at.W[SCH_F[f][0]]),lc:schLc(at.W[SCH_F[f][0]])})}{const v=schTxt(at.W,'audio');if(v)rows.push({k:'a',t:'音檔',x:v,ln:schRefs(at.W.ak),lc:schLc(at.W.ak)})}
-  for(const it of sc.items||[]){const c=it.c&&coll(it.c),ks=schItemKeys(it,at.idx,d,sc);rows.push({k:'i:'+it.id,t:c?c.name:(it.name||'每天固定做'),x:c&&c.groups.length>1&&ks.length?ks.map(l=>l.lb).join('、'):schItemTxt(it,at.idx,d,sc).trim(),ln:schItemKeys(it,at.idx,d,sc),lc:c?{name:''}:null})}return{at,rows,we}}
+  return{at,rows,we}}
+function dlyMig(){const sc=S.sched;if(sc&&sc.items){if(!S.daily){const dn={};for(const[d,a]of Object.entries(sc.done||{})){const i=a.filter(k=>/^i:/.test(k));if(i.length)dn[d]=i}S.daily={items:sc.items.map(it=>({...it,since:it.since||sc.start})),done:dn}}delete sc.items;if(sc.done)for(const d of Object.keys(sc.done)){sc.done[d]=sc.done[d].filter(k=>!/^i:/.test(k));if(!sc.done[d].length)delete sc.done[d]}}}
+function dlyRows(dl,d){const rows=[],sc={start:d};for(const it of (dl&&dl.items)||[]){const c=it.c&&coll(it.c),ks=schItemKeys(it,0,d,sc);rows.push({k:'i:'+it.id,t:c?c.name:(it.name||'每天固定做'),x:c&&c.groups.length>1&&ks.length?ks.map(l=>l.lb).join('、'):schItemTxt(it,0,d,sc).trim(),ln:ks,lc:c?{name:''}:null})}return rows}
 const schLc=a=>{const n=[...new Set(schRefs(a).map(r=>r.c.name))];return n.length?{name:n.join('、')}:null};
 const schLogged=(d,c,k)=>S.clog.some(e=>e.d===d&&e.c===c.id&&(e.k||[]).includes(k));
 const schRowDone=(r,dn,d)=>dn.has(r.k)||(r.ln&&r.ln.length>0&&r.ln.every(l=>schLogged(d,l.c,l.k)));
 function renderSched(){const on=SCH_ON(),el=$('sched');
   {const h=(on&&S.hide)||{};const R=document.documentElement;R.classList.toggle('hd-books',!!h.books);R.classList.toggle('hd-ach',!!h.ach);R.classList.toggle('hd-stk',!!h.stk)}
   {const w=$('schSet');if(w)w.hidden=!on;if(on)renderHide()}
-  if(!el)return;const sc=S.sched;if(!on||!sc){el.hidden=true;el.style.display='none';return}schMig(sc);el.hidden=false;el.style.display='';const t=todayS(),{at,rows,we}=schRows(sc,t);const dn=new Set(((sc.done||{})[t])||[]);
-  let h=`<div class="schh"><div><b>今天要做</b><small>${esc(sc.name||'課表')}${at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:''}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`;
+  try{dlyMig()}catch(e){}
+  const t=todayS();
+  const list=(rows,dn,kind,msg)=>{const D=r=>schRowDone(r,dn,t);const all=rows.length&&rows.every(D);return '<ul class="schl">'+rows.map(r=>{const on2=D(r),lk=r.lc?r.lc.name:'';return `<li><button class="schr${on2?' on':''}" data-schk="${esc(kind+r.k)}" aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${esc(r.t)}</small>${r.x?esc(r.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`}).join('')+'</ul>'+(all?`<p class="schok">${msg}</p>`:'')};
+  const show=(e,v)=>{if(!e)return false;e.hidden=!v;e.style.display=v?'':'none';return v};
+  const dl=S.daily,de=$('daily');
+  if(show(de,on&&!!dl&&(dl.items||[]).length>0)){const rows=dlyRows(dl,t);de.innerHTML=`<div class="schh"><div><b>每天固定做</b></div><button class="schg" data-dlyedit="1" aria-label="每天固定做設定">⚙</button></div>`+list(rows,new Set((dl.done||{})[t]||[]),'d','今天的固定項目都完成了！')}
+  if(!el)return;const sc=S.sched;if(!show(el,on&&!!sc))return;schMig(sc);const{at,rows,we}=schRows(sc,t);const dn=new Set(((sc.done||{})[t])||[]);
+  let h=`<div class="schh"><div><b>這週課表</b><small>${esc(sc.name||'課表')}${at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:''}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`;
   if(!at)h+='<p class="note">還沒設定開始日期，按右上角設定。</p>';
   else if(at.before!=null)h+=`<p class="note">課表 ${at.before} 天後開始（${esc(md(sc.start))}）。</p>`;
   else if(at.after)h+='<p class="note">這份課表已經跑完了 🎉 可以按右上角換一份。</p>';
-  else{const D=r=>schRowDone(r,dn,t);const all=rows.length&&rows.every(D);h+='<ul class="schl">'+rows.map(r=>{const on2=D(r),lk=r.lc?r.lc.name:(()=>{const m=new Map();for(const l of r.ln||[]){if(!m.has(l.c.name))m.set(l.c.name,[]);m.get(l.c.name).push(l.lb)}return [...m].map(([n,a])=>n+'：'+a.join('、')).join('；')})();return `<li><button class="schr${on2?' on':''}" data-schk="${esc(r.k)}" aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${esc(r.t)}</small>${r.x?esc(r.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`}).join('')+'</ul>'+(all?'<p class="schok">今天都完成了，好棒！</p>':'')}
+  else if(!rows.length)h+='<p class="note">今天沒有排課表項目。</p>';
+  else h+=list(rows,dn,'w','今天的課表都完成了，好棒！');
   el.innerHTML=h}
 function schUnlog(d,c,k){for(let i=S.clog.length-1;i>=0;i--){const e=S.clog[i];if(e.d!==d||e.c!==c.id)continue;const j=(e.k||[]).lastIndexOf(k);if(j<0)continue;e.k.splice(j,1);if(!e.k.length)S.clog.splice(i,1);return}}
-function schToggle(k){const sc=S.sched;if(!sc)return;const t=todayS();sc.done=sc.done||{};const L=new Set(sc.done[t]||[]);const{rows}=schRows(sc,t);const r=rows.find(x=>x.k===k);if(!r)return;
+function schToggle(kk){const kind=kk[0],k=kk.slice(1),sc=kind==='d'?S.daily:S.sched;if(!sc)return;const t=todayS();sc.done=sc.done||{};const L=new Set(sc.done[t]||[]);const rows=kind==='d'?dlyRows(sc,t):schRows(sc,t).rows;const r=rows.find(x=>x.k===k);if(!r)return;
   const was=schRowDone(r,L,t);
   if(was){L.delete(k);for(const l of r.ln||[])if(schLogged(t,l.c,l.k))schUnlog(t,l.c,l.k)}
   else{L.add(k);const by=new Map();for(const l of r.ln||[])if(!schLogged(t,l.c,l.k)){if(!by.has(l.c))by.set(l.c,[]);by.get(l.c).push(l.k)}const o=ckDate;ckDate=t;for(const[c,ks]of by)cCheck(c,ks);ckDate=o}
   sc.done[t]=[...L];if(!sc.done[t].length)delete sc.done[t];
-  const all=rows.length&&rows.every(x=>schRowDone(x,L,t));if(L.size||dayActive(t))checkIn(t);else unDay(t);change();if(all&&!was)showToast('今天的課表都完成了 ✓',null)}
+  const all=rows.length&&rows.every(x=>schRowDone(x,L,t));if(L.size||dayActive(t))checkIn(t);else unDay(t);change();if(all&&!was)showToast(kind==='d'?'每天固定做都完成了 ✓':'今天的課表都完成了 ✓',null)}
 /* --- editor --- */
-let schPick=false,schOL=null;
-function schEd(){const el=$('schBody');if(!el)return;const sc=S.sched;schMig(sc);
-  if(!sc||schPick){el.innerHTML='<p class="note" style="margin:0 0 10px">選一份範本開始，之後都可以改。</p>'+[['main','主課程（12 課，每課 2 週）'],['loop','影音輪一次（每天換一支影片、一首音檔）'],['pa','PA 準備期（3 段，每段 2 週）'],['blue','深藍・一歲三個月（每課 3 週＋複習週）'],['empty','空白課表']].map(([k,n])=>`<button class="schtp" data-schtpl="${k}">${n}</button>`).join('')+(sc?'<button data-schcancel="1" style="margin-top:10px">取消</button>':'');return}
+let schPick=false,schOL=null,schMode='w';
+function dlyEd(el){const dl=S.daily;const ti=$('schTi');if(ti)ti.textContent='每天固定做';
+  if(!dl||schPick){el.innerHTML='<p class="note" style="margin:0 0 10px">選一份範本開始，之後都可以改。</p>'+[['loop','影音輪一次（每天換一支影片、一首音檔）'],['main','主課程：刷卡＋百變卡'],['pa','PA 準備期：刷卡五新五舊＋百變卡'],['blue','深藍：510 卡＋百變卡＋點讀'],['empty','空白']].map(([k,n])=>`<button class="schtp" data-dlytpl="${k}">${n}</button>`).join('')+(dl?'<button data-schcancel="1" style="margin-top:10px">取消</button>':'');return}
+  const sc={start:todayS()};let h=(dl.items||[]).map((it,ii)=>`<div class="schI"><label class="w">教材<select data-si="${ii}" data-if="c"><option value="">不對應教材（自己寫）</option>${visC().map(c=>`<option value="${esc(c.id)}"${it.c===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>${it.c&&coll(it.c)?'':`<label class="w">要做什麼<input data-si="${ii}" data-if="name" value="${esc(it.name||'')}" maxlength="30" placeholder="例如：刷卡"></label>`}<label>幾天換一次<input type="number" min="0" max="60" data-si="${ii}" data-if="every" value="${+it.every||0}"></label><label>一次幾個<input type="number" min="1" max="100" data-si="${ii}" data-if="per" value="${+it.per||1}"></label><label>今天第幾個<input type="number" min="1" max="9999" data-si="${ii}" data-if="from" value="${schNow(it,sc)}"></label><label>單位<input data-si="${ii}" data-if="unit" value="${esc(it.unit||'')}" maxlength="4" placeholder="張"></label><button class="schx" data-schdi="${ii}" aria-label="刪除">✕</button></div>`).join('')
+    +'<p class="note" style="margin:4px 0 8px">幾天換一次填 0 就是每天一樣，不顯示號碼。</p><button class="mtnew" data-schai="1">＋ 加一項</button>';
+  h+=`<div class="row2" style="margin-top:16px"><button data-schpick="1">換範本</button><button class="danger" data-dlydel="1">全部清掉</button><button class="go" data-schdone="1" style="margin-left:auto">完成</button></div>`;
+  el.innerHTML=h}
+function schEd(){const el=$('schBody');if(!el)return;try{dlyMig()}catch(e){}if(schMode==='d')return dlyEd(el);{const ti=$('schTi');if(ti)ti.textContent='每週課表'}const sc=S.sched;schMig(sc);
+  if(!sc||schPick){el.innerHTML='<p class="note" style="margin:0 0 10px">選一份範本開始，之後都可以改。</p>'+[['main','主課程（12 課，每課 2 週）'],['pa','PA 準備期（3 段，每段 2 週）'],['blue','深藍・一歲三個月（每課 3 週＋複習週）'],['empty','空白課表']].map(([k,n])=>`<button class="schtp" data-schtpl="${k}">${n}</button>`).join('')+(sc?'<button data-schcancel="1" style="margin-top:10px">取消</button>':'');return}
   let h=`<label>課表名稱<input data-sf="name" value="${esc(sc.name||'')}" maxlength="30"></label>`;
   const cur=schAt(sc,todayS());const cw=cur&&cur.wi!=null?cur.wi:0;const opt=sc.weeks.map((W,i)=>`<option value="${i}"${cw===i?' selected':''}>第 ${i+1} 週</option>`).join('');
   h+=`<div class="schst"><label>目前在<select id="schCurL">${opt}</select></label><label>這週從哪天開始<input type="date" id="schCurD" value="${esc(schAdd(sc.start||todayS(),cw*7))}"></label></div>`;
   if(schOL==null)schOL=cw;h+='<h3>每一週</h3>'+sc.weeks.map((W,wi)=>`<div class="schL${schOL===wi?'':' cl'}"><div class="schLh"><b class="schwn">第 ${wi+1} 週</b><small class="schsum">${esc(schTxt(W,'wd'))}</small><button class="schtg" data-schol="${wi}">${schOL===wi?'收起':'展開'}</button>${schOL===wi&&sc.weeks.length>1?`<button class="danger" data-schdw="${wi}">刪除</button>`:''}</div>`
     +`<div class="schW">${schFld('平日',W,wi,'wd')}${schFld('週末',W,wi,'we')}${schFld('音檔',W,wi,'audio')}</div></div>`).join('')
     +'<div class="row2" style="margin-top:10px"><button class="mtnew" data-schaw="1">＋ 下一週（號碼 +1）</button><button class="mtnew" data-schaw="0">＋ 複製上一週</button></div>';
-  h+='<h3>每天固定做</h3>'+(sc.items||[]).map((it,ii)=>`<div class="schI"><label class="w">教材<select data-si="${ii}" data-if="c"><option value="">不對應教材（自己寫）</option>${visC().map(c=>`<option value="${esc(c.id)}"${it.c===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label>${it.c&&coll(it.c)?'':`<label class="w">要做什麼<input data-si="${ii}" data-if="name" value="${esc(it.name||'')}" maxlength="30" placeholder="例如：刷卡"></label>`}<label>幾天換一次<input type="number" min="0" max="60" data-si="${ii}" data-if="every" value="${+it.every||0}"></label><label>一次幾個<input type="number" min="1" max="100" data-si="${ii}" data-if="per" value="${+it.per||1}"></label><label>今天第幾個<input type="number" min="1" max="9999" data-si="${ii}" data-if="from" value="${schNow(it,sc)}"></label><label>單位<input data-si="${ii}" data-if="unit" value="${esc(it.unit||'')}" maxlength="4" placeholder="張"></label><button class="schx" data-schdi="${ii}" aria-label="刪除">✕</button></div>`).join('')
-    +'<p class="note" style="margin:4px 0 8px">幾天換一次填 0 就是每天一樣，不顯示號碼。</p><button class="mtnew" data-schai="1">＋ 加一項</button>';
   h+=`<div class="row2" style="margin-top:16px"><button data-schpick="1">換範本</button><button class="danger" data-schdel="1">刪除課表</button><button class="go" data-schdone="1" style="margin-left:auto">完成</button></div>`;
   el.innerHTML=h}
 let schPk=null;
@@ -1550,9 +1564,13 @@ function renderHide(){const el=$('hideBox');if(!el)return;const h=S.hide||{};el.
   $('schX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{schPick=false;schOL=null;schPk=null;render()});
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.schk){schToggle(b.dataset.schk);return}
-    if(b.dataset.schedit||b.id==='schOpen'){if(b.id==='schOpen'&&$('backup').open)$('backup').close();schPick=!S.sched;schEd();d.showModal();return}});
+    if(b.dataset.schedit||b.dataset.dlyedit||b.id==='schOpen'||b.id==='dlyOpen'){if((b.id==='schOpen'||b.id==='dlyOpen')&&$('backup').open)$('backup').close();try{dlyMig()}catch(e){}schMode=(b.dataset.dlyedit||b.id==='dlyOpen')?'d':'w';schPick=schMode==='d'?!S.daily:!S.sched;schEd();d.showModal();return}});
   d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;const sc=S.sched,x=b.dataset;
-    if(x.schtpl){const t=schTpl(x.schtpl);t.start=todayS();for(const it of t.items)it.since=todayS();t.done=(sc&&sc.done)||{};S.sched=t;schMig(t);schPick=false;change();schEd();return}
+    if(x.schtpl){const t=schTpl(x.schtpl);t.start=todayS();delete t.items;t.done=(sc&&sc.done)||{};S.sched=t;schMig(t);schPick=false;change();schEd();return}
+    if(x.dlytpl){const t=schTpl(x.dlytpl);for(const it of t.items){it.since=todayS();it.id='i'+uid()}S.daily={items:t.items,done:(S.daily&&S.daily.done)||{}};schPick=false;change();schEd();return}
+    if(x.dlydel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定清掉？';return}S.daily=null;change();d.close();return}
+    if(x.schai){if(!S.daily)S.daily={items:[],done:{}};(S.daily.items=S.daily.items||[]).push({id:'i'+uid(),name:'',every:2,per:1,from:1,unit:'張',since:todayS()});change();schEd();return}
+    if(x.schdi!=null&&S.daily){S.daily.items.splice(+x.schdi,1);change();schEd();return}
     if(x.schol!=null){schOL=schOL===+x.schol?-1:+x.schol;schEd();return}
     if(x.schcancel){schPick=false;schEd();return}
     if(x.schpick){schPick=true;schEd();return}
@@ -1561,19 +1579,19 @@ function renderHide(){const el=$('hideBox');if(!el)return;const h=S.hide||{};el.
     if(x.schdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？';return}S.sched=null;change();d.close();return}
     if(x.schaw!=null){const p=sc.weeks[sc.weeks.length-1]||{};const inc=a=>(a||[]).map(r=>{const R=schRef(r);return x.schaw==='1'&&R&&R.n+1<=R.g.count?{c:r.c,k:R.g.id+':'+(R.n+1)}:{c:r.c,k:r.k}});sc.weeks.push({wd:p.wd||'',we:p.we||'',audio:p.audio||'',wdk:inc(p.wdk),wek:inc(p.wek),ak:inc(p.ak)});schOL=sc.weeks.length-1;change();schEd();d.querySelector('.schL:not(.cl)')?.scrollIntoView({block:'center'});return}
     if(x.schdw!=null){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定？';return}sc.weeks.splice(+x.schdw,1);schOL=-1;change();schEd();return}
-    if(x.schai){(sc.items=sc.items||[]).push({id:'i'+uid(),name:'',every:2,per:1,from:1,unit:'張',since:todayS()});change();schEd();return}
-    if(x.schdi!=null){sc.items.splice(+x.schdi,1);change();schEd();return}
     const fo=id=>{const[wi,f]=id.split(':');return{o:sc.weeks[+wi],f}};
     if(x.schpk){const prev=schPk&&schPk.id===x.schpk;const{o,f}=fo(x.schpk);const lr=(o[SCH_F[f][0]]||[]).slice(-1)[0];schPk=prev?null:{id:x.schpk,c:lr?lr.c:null,g:lr?String(lr.k).split(':')[0]:null};schEd();return}
     if(x.schpkc){schPk=null;schEd();return}
     if(x.schpko&&schPk){const{o,f}=fo(schPk.id);const n=+($('schPkN')||{}).value;if(schPk.c&&schPk.g&&n>0){const kf=SCH_F[f][0];(o[kf]=o[kf]||[]).push({c:schPk.c,k:schPk.g+':'+n});change()}schPk={...schPk,id:''};schEd();return}
     if(x.schrm){const a=x.schrm.split(':');const{o,f}=fo(a.slice(0,2).join(':'));(o[SCH_F[f][0]]||[]).splice(+a[2],1);change();schEd();return}
     if(x.schrmt){const{o,f}=fo(x.schrmt);o[f]='';change();schEd();return}});
-  d.addEventListener('change',e=>{const t=e.target,x=t.dataset,sc=S.sched;if(!sc)return;
+  d.addEventListener('change',e=>{const t=e.target,x=t.dataset,sc=S.sched;
+    if(x.si!=null&&S.daily){const it=S.daily.items[+x.si];if(!it)return;if(['every','per','from'].includes(x.if)){let v=parseInt(t.value,10);if(!(v>=0))v=x.if==='every'?0:1;if(x.if==='from'){it.since=todayS()}it[x.if]=v}else it[x.if]=t.value.trim();change();if(x.if==='c')schEd();return}
+    if(!sc)return;
     if(x.pk&&schPk){if(x.pk==='c'){schPk.c=t.value;schPk.g=null}else schPk.g=t.value;schEd();return}
     if(t.id==='schCurL'||t.id==='schCurD'){const wi=+$('schCurL').value;const dd=$('schCurD').value;if(!/^\d{4}-\d\d-\d\d$/.test(dd))return;sc.start=schAdd(dd,-wi*7);schOL=wi;change();schEd();return}
     if(x.sf){sc[x.sf]=t.value.trim();change();return}
-    if(x.si!=null){const it=sc.items[+x.si];if(['every','per','from'].includes(x.if)){let v=parseInt(t.value,10);if(!(v>=0))v=x.if==='every'?0:1;if(x.if==='from'){it.since=todayS()}it[x.if]=v}else it[x.if]=t.value.trim();change();if(x.if==='c')schEd();return}});
+});
   document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.hide){S.hide=S.hide||{};S.hide[t.dataset.hide]=!t.checked;change()}});
 })();
 try{renderSched()}catch(e){}
