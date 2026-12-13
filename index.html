@@ -468,7 +468,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-57</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-58</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1512,7 +1512,7 @@ function dlyKeysAt(it,c,pos){const N=new Set(dlyNums(it,pos));const out=[];let o
 function dlyCnt(it,d,sc){const st=it.since||sc.start;if(!st||d<=st)return 0;if(it.adv==='date')return Math.round((parse(d)-parse(st))/864e5);const c=it.c&&coll(it.c),L=new Set();if(c)for(const e of S.clog)if(e.c===c.id&&e.d>=st&&e.d<d)for(const k of e.k||[])L.add(e.d+'|'+k);
   const D=(S.daily&&S.daily.done)||{},ev=Math.max(1,+it.every||1);let n=0;for(let day=st,g=0;day<d&&g<3000;day=schAdd(day,1),g++){if((D[day]||[]).includes('i:'+it.id)){n++;continue}if(c){const ks=dlyKeysAt(it,c,Math.floor(n/ev));if(ks.length&&ks.every(k=>L.has(day+'|'+k)))n++}}return n}
 function schItemKeys(it,idx,d,sc){const c=it.c&&coll(it.c);if(!c)return[];const N=new Set(dlyNums(it,it.every>0?Math.floor(dlyCnt(it,d,sc)/it.every):0));
-  const out=[];let off=0;for(const g of c.groups){if(it.gs&&!it.gs.includes(g.id))continue;for(let i=1;i<=g.count;i++){const n=off+i;if(N.has(n))out.push({c,k:g.id+':'+i,lb:g.name+' '+i})}off+=g.count}return out}
+  const out=[];let off=0;for(const g of c.groups){if(it.gs&&!it.gs.includes(g.id))continue;for(let i=1;i<=g.count;i++){const n=off+i;if(N.has(n))out.push({c,k:g.id+':'+i,lb:g.name+' '+i+(isTry()&&label(g,i)!==String(i)?' '+label(g,i):'')})}off+=g.count}return out}
 function schRows(sc,d){const at=schAt(sc,d);if(!at||at.before!=null||at.after)return{at,rows:[]};const we=[0,6].includes(parse(d).getDay());const rows=[];
   {const f=we?'we':'wd',v=schTxt(at.W,f);if(v)rows.push({k:'v',t:'影片',x:v,ln:schRefs(at.W[SCH_F[f][0]]),lc:schLc(at.W[SCH_F[f][0]])})}{const v=schTxt(at.W,'audio');if(v)rows.push({k:'a',t:'音檔',x:v,ln:schRefs(at.W.ak),lc:schLc(at.W.ak)})}
   return{at,rows,we}}
