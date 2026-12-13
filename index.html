@@ -478,7 +478,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-100</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-101</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1204,7 +1204,7 @@ function pSnap(c){const o={};if(!c)return o;for(const a of S.achievements)if(a.c
 function pToast(c,b4,pre){if(!dsA())return;const L=[];for(const id in b4){const a=S.achievements.find(x=>x.id===id);if(!a)continue;const o=b4[id];if(a.won){L.push(`拿到「${a.name}」的貼紙了！🎉`);continue}const r=achCalc(a);if(r.done>o.done){const left=r.total-r.done;L.push(`${a.name}　${o.done} → ${r.done} / ${r.total}`+(left<=Math.max(10,Math.ceil(r.total*.2))?`，再 ${left} ${r.unit||'項'}就拿到貼紙了！`:''))}}
   const nm=PR.list.length>1&&pre?pre:'已打卡 ✓';showToast([nm,...L.slice(0,2)].join('\n'))}
 function whoNames(){const W=whoOn()?whoSet():new Set([PR.cur]);return PR.list.length>1?'已幫 '+PR.list.filter(p=>W.has(p.id)).map(p=>p.name).join('、')+' 打卡 ✓':''}
-const kidsOn=()=>isTry()&&PR.list.length>1;const kidNm=id=>(PR.list.find(p=>p.id===id)||{}).name||'';
+const kidsOn=()=>true&&PR.list.length>1;const kidNm=id=>(PR.list.find(p=>p.id===id)||{}).name||'';
 function onKid(id,fn,write=true){if(id===PR.cur)return fn();let k,X;try{k=lsKey(id);X=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}if(!X)return;X.days=X.days||{};X.log=X.log||[];X.clog=X.clog||[];X.items=X.items||[];X.achievements=X.achievements||[];X.collections=X.collections||S.collections;
   const keep=S;SWAP=true;S=X;let r;try{r=fn()}finally{S=keep;SWAP=false}if(write)try{localStorage.setItem(k,JSON.stringify(X))}catch(e){}return r}
 let kidCB=null,kidSel=new Set(),kidMulti=true,kidDis=null;
@@ -1622,7 +1622,7 @@ function renderSched(){const on=SCH_ON(),el=$('sched');
       r.wBody=!at?'<p class="note">還沒設定開始日期，按右上角設定。</p>':at.before!=null?`<p class="note">課表 ${at.before} 天後開始（${esc(md(sc.start))}）。</p>`:at.after?'<p class="note">這份課表已經跑完了 🎉 可以按右上角換一份。</p>':!rows.length?'<p class="note">今天沒有排課表項目。</p>':list(rows,dn,'w','今天的課表都完成了，好棒！',kid)}
     return r};
   const de=$('daily');
-  if(isTry()&&on&&PR.list.length>1){const P=[];
+  if(true&&on&&PR.list.length>1){const P=[];
     for(const p of PR.list){if(p.id===PR.cur){P.push({p,r:part('')});continue}
       try{const k=lsKey(p.id),raw=localStorage.getItem(k),X=JSON.parse(raw||'null');if(!X)continue;X.days=X.days||{};X.log=X.log||[];X.clog=X.clog||[];X.items=X.items||[];X.achievements=X.achievements||[];X.collections=X.collections||S.collections;
         const keep=S;SWAP=true;S=X;let r;try{try{dlyMig()}catch(e){}try{dly2ach()}catch(e){}r=part(p.id)}finally{S=keep;SWAP=false}
