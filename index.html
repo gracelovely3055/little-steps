@@ -408,6 +408,7 @@ html.bmk4 #pfA .kd{display:none}
 html.bmk4 #stickers{position:relative;z-index:1}
 .schdb{margin-left:auto;width:auto;min-height:30px;padding:0 12px;border-radius:999px;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line)}.schdb.on{color:var(--ink);background:color-mix(in srgb,var(--cob) 14%,#fff);border-color:color-mix(in srgb,var(--cob) 35%,#fff)}#schDay{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#sched .schh{position:relative;align-items:center}
 html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-top:14px;padding-bottom:14px}#chSlot{margin-left:auto}
+.schF{grid-template-columns:4.6em 1fr!important}.schF>span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -515,7 +516,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-120</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-121</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1650,7 +1651,7 @@ function dlyCnt(it,d,sc){const st=it.since||sc.start;if(!st||d<=st)return 0;if(i
 function schItemKeys(it,idx,d,sc){const c=it.c&&coll(it.c);if(!c)return[];const N=new Set(isRec(it)?dlyRec(it,c,d):dlyNums(it,it.every>0?Math.floor(dlyCnt(it,d,sc)/it.every):0));
   const out=[];let off=0;for(const g of c.groups){if(it.gs&&!it.gs.includes(g.id))continue;for(let i=1;i<=g.count;i++){const n=off+i;if(N.has(n))out.push({c,k:g.id+':'+i,lb:g.name+' '+i+(label(g,i)!==String(i)?' '+label(g,i):'')})}off+=g.count}return out}
 function schRows(sc,d){const at=schAt(sc,d);if(!at||at.before!=null||at.after)return{at,rows:[]};const we=[0,6].includes(parse(d).getDay());const rows=[];
-  {const f=we?'we':'wd',v=schTxt(at.W,f);if(v)rows.push({k:'v',t:'影片',x:v,ln:schRefs(at.W[SCH_F[f][0]]),lc:schLc(at.W[SCH_F[f][0]])})}{const v=schTxt(at.W,'audio');if(v)rows.push({k:'a',t:'音檔',x:v,ln:schRefs(at.W.ak),lc:schLc(at.W.ak)})}
+  {const f=we?'we':'wd',v=schTxt(at.W,f);if(v)rows.push({k:'v',t:isTry()?(we?'週末影片':'平日影片'):'影片',x:v,ln:schRefs(at.W[SCH_F[f][0]]),lc:schLc(at.W[SCH_F[f][0]])})}{const v=schTxt(at.W,'audio');if(v)rows.push({k:'a',t:isTry()?'當週音檔':'音檔',x:v,ln:schRefs(at.W.ak),lc:schLc(at.W.ak)})}
   return{at,rows,we}}
 function dlyMig(){const sc=S.sched;if(sc&&sc.items){if(!S.daily){const dn={};for(const[d,a]of Object.entries(sc.done||{})){const i=a.filter(k=>/^i:/.test(k));if(i.length)dn[d]=i}S.daily={items:sc.items.map(it=>({...it,since:it.since||sc.start})),done:dn}}delete sc.items;if(sc.done)for(const d of Object.keys(sc.done)){sc.done[d]=sc.done[d].filter(k=>!/^i:/.test(k));if(!sc.done[d].length)delete sc.done[d]}}}
 function dlyFull(dl,d){const r=dlyRows(dl,d);const dn=new Set((dl.done||{})[d]||[]);return r.length>0&&r.every(x=>schRowDone(x,dn,d))}
@@ -1717,7 +1718,7 @@ function schEd(){const el=$('schBody');if(!el)return;try{dlyMig()}catch(e){}if(s
   const cur=schAt(sc,todayS());const cw=cur&&cur.wi!=null?cur.wi:0;const opt=sc.weeks.map((W,i)=>`<option value="${i}"${cw===i?' selected':''}>第 ${i+1} 週</option>`).join('');
   h+=`<div class="schst"><label>目前在<select id="schCurL">${opt}</select></label><label>這週從哪天開始<input type="date" id="schCurD" value="${esc(schAdd(sc.start||todayS(),cw*7))}"></label></div>`;
   if(schOL==null)schOL=cw;h+='<h3>每一週</h3>'+sc.weeks.map((W,wi)=>`<div class="schL${schOL===wi?'':' cl'}"><div class="schLh"><b class="schwn">第 ${wi+1} 週</b><small class="schsum">${esc(schTxt(W,'wd'))}</small><button class="schtg" data-schol="${wi}">${schOL===wi?'收起':'展開'}</button>${schOL===wi&&sc.weeks.length>1?`<button class="danger" data-schdw="${wi}">刪除</button>`:''}</div>`
-    +`<div class="schW">${schFld('平日',W,wi,'wd')}${schFld('週末',W,wi,'we')}${schFld('音檔',W,wi,'audio')}</div></div>`).join('')
+    +`<div class="schW">${schFld(isTry()?'平日影片':'平日',W,wi,'wd')}${schFld(isTry()?'週末影片':'週末',W,wi,'we')}${schFld(isTry()?'當週音檔':'音檔',W,wi,'audio')}</div></div>`).join('')
     +'<div class="row2" style="margin-top:10px"><button class="mtnew" data-schaw="1">＋ 下一週（號碼 +1）</button><button class="mtnew" data-schaw="0">＋ 複製上一週</button></div>';
   h+=`<div class="row2" style="margin-top:16px"><button class="danger" data-schdel="1">刪除這份課表</button><button class="go" data-schdone="1" style="margin-left:auto">完成</button></div>`;
   el.innerHTML=h}
