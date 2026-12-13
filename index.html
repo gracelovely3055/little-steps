@@ -471,7 +471,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-87</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-88</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1552,8 +1552,8 @@ function renderSched(){const on=SCH_ON(),el=$('sched');
   try{if(on)dly2ach()}catch(e){}const dl=S.daily,de=$('daily');
   if(show(de,on&&!!dl&&dlyItems(dl).length>0)){const rows=dlyRows(dl,t);de.innerHTML=`<div class="schh"><div><b>${true?'今天的任務':'每日任務'}</b></div>${true?'':'<button class="schg" data-dlyedit="1" aria-label="每日任務設定">⚙</button>'}</div>`+(rows.length?list(rows,new Set((dl.done||{})[t]||[]),'d',(true?'今天的任務都完成了！':'今天的每日任務都完成了！')):(()=>{const f=dlyItems(dl).filter(i=>!(i.until&&i.until<t)).map(i=>i.since).filter(x=>x&&x>t).sort()[0];return `<p class="note">${f?esc(md(f))+' 開始。':'都結束了。'}</p>`})())}
   if(!el)return;const sc=S.sched;if(sc)schMig(sc);if(!show(el,on&&!!sc&&sc.weeks.some(W=>schTxt(W,'wd')||schTxt(W,'we')||schTxt(W,'audio'))))return;schMig(sc);const{at,rows,we}=schRows(sc,t);const dn=new Set(((sc.done||{})[t])||[]);
-  if(isTry()){show(el,false);if(at&&at.before==null&&!at.after&&rows.length&&de){if(de.hidden||!de.innerHTML){de.innerHTML='<div class="schh"><div><b>今天的任務</b></div></div>'}show(de,true);de.insertAdjacentHTML('beforeend',list(rows,dn,'w',''))}return}
-  let h=`<div class="schh"><div><b>這週課表</b><small>${esc(sc.name||'課表')}${at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:''}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`;
+
+  let h=`<div class="schh"><div><b>${isTry()?'我的課表':'這週課表'}</b><small>${esc(sc.name||'課表')}${at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:''}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`;
   if(!at)h+='<p class="note">還沒設定開始日期，按右上角設定。</p>';
   else if(at.before!=null)h+=`<p class="note">課表 ${at.before} 天後開始（${esc(md(sc.start))}）。</p>`;
   else if(at.after)h+='<p class="note">這份課表已經跑完了 🎉 可以按右上角換一份。</p>';
