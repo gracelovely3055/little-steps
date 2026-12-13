@@ -379,6 +379,7 @@ html.bmk #pfA button[aria-pressed=true]{background:var(--card)!important;color:v
 html.bmk #pfA button[aria-pressed=true]::before{content:'';position:absolute;left:10px;right:10px;top:0;height:3px;border-radius:0 0 3px 3px;background:color-mix(in srgb,var(--kd,#c9d2e8) 70%,#fff)}
 html.bmk #pfA .kd{display:none}
 html.bmk #stickers{position:relative;z-index:1}
+.kidrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}.kidrow .kdot{width:10px;height:10px;border-radius:50%;background:var(--kd);flex:none}.kidrow input{flex:1;min-width:0}.kidrow button{flex:none;width:auto;padding:0 14px}
 </style>
 </head>
 <body>
@@ -478,14 +479,14 @@ html.bmk #stickers{position:relative;z-index:1}
     <div class="sh"><span class="ic" style="--ic:#3fae80" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><h2>設定</h2></div><button id="bkClose" class="bkx" aria-label="關閉">✕</button></div>
     <div id="bkBody">
     <div>整體風格<div class="thm" id="thm"></div></div>
-    <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label><button id="pfAdd2" hidden style="margin-top:10px">＋ 新增孩子的進度</button>
+    <label style="display:block;margin-top:14px">進度名稱<input id="pfRen" maxlength="16" style="display:block;width:100%;margin-top:4px"></label><button id="pfAdd2" hidden style="margin-top:10px">＋ 新增孩子的進度</button><div id="kidsSet" hidden></div>
     <div id="schSet" hidden><h3 id="schSetH" style="margin:18px 0 8px;font-size:16px">課表</h3><div class="row2" id="schSetR"><button id="schOpen">每週課表</button><button id="dlyOpen">每日任務</button></div><h3 style="margin:18px 0 8px;font-size:16px">顯示的區塊</h3><div id="hideBox" class="hideb"></div></div>
     <div class="row2" style="margin-top:14px"><button id="bkReset" class="danger">重置紀錄</button><button id="bkCancel" hidden>取消重置</button><button id="pfDel" class="danger" hidden>刪除這份進度</button></div>
     <div id="bkArea"></div>
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-105</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-106</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1308,7 +1309,7 @@ let pfAdd=false;
 function renderPf(){const el=$('pf');if(!el)return;
   el.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}">${esc(p.name)}</button>`).join('')+(pfAdd?`<span class="pfnew"><input id="pfName" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOk" class="go">建立</button><button id="pfCancel">取消</button></span>`:`<button id="pfAddBtn" aria-label="新增進度">＋</button>`);
   const bn=$('pfRen');if(bn){const p=PR.list.find(x=>x.id===PR.cur);if(document.activeElement!==bn)bn.value=p?p.name:''}
-  {const a2=$('pfAdd2');if(a2)a2.hidden=false}const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2;delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
+  {const a2=$('pfAdd2');if(a2)a2.hidden=false}{const ks=$('kidsSet'),T=isTry();if(ks){ks.hidden=!T;const rl=$('pfRen')&&$('pfRen').closest('label');if(rl)rl.style.display=T?'none':'';if(T){$('pfAdd2').hidden=true;if(!ks.contains(document.activeElement))ks.innerHTML='<h3 style="margin:14px 0 8px;font-size:16px">孩子</h3>'+PR.list.map(p=>`<div class="kidrow" style="--kd:${kidC(p.id)}"><i class="kdot"></i><input data-kren="${esc(p.id)}" value="${esc(p.name)}" maxlength="16" aria-label="${esc(p.name)} 的名字">${PR.list.length>1?`<button class="danger" data-kdel="${esc(p.id)}">刪除</button>`:''}</div>`).join('')+'<div class="kidrow"><i class="kdot" style="background:transparent;border:1.5px dashed var(--line)"></i><input id="kidNew" maxlength="16" placeholder="新增孩子的名字"><button class="go" id="kidAdd">新增</button></div>'}}}const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2||isTry();delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
 let noSave=false;
 function loadPf(id){const prevC=S&&S.collections,prevT=S&&S.theme;if(noSave)noSave=false;else{if(PR.list.some(p=>p.id===PR.cur))dirty=true;save()}PR.cur=id;prSave();LS=lsKey(id);let st=null;try{st=localStorage.getItem(LS)}catch(e){}
   let o=null;try{o=st&&JSON.parse(st)}catch(e){}if(!o||!Array.isArray(o.collections)){o=freshS();if(Array.isArray(prevC)&&prevC.length)o.collections=clone(prevC);try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
@@ -1407,6 +1408,10 @@ document.addEventListener('click',ev=>{
   if(b.id==='pfAdd2'){$('backup').close();setTab('today');pfAddC=true;render();const i=$('pfNameC');if(i){i.scrollIntoView({block:'center'});i.focus()}return}
   if(b.id==='pfAddBtn'){pfAdd=true;renderPf();$('pfName').focus();return}
   if(b.id==='pfOk'){const n=$('pfName').value.trim();pfAdd=false;if(!n){renderPf();return}const id='p'+uid();PR.list.push({id,name:n});loadPf(id);return}
+  if(b.id==='kidAdd'){const i=$('kidNew'),n=i?i.value.trim():'';if(!n){if(i)i.focus();return}const id='p'+uid(),o=freshS();if(Array.isArray(S.collections))o.collections=clone(S.collections);try{localStorage.setItem(lsKey(id),JSON.stringify(o))}catch(e){}PR.list.push({id,name:n});prSave();if(i)i.value='';i&&i.blur();renderPf();render();showToast('已新增「'+n+'」',null);return}
+  if(b.dataset.kdel){const id=b.dataset.kdel,p=PR.list.find(x=>x.id===id);if(!p||PR.list.length<2)return;if(!b.dataset.sure){armDel(b,'確定刪除？');return}
+    if(id===PR.cur){try{localStorage.removeItem(LS)}catch(e){}dirty=false;PR.list=PR.list.filter(x=>x.id!==id);loadPf(PR.list[0].id)}else{try{localStorage.removeItem(lsKey(id))}catch(e){}PR.list=PR.list.filter(x=>x.id!==id);prSave();render()}
+    if(STK===id)STK='';showToast('已刪除「'+p.name+'」',null);return}
   if(b.id==='pfDel'){if(PR.list.length<2)return;const p=PR.list.find(x=>x.id===PR.cur);if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`確定刪除「${p.name}」？再按一次`;return}
     try{localStorage.removeItem(LS)}catch(e){}dirty=false;PR.list=PR.list.filter(x=>x.id!==PR.cur);loadPf(PR.list[0].id);return}
   if(b.id==='bkCancel'){rsReset();return}
@@ -1447,6 +1452,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.isComposing)return;const m={mtNm:'[data-mtnok]',chNm:'[data-chok]'}[ev.target.id];if(m){ev.preventDefault();const b=document.querySelector(m);if(b)b.click()}});
 document.addEventListener('change',ev=>{
+  if(ev.target.dataset&&ev.target.dataset.kren){const p=PR.list.find(x=>x.id===ev.target.dataset.kren),v=ev.target.value.trim();if(p&&v&&v!==p.name){p.name=v;prSave();ev.target.blur();render();showToast('已改名為「'+v+'」',null)}else if(p)ev.target.value=p.name;return}
   if(ev.target.id==='pfRen'){const p=PR.list.find(x=>x.id===PR.cur),v=ev.target.value.trim();if(p&&v){p.name=v;prSave()}renderPf();return}
   const el=ev.target,dd=el.dataset;
   if(el.id==='lens'){lens[tab]=el.value;uiSave();renderColl();return}
