@@ -468,7 +468,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-58</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-59</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1520,7 +1520,7 @@ function dlyMig(){const sc=S.sched;if(sc&&sc.items){if(!S.daily){const dn={};for
 function dlyFull(dl,d){const r=dlyRows(dl,d);const dn=new Set((dl.done||{})[d]||[]);return r.length>0&&r.every(x=>schRowDone(x,dn,d))}
 function dlyProg(dl,t){const dt=parse(t),wd=(dt.getDay()+6)%7,mon=schAdd(t,-wd);let wk=0;for(let i=0;i<=wd;i++)if(dlyFull(dl,schAdd(mon,i)))wk++;
   const first=(dl.items||[]).map(it=>it.since).filter(Boolean).sort()[0]||t;let st=0,d=dlyFull(dl,t)?t:schAdd(t,-1);while(st<400&&d>=first&&dlyFull(dl,d)){st++;d=schAdd(d,-1)}return{wk,wn:wd+1,st}}
-function dlyRows(dl,d){const rows=[],sc={start:d};for(const it of (dl&&dl.items)||[]){if(it.since&&it.since>d)continue;if(it.until&&it.until<d)continue;const c=it.c&&coll(it.c),ks=schItemKeys(it,0,d,sc);rows.push({k:'i:'+it.id,t:c?c.name:(it.name||'每天固定做'),x:c&&c.groups.length>1&&ks.length?ks.map(l=>l.lb).join('、'):schItemTxt(it,0,d,sc).trim(),ln:ks,lc:c?{name:''}:null})}return rows}
+function dlyRows(dl,d){const rows=[],sc={start:d};for(const it of (dl&&dl.items)||[]){if(it.since&&it.since>d)continue;if(it.until&&it.until<d)continue;const c=it.c&&coll(it.c),ks=schItemKeys(it,0,d,sc);rows.push({k:'i:'+it.id,t:c?c.name:(it.name||'每天固定做'),x:c&&c.groups.length>1&&ks.length?ks.map(l=>l.lb).join('、'):schItemTxt(it,0,d,sc).trim()+(isTry()&&c?(()=>{const N=ks.map(l=>{const[gi,i]=l.k.split(':'),g=c.groups.find(x=>x.id===gi),t=g?label(g,+i):i;return t===String(i)?'':t}).filter(Boolean);return N.length?' · '+N.join('、'):''})():''),ln:ks,lc:c?{name:''}:null})}return rows}
 const schLc=a=>{const n=[...new Set(schRefs(a).map(r=>r.c.name))];return n.length?{name:n.join('、')}:null};
 const schLogged=(d,c,k)=>S.clog.some(e=>e.d===d&&e.c===c.id&&(e.k||[]).includes(k));
 const schRowDone=(r,dn,d)=>dn.has(r.k)||(r.ln&&r.ln.length>0&&r.ln.every(l=>schLogged(d,l.c,l.k)));
