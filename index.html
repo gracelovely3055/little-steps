@@ -485,7 +485,7 @@ html.bmk #stickers{position:relative;z-index:1}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-102</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-103</p>
   </div></dialog>
 </div></main>
 <script>
@@ -865,8 +865,10 @@ function renderLog(){
     else{const it=S.items.find(i=>i.id===e.item);what=e.item?`${esc(it?it.name:'（已刪除的項目）')} <b class="num">${e.n>0?'+':''}${fmtN(e.n)}</b> ${esc(it?it.unit:'')}`:`打卡${e.note?'：'+esc(e.note):''}`}
     return `<li><span class="when num">${esc(md(e.d))} ${esc(e.t||'')}</span><span class="what">${what}</span><button data-undo="${esc(e.id)}" data-src="${e.src}" aria-label="撤銷這筆紀錄">×</button></li>`}).join('');
 }
-let stkSel=null;
-function renderStk(){
+let stkSel=null,STK=(()=>{try{return localStorage.getItem('dwe-stk-kid')||''}catch(e){return ''}})();
+const stkKid=()=>PR.list.some(p=>p.id===STK)?STK:PR.cur;
+function renderStk(){const k=stkKid();if(isTry()&&k!==PR.cur)onKid(k,renderStk0,false);else renderStk0()}
+function renderStk0(){
   const el=$('stk');if(!el)return;const L=S.achievements.filter(a=>!a.todo&&!(a.arch&&!a.won)).map(a=>({a,d:a.won}));
   const got=L.filter(x=>x.d).concat((S.stks||[]).map(x=>({a:Object.assign({name:`連續打卡 ${x.n} 天`,streak:x.n},x),d:x.won})),(S.bks||[]).map(x=>({a:Object.assign({name:`共讀 ${x.n} 本書`,bookN:x.n},x),d:x.won}))).sort((x,y)=>x.d.localeCompare(y.d)),rest=L.filter(x=>!x.d).length;
   if(stkSel&&!got.some(x=>x.a.id===stkSel))stkSel=null;const sel=got.find(x=>x.a.id===stkSel);
@@ -1175,7 +1177,7 @@ async function fbShow(){const bx=$('fbBox');if(!bx.hidden){bx.hidden=true;return
   try{const{data,error}=await SB.from('dwe_feedback').select('text,email,created_at').order('created_at',{ascending:false}).limit(200);if(error)throw error;
     bx.innerHTML=(data||[]).length?data.map(f=>`<div class="fbi"><small>${esc(String(f.created_at).slice(0,10).replace(/-/g,'/'))}・${esc(f.email||'')}</small>${esc(f.text)}</div>`).join(''):'<p class="note">還沒有回饋。</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗</p>'}}
 let pfAddC=false;
-function render(){applyTheme();try{renderSched()}catch(e){}award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn();{const h=PR.list.length>1?PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join(''):'';document.documentElement.classList.toggle('bmk',isTry()&&PR.list.length>1);for(const id of ['pfA']){const el=$(id);if(el)el.innerHTML=h}const pb=$('pfB');if(pb)pb.innerHTML=h;const pc=$('pfC');if(pc)pc.style.display=PR.list.length<2&&!pfAddC?'none':'';if(pc)pc.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join('')+(pfAddC?`<span class="pfnew"><input id="pfNameC" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOkC" class="go">建立</button><button id="pfCancelC">取消</button></span>`:`<button id="pfAddC" aria-label="新增孩子">＋</button>`)}if(mEdit){const md=$('mtDlg');if(md&&md.open)renderMt();else mEdit=false}{const cd=$('chDlg');if(cd&&cd.open)renderCh();else chEdit=false}}
+function render(){applyTheme();try{renderSched()}catch(e){}award();renderPf();renderStats();renderAchs();renderStk();applyFold();renderTabs();renderColl();renderItems();renderCal();renderLog();renderBooks();renderChBtn();{const h=PR.list.length>1?PR.list.map(p=>isTry()?`<button data-stkkid="${esc(p.id)}" aria-pressed="${p.id===stkKid()}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`:`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join(''):'';document.documentElement.classList.toggle('bmk',isTry()&&PR.list.length>1);for(const id of ['pfA']){const el=$(id);if(el)el.innerHTML=h}const pb=$('pfB');if(pb)pb.innerHTML=h;const pc=$('pfC');if(pc)pc.style.display=PR.list.length<2&&!pfAddC?'none':'';if(pc)pc.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}" style="--kd:${kidC(p.id)}">${kd(p.id)}${esc(p.name)}</button>`).join('')+(pfAddC?`<span class="pfnew"><input id="pfNameC" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOkC" class="go">建立</button><button id="pfCancelC">取消</button></span>`:`<button id="pfAddC" aria-label="新增孩子">＋</button>`)}if(mEdit){const md=$('mtDlg');if(md&&md.open)renderMt();else mEdit=false}{const cd=$('chDlg');if(cd&&cd.open)renderCh();else chEdit=false}}
 
 {const d=$('chDlg');$('chX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{chNF=false;if(chEdit){chEdit=false;editing=null;uiSave();render()}});d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.chedit){editing=b.dataset.chedit;chEdit=true;uiSave();render();renderCh();d.scrollTop=0;return}
@@ -1418,6 +1420,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='stkFold'){stkFolded=!stkFolded;try{localStorage.setItem('dwe-stk-fold',stkFolded?'1':'0')}catch(e){}applyFold();return}
   if(b.id==='achFold'){achFolded=!achFolded;try{localStorage.setItem('dwe-ach-fold',achFolded?'1':'0')}catch(e){}applyFold();return}
   if(d.stk){stkSel=stkSel===d.stk?null:d.stk;renderStk();return}
+  if(d.stkkid){STK=d.stkkid;try{localStorage.setItem('dwe-stk-kid',STK)}catch(e){}stkSel=null;render();return}
   if(d.rule){const id=d.rule;if(ruleOpen.has(id))ruleOpen.delete(id);else ruleOpen.add(id);renderAchs();return}
   if(d.see){const a=S.achievements.find(x=>x.id===d.see);if(a){setTab('today');tab=a.c;lens[a.c]=a.id;uiSave();renderTabs();renderColl();$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(d.gadd&&c){c.groups.push({id:'g'+uid(),name:'第'+(c.groups.length+1)+'組',count:10,names:[]});change();return}
