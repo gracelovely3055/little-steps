@@ -368,6 +368,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
 .schok:empty{display:none}
 .chi>.chacts{display:flex;flex-direction:column;gap:5px;flex:0 0 64px!important;width:64px;min-width:0}.chacts button{width:100%;min-width:0;padding:5px 0;font-size:13px;min-height:0}
 .delno{margin-left:6px}.chacts .delno{margin-left:0}.chacts button{white-space:nowrap;padding-left:0!important;padding-right:0!important}
+.kidh{display:flex;align-items:center;gap:7px;margin:12px 0 6px;font-size:14.5px}.kidh .kdot{width:9px;height:9px;border-radius:50%;background:var(--kd);flex:none}.kidh small{color:var(--mute);font-size:12.5px}.kidh .schg{margin-left:auto}.kidh+.schl{margin-top:0}
 </style>
 </head>
 <body>
@@ -473,7 +474,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-96</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-97</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1011,7 +1012,7 @@ async function runAutoCv(){const list=(S.books||[]).filter(b=>!b.cover&&(shelfSe
 let toastT=null,toastUndo=null;
 function armDel(b,t){b.dataset.sure=1;b.dataset.otxt=b.textContent;b.textContent=t;const c=document.createElement('button');c.type='button';c.className='delno';c.dataset.delno=1;c.textContent='取消';b.after(c)}
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-delno]');if(!c)return;e.stopPropagation();e.preventDefault();const b=c.previousElementSibling;if(b&&b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.otxt||b.textContent}c.remove()},true);
-function showToast(t,undo){try{const ds=[...document.querySelectorAll('dialog[open]')],ae=document.activeElement,dl=ds.find(x=>x.contains(ae))||ds.pop(),tt=$('toast');if((dl||document.body)!==tt.parentNode)(dl||document.body).appendChild(tt)}catch(e){}$('toastT').textContent=t;$('toastU').hidden=!undo;toastUndo=undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;toastUndo=null},undo?5000:3500)}
+let TOASTP='';function showToast(t,undo){t=(TOASTP||'')+t;try{const ds=[...document.querySelectorAll('dialog[open]')],ae=document.activeElement,dl=ds.find(x=>x.contains(ae))||ds.pop(),tt=$('toast');if((dl||document.body)!==tt.parentNode)(dl||document.body).appendChild(tt)}catch(e){}$('toastT').textContent=t;$('toastU').hidden=!undo;toastUndo=undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;toastUndo=null},undo?5000:3500)}
 $('toastU').addEventListener('click',()=>{if(toastUndo)toastUndo();toastUndo=null;$('toast').hidden=true});
 function quickRead(id){const x=(S.books||[]).find(b=>b.id===id);if(!x)return;const d=todayS(),e={id:uid(),b:id,d,t:now(),ts:Date.now()};S.blog=S.blog||[];S.blog.push(e);checkIn(d);change();
   if(navigator.vibrate)navigator.vibrate(30);showToast(`《${x.title}》${PR.list.length>1?'已幫 '+((PR.list.find(p=>p.id===PR.cur)||{}).name||'')+' 打卡':'已打卡'} ✓`,()=>{S.blog=(S.blog||[]).filter(y=>y.id!==e.id);unDay(d);change()})}
@@ -1555,19 +1556,32 @@ function renderSched(){const on=SCH_ON(),el=$('sched');
     if(!S.sched){const w=schTpl('empty');delete w.items;w.start=td;w.done={};S.sched=w;schMig(w)}
     if(!S.daily){const q=schTpl('taq');const it=q.items.filter(x=>x.c).map(x=>({...x,id:'i'+uid(),since:td}));if(it.length)S.daily={items:it,done:{}}}}}catch(e){}
   const t=todayS();
-  const list=(rows,dn,kind,msg)=>{const D=r=>schRowDone(r,dn,t);const all=rows.length&&rows.every(D);return '<ul class="schl">'+rows.map(r=>{const on2=D(r),lk=r.lc?r.lc.name:'';return `<li><button class="schr${on2?' on':''}" data-schk="${esc(kind+r.k)}" aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${esc(r.t)}</small>${r.x?esc(r.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`}).join('')+'</ul>'+(all?`<p class="schok">${msg}</p>`:'')};
+  const list=(rows,dn,kind,msg,kid)=>{const D=r=>schRowDone(r,dn,t);const all=rows.length&&rows.every(D);const ka=kid?` data-kid="${esc(kid)}"`:'';return '<ul class="schl">'+rows.map(r=>{const on2=D(r),lk=r.lc?r.lc.name:'';return `<li><button class="schr${on2?' on':''}" data-schk="${esc(kind+r.k)}"${ka} aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${esc(r.t)}</small>${r.x?esc(r.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`}).join('')+'</ul>'+(all?`<p class="schok">${msg}</p>`:'')};
   const show=(e,v)=>{if(!e)return false;e.hidden=!v;e.style.display=v?'':'none';return v};
-  try{if(on)dly2ach()}catch(e){}const dl=S.daily,de=$('daily');
-  if(show(de,on&&!!dl&&dlyItems(dl).length>0)){const rows=dlyRows(dl,t);de.innerHTML=`<div class="schh"><div><b>${true?'今天的任務':'每日任務'}</b></div>${true?'':'<button class="schg" data-dlyedit="1" aria-label="每日任務設定">⚙</button>'}</div>`+(rows.length?list(rows,new Set((dl.done||{})[t]||[]),'d',(true?'今天的任務都完成了！':'今天的每日任務都完成了！')):(()=>{const f=dlyItems(dl).filter(i=>!(i.until&&i.until<t)).map(i=>i.since).filter(x=>x&&x>t).sort()[0];return `<p class="note">${f?esc(md(f))+' 開始。':'都結束了。'}</p>`})())}
-  if(!el)return;const sc=S.sched;if(sc)schMig(sc);if(!show(el,on&&!!sc&&sc.weeks.some(W=>schTxt(W,'wd')||schTxt(W,'we')||schTxt(W,'audio'))))return;schMig(sc);const{at,rows,we}=schRows(sc,t);const dn=new Set(((sc.done||{})[t])||[]);
-
-  let h=`<div class="schh"><div><b>${true?'我的課表':'這週課表'}</b><small>${esc(sc.name||'課表')}${at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:''}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`;
-  if(!at)h+='<p class="note">還沒設定開始日期，按右上角設定。</p>';
-  else if(at.before!=null)h+=`<p class="note">課表 ${at.before} 天後開始（${esc(md(sc.start))}）。</p>`;
-  else if(at.after)h+='<p class="note">這份課表已經跑完了 🎉 可以按右上角換一份。</p>';
-  else if(!rows.length)h+='<p class="note">今天沒有排課表項目。</p>';
-  else h+=list(rows,dn,'w','今天的課表都完成了，好棒！');
-  el.innerHTML=h}
+  try{if(on)dly2ach()}catch(e){}
+  const part=kid=>{const r={};const dl=S.daily;r.dOn=on&&!!dl&&dlyItems(dl).length>0;
+    if(r.dOn){const rows=dlyRows(dl,t);r.dBody=rows.length?list(rows,new Set((dl.done||{})[t]||[]),'d','今天的任務都完成了！',kid):(()=>{const f=dlyItems(dl).filter(i=>!(i.until&&i.until<t)).map(i=>i.since).filter(x=>x&&x>t).sort()[0];return `<p class="note">${f?esc(md(f))+' 開始。':'都結束了。'}</p>`})()}
+    const sc=S.sched;if(sc)schMig(sc);r.wOn=on&&!!sc&&sc.weeks.some(W=>schTxt(W,'wd')||schTxt(W,'we')||schTxt(W,'audio'));
+    if(r.wOn){const{at,rows,we}=schRows(sc,t);const dn=new Set(((sc.done||{})[t])||[]);r.wSub=esc(sc.name||'課表')+(at&&at.W?`・第 ${at.wi+1} 週・${we?'週末':'平日'}`:'');
+      r.wBody=!at?'<p class="note">還沒設定開始日期，按右上角設定。</p>':at.before!=null?`<p class="note">課表 ${at.before} 天後開始（${esc(md(sc.start))}）。</p>`:at.after?'<p class="note">這份課表已經跑完了 🎉 可以按右上角換一份。</p>':!rows.length?'<p class="note">今天沒有排課表項目。</p>':list(rows,dn,'w','今天的課表都完成了，好棒！',kid)}
+    return r};
+  const de=$('daily');
+  if(isTry()&&on&&PR.list.length>1){const P=[];
+    for(const p of PR.list){if(p.id===PR.cur){P.push({p,r:part('')});continue}
+      try{const k=lsKey(p.id),raw=localStorage.getItem(k),X=JSON.parse(raw||'null');if(!X)continue;X.days=X.days||{};X.log=X.log||[];X.clog=X.clog||[];X.items=X.items||[];X.achievements=X.achievements||[];X.collections=X.collections||S.collections;
+        const keep=S;SWAP=true;S=X;let r;try{try{dlyMig()}catch(e){}try{dly2ach()}catch(e){}r=part(p.id)}finally{S=keep;SWAP=false}
+        const nr=JSON.stringify(X);if(nr!==raw)try{localStorage.setItem(k,nr)}catch(e){}P.push({p,r})}catch(e){}}
+    const kh=(p,sub,g)=>`<div class="kidh" style="--kd:${kidC(p.id)}"><i class="kdot"></i><b>${esc(p.name)}</b>${sub?`<small>${sub}</small>`:''}${g?`<button class="schg" data-schedit="1"${p.id===PR.cur?'':` data-kid="${esc(p.id)}"`} aria-label="${esc(p.name)} 的課表設定">⚙</button>`:''}</div>`;
+    const dP=P.filter(x=>x.r.dOn),wP=P.filter(x=>x.r.wOn);
+    if(show(de,dP.length>0))de.innerHTML='<div class="schh"><div><b>今天的任務</b></div></div>'+dP.map(x=>kh(x.p)+x.r.dBody).join('');
+    if(el&&show(el,wP.length>0))el.innerHTML='<div class="schh"><div><b>我的課表</b></div></div>'+wP.map(x=>kh(x.p,x.r.wSub,1)+x.r.wBody).join('');
+    return}
+  const r=part('');
+  if(show(de,r.dOn))de.innerHTML=`<div class="schh"><div><b>今天的任務</b></div></div>`+r.dBody;
+  if(!el)return;if(!show(el,r.wOn))return;
+  el.innerHTML=`<div class="schh"><div><b>我的課表</b><small>${r.wSub}</small></div><button class="schg" data-schedit="1" aria-label="課表設定">⚙</button></div>`+r.wBody}
+function kidToggle(id,kk){try{const k=lsKey(id),X=JSON.parse(localStorage.getItem(k)||'null');if(!X)return;X.days=X.days||{};X.log=X.log||[];X.clog=X.clog||[];X.items=X.items||[];X.achievements=X.achievements||[];X.collections=X.collections||S.collections;
+  const keep=S,nm=(PR.list.find(p=>p.id===id)||{}).name;SWAP=true;S=X;TOASTP=nm?nm+'：':'';try{try{dlyMig()}catch(e){}try{dly2ach()}catch(e){}schToggle(kk)}finally{S=keep;SWAP=false;TOASTP=''}localStorage.setItem(k,JSON.stringify(X));dirty=true;change()}catch(e){console.error(e)}}
 function schUnlog(d,c,k){for(let i=S.clog.length-1;i>=0;i--){const e=S.clog[i];if(e.d!==d||e.c!==c.id)continue;const j=(e.k||[]).lastIndexOf(k);if(j<0)continue;e.k.splice(j,1);if(!e.k.length)S.clog.splice(i,1);return}}
 function schToggle(kk){const kind=kk[0],k=kk.slice(1),sc=kind==='d'?S.daily:S.sched;if(!sc)return;const t=todayS();sc.done=sc.done||{};const L=new Set(sc.done[t]||[]);const rows=kind==='d'?dlyRows(sc,t):schRows(sc,t).rows;const r=rows.find(x=>x.k===k);if(!r)return;
   const was=schRowDone(r,L,t);
@@ -1606,9 +1620,9 @@ function renderHide(){const el=$('hideBox');if(!el)return;const h=S.hide||{};el.
 (function(){const d=$('schDlg');if(!d)return;
   $('schX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{schPick=false;schOL=null;schPk=null;render()});
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.schk){schToggle(b.dataset.schk);return}
+    if(b.dataset.schk){if(b.dataset.kid&&b.dataset.kid!==PR.cur)kidToggle(b.dataset.kid,b.dataset.schk);else schToggle(b.dataset.schk);return}
     if(true&&(b.dataset.dlyedit||b.id==='dlyOpen')){if($('backup').open)$('backup').close();$('chOpen').click();chPg='mine';renderCh();return}
-    if(b.dataset.schedit||b.dataset.dlyedit||b.id==='schOpen'||b.id==='dlyOpen'){if((b.id==='schOpen'||b.id==='dlyOpen')&&$('backup').open)$('backup').close();try{dlyMig()}catch(e){}schMode=(b.dataset.dlyedit||b.id==='dlyOpen')?'d':'w';schPick=schMode==='d'?!S.daily:!S.sched;schEd();d.showModal();if(b.dataset.schnewgo){const nb=$('schBody')&&$('schBody').querySelector('[data-schnew]');if(nb)nb.click()}return}});
+    if(b.dataset.schedit||b.dataset.dlyedit||b.id==='schOpen'||b.id==='dlyOpen'){if(b.dataset.schedit&&b.dataset.kid&&b.dataset.kid!==PR.cur&&PR.list.some(p=>p.id===b.dataset.kid)){loadPf(b.dataset.kid)}if((b.id==='schOpen'||b.id==='dlyOpen')&&$('backup').open)$('backup').close();try{dlyMig()}catch(e){}schMode=(b.dataset.dlyedit||b.id==='dlyOpen')?'d':'w';schPick=schMode==='d'?!S.daily:!S.sched;schEd();d.showModal();if(b.dataset.schnewgo){const nb=$('schBody')&&$('schBody').querySelector('[data-schnew]');if(nb)nb.click()}return}});
   d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;const sc=S.sched,x=b.dataset;
     if(x.schtpl){const t=schTpl(x.schtpl);t.start=todayS();delete t.items;t.done=(sc&&sc.done)||{};S.sched=t;schMig(t);schPick=false;change();schEd();return}
     if(x.dlytpl){const t=schTpl(x.dlytpl);for(const it of t.items){it.since=todayS();it.id='i'+uid()}S.daily={items:t.items,done:(S.daily&&S.daily.done)||{}};schPick=false;change();schEd();return}
