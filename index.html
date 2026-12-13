@@ -473,7 +473,7 @@ html.hd-books #tabbar [data-tabgo=books]{display:none}html.hd-books #tabbar{grid
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-93</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-94</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1011,7 +1011,7 @@ async function runAutoCv(){const list=(S.books||[]).filter(b=>!b.cover&&(shelfSe
 let toastT=null,toastUndo=null;
 function armDel(b,t){b.dataset.sure=1;b.dataset.otxt=b.textContent;b.textContent=t;const c=document.createElement('button');c.type='button';c.className='delno';c.dataset.delno=1;c.textContent='取消';b.after(c)}
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-delno]');if(!c)return;e.stopPropagation();e.preventDefault();const b=c.previousElementSibling;if(b&&b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.otxt||b.textContent}c.remove()},true);
-function showToast(t,undo){$('toastT').textContent=t;$('toastU').hidden=!undo;toastUndo=undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;toastUndo=null},undo?5000:3500)}
+function showToast(t,undo){try{const ds=[...document.querySelectorAll('dialog[open]')],ae=document.activeElement,dl=ds.find(x=>x.contains(ae))||ds.pop(),tt=$('toast');if((dl||document.body)!==tt.parentNode)(dl||document.body).appendChild(tt)}catch(e){}$('toastT').textContent=t;$('toastU').hidden=!undo;toastUndo=undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;toastUndo=null},undo?5000:3500)}
 $('toastU').addEventListener('click',()=>{if(toastUndo)toastUndo();toastUndo=null;$('toast').hidden=true});
 function quickRead(id){const x=(S.books||[]).find(b=>b.id===id);if(!x)return;const d=todayS(),e={id:uid(),b:id,d,t:now(),ts:Date.now()};S.blog=S.blog||[];S.blog.push(e);checkIn(d);change();
   if(navigator.vibrate)navigator.vibrate(30);showToast(`《${x.title}》${PR.list.length>1?'已幫 '+((PR.list.find(p=>p.id===PR.cur)||{}).name||'')+' 打卡':'已打卡'} ✓`,()=>{S.blog=(S.blog||[]).filter(y=>y.id!==e.id);unDay(d);change()})}
