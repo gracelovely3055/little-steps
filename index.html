@@ -513,7 +513,7 @@ html.bmk4 #stickers{position:relative;z-index:1}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-115</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-116</p>
   </div></dialog>
 </div></main>
 <script>
@@ -901,7 +901,7 @@ function renderStk0(){
   const got=L.filter(x=>x.d).concat((S.stks||[]).map(x=>({a:Object.assign({name:`連續打卡 ${x.n} 天`,streak:x.n},x),d:x.won})),(S.bks||[]).map(x=>({a:Object.assign({name:`共讀 ${x.n} 本書`,bookN:x.n},x),d:x.won})),(S.schs||[]).map(x=>({a:Object.assign({name:`完成課表「${x.n}」`,schN:x.n},x),d:x.won}))).sort((x,y)=>x.d.localeCompare(y.d)),rest=L.filter(x=>!x.d).length;
   if(stkSel&&!got.some(x=>x.a.id===stkSel))stkSel=null;const sel=got.find(x=>x.a.id===stkSel);
   el.innerHTML=(L.length||got.length?`<div class="stks">${got.map((x,i)=>`<button class="stk mot" style="color:${esc(x.a.color)};--r:${[-6,4,-2,7,-4,3][i%6]}deg" data-stk="${x.a.id}" aria-pressed="${x.a.id===stkSel}" aria-label="${esc(x.a.name)}">${motSvg(x.a)}</button>`).join('')}${'<span class="stk blank" aria-hidden="true"></span>'.repeat(rest)}</div>`:'<p class="empty">還沒有任務。</p>')
-    +(sel?`<div class="stkd" aria-live="polite"><b>${esc(sel.a.name)}</b><dl><dt>條件</dt><dd>${sel.a.schN?`課表「${esc(sel.a.schN)}」${sel.a.w} 週每天都打勾`:sel.a.streak?`連續打卡 ${sel.a.streak} 天`:sel.a.bookN?`累計共讀 ${sel.a.bookN} 本不同的書`:`${esc(scopeName(sel.a))}，每${esc((coll(sel.a.c)||{}).unit||'項')}${sel.a.mode==='days'?'累計打卡':'打卡'} ${sel.a.n} ${sel.a.mode==='days'?'天':'次'}・從 ${esc(sel.a.start.replace(/-/g,'/'))} 起算`}</dd><dt>完成日期</dt><dd>${esc(sel.d.replace(/-/g,'/'))}</dd><dt>獲得稱號</dt><dd class="ttl">${sel.a.tier!=null&&TIERS[sel.a.tier]?`<span class="tier" style="background:${TIERS[sel.a.tier].c}">${TIERS[sel.a.tier].k}</span>`:''}${esc(sel.a.title||'')}</dd></dl></div>`:'');
+    +(sel?`<div class="stkd" aria-live="polite"><b>${esc(sel.a.name)}</b><dl><dt>條件</dt><dd>${sel.a.schN?`課表「${esc(sel.a.schN)}」${sel.a.w} 週，八成以上的天數打勾`:sel.a.streak?`連續打卡 ${sel.a.streak} 天`:sel.a.bookN?`累計共讀 ${sel.a.bookN} 本不同的書`:`${esc(scopeName(sel.a))}，每${esc((coll(sel.a.c)||{}).unit||'項')}${sel.a.mode==='days'?'累計打卡':'打卡'} ${sel.a.n} ${sel.a.mode==='days'?'天':'次'}・從 ${esc(sel.a.start.replace(/-/g,'/'))} 起算`}</dd><dt>完成日期</dt><dd>${esc(sel.d.replace(/-/g,'/'))}</dd><dt>獲得稱號</dt><dd class="ttl">${sel.a.tier!=null&&TIERS[sel.a.tier]?`<span class="tier" style="background:${TIERS[sel.a.tier].c}">${TIERS[sel.a.tier].k}</span>`:''}${esc(sel.a.title||'')}</dd></dl></div>`:'');
 }
 let logFolded=true;try{logFolded=localStorage.getItem('dwe-log-fold')!=='0'}catch(e){}
 let achFolded=false,stkFolded=false;try{stkFolded=localStorage.getItem('dwe-stk-fold')==='1'}catch(e){}try{achFolded=localStorage.getItem('dwe-ach-fold')==='1'}catch(e){}
@@ -939,13 +939,13 @@ function award(){let ch=false;for(const a of S.achievements){if(a.todo||a.won)co
   if(true&&+a.per>0&&!a.rn){a.rn=1;const b={id:'a'+uid(),name:a.name,c:a.c,g:a.g,n:a.n,mode:a.mode,start:(()=>{const x=parse(r.doneDate);x.setDate(x.getDate()+1);return ds(x)})(),color:a.color,style:a.style,per:a.per};for(const k of ['desc','lo','hi','adv','ch','hideCnt'])if(a[k]!=null)b[k]=a[k];S.achievements.splice(S.achievements.indexOf(a)+1,0,b)}}
   if(streakAward())ch=true;if(bookAward())ch=true;try{if(isTry()&&schAward())ch=true}catch(e){}
   if(ch){dirty=true;clearTimeout(timer);timer=setTimeout(save,800);setTimeout(chChain,50)}}
-let SCHM='all';
+let SCHM='80';
 function schAward(){const t=todayS();S.schs=S.schs||[];let ch=false;
   for(const sc of [S.sched,...(S.schedSaved||[])]){if(!sc||!sc.start||!Array.isArray(sc.weeks)||!sc.weeks.length)continue;if(!sc.sid){sc.sid='s'+uid();ch=true}
     if(S.schs.some(x=>x.sid===sc.sid))continue;const N=sc.weeks.length*7;let tot=0,ok=0,last=null;
     for(let i=0;i<N;i++){const x=parse(sc.start);x.setDate(x.getDate()+i);const d=ds(x);if(d>t)break;const{rows}=schRows(sc,d);if(!rows.length)continue;tot++;const dn=new Set((sc.done||{})[d]||[]);if(rows.every(r=>schRowDone(r,dn,d))){ok++;last=d}}
     const e=parse(sc.start);e.setDate(e.getDate()+N-1);const end=ds(e);let future=0;for(let i=0;i<N;i++){const x=parse(sc.start);x.setDate(x.getDate()+i);const d=ds(x);if(d>t&&schRows(sc,d).rows.length)future++}
-    const won=SCHM==='all'?(tot&&!future&&ok===tot?last:null):SCHM==='end'?(end<t?end:null):(end<t&&tot&&ok/tot>=.8?end:null);if(!won)continue;
+    const won=SCHM==='all'?(tot&&!future&&ok===tot?last:null):SCHM==='end'?(end<t?end:null):(tot&&!future&&ok/tot>=.8&&(end<t||last===end)?(end<t?end:last):null);if(!won)continue;
     const used=new Set(S.achievements.map(x=>x.title).concat((S.stks||[]).map(x=>x.title),(S.bks||[]).map(x=>x.title),S.schs.map(x=>x.title)).filter(Boolean)),f=MOM.filter(x=>!used.has(x)),P=f.length?f:MOM,id='sc-'+sc.sid;
     S.schs.push({id,sid:sc.sid,n:sc.name||'課表',w:sc.weeks.length,won,tier:sc.weeks.length>=12?3:sc.weeks.length>=8?2:sc.weeks.length>=4?1:0,motif:pickMot(won),color:SCOL[S.schs.length%SCOL.length],title:P[Math.floor(Math.random()*P.length)]});stkSel=id;ch=true}
   return ch}
