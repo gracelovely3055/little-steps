@@ -485,7 +485,7 @@ html.bmk #stickers{position:relative;z-index:1}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-104</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-105</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1308,7 +1308,7 @@ let pfAdd=false;
 function renderPf(){const el=$('pf');if(!el)return;
   el.innerHTML=PR.list.map(p=>`<button data-pf="${esc(p.id)}" aria-pressed="${p.id===PR.cur}">${esc(p.name)}</button>`).join('')+(pfAdd?`<span class="pfnew"><input id="pfName" maxlength="16" placeholder="名字" aria-label="名字"><button id="pfOk" class="go">建立</button><button id="pfCancel">取消</button></span>`:`<button id="pfAddBtn" aria-label="新增進度">＋</button>`);
   const bn=$('pfRen');if(bn){const p=PR.list.find(x=>x.id===PR.cur);if(document.activeElement!==bn)bn.value=p?p.name:''}
-  {const a2=$('pfAdd2');if(a2)a2.hidden=PR.list.length>1}const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2;delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
+  {const a2=$('pfAdd2');if(a2)a2.hidden=false}const dl=$('pfDel');if(dl){dl.hidden=PR.list.length<2;delete dl.dataset.sure;dl.textContent='刪除這份進度'}rsReset()}
 let noSave=false;
 function loadPf(id){const prevC=S&&S.collections,prevT=S&&S.theme;if(noSave)noSave=false;else{if(PR.list.some(p=>p.id===PR.cur))dirty=true;save()}PR.cur=id;prSave();LS=lsKey(id);let st=null;try{st=localStorage.getItem(LS)}catch(e){}
   let o=null;try{o=st&&JSON.parse(st)}catch(e){}if(!o||!Array.isArray(o.collections)){o=freshS();if(Array.isArray(prevC)&&prevC.length)o.collections=clone(prevC);try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
