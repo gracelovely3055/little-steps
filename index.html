@@ -516,7 +516,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-125</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-126</p>
   </div></dialog>
 </div></main>
 <script>
@@ -734,6 +734,7 @@ function dlyAchs(c){try{if(!SCH_ON()||!S.daily)return[]}catch(e){return[]}return
 const achsOf=c=>dlyAchs(c).concat(S.achievements.filter(x=>x.c===c.id&&!x.todo&&!x.won&&!x.arch));
 function renderColl(){
   const wsc=[...document.querySelectorAll('#coll .wall')].map(w=>w.scrollTop);
+  const g0=document.querySelector('#coll .goals'),gsl=g0?g0.scrollLeft:0,gy=g0?g0.getBoundingClientRect().top:null;
   let c=coll(tab);if(c&&c.arch)c=null;if(!c){$('coll').innerHTML='<p class="empty">教材都收在右上角的教材庫裡。</p>';return}
   const achs=achsOf(c);
   const DA=dsA();let ln=lensOf(c,achs);
@@ -759,6 +760,7 @@ function renderColl(){
       ${msg?`<p class="msg">${esc(msg)}</p>`:''}
     </div>`:'<button class="qopen" data-qopen="1">用號碼打卡</button>'}`;
   document.querySelectorAll('#coll .wall').forEach((w,i)=>{if(wsc[i])w.scrollTop=wsc[i]});
+  {const g1=document.querySelector('#coll .goals');if(g1){g1.scrollLeft=gsl;const pb=g1.querySelector('[aria-pressed=true]');if(pb){const R=g1.getBoundingClientRect(),B=pb.getBoundingClientRect();if(B.left<R.left||B.right>R.right)g1.scrollLeft+=B.left-R.left-12}if(gy!=null){const dy=g1.getBoundingClientRect().top-gy;if(Math.abs(dy)>1)window.scrollBy(0,dy)}}}
   renderPick();
 }
 function renderItems(){
