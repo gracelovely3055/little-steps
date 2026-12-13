@@ -407,6 +407,7 @@ html.bmk4 #pfA button[aria-pressed=true]::after{opacity:1}
 html.bmk4 #pfA .kd{display:none}
 html.bmk4 #stickers{position:relative;z-index:1}
 .schdb{margin-left:auto;width:auto;min-height:30px;padding:0 12px;border-radius:999px;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line)}.schdb.on{color:var(--ink);background:color-mix(in srgb,var(--cob) 14%,#fff);border-color:color-mix(in srgb,var(--cob) 35%,#fff)}#schDay{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#sched .schh{position:relative;align-items:center}
+html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-top:14px;padding-bottom:14px}#chSlot{margin-left:auto}
 </style>
 </head>
 <body>
@@ -467,6 +468,7 @@ html.bmk4 #stickers{position:relative;z-index:1}
     <div id="achs"></div>
     <div class="foot"><button id="addAch" class="add">＋ 新增任務</button></div>
   </section>
+  <section class="card" id="chCard" data-pg="log" aria-label="貼紙任務" hidden><div class="sh"><span class="ic" style="--ic:#e0a21a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 3h6l-1.5 5h-3z"/><path d="m12 11.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></svg></span><div><h2>貼紙任務</h2></div><span id="chSlot"></span></div></section>
   <section class="card" id="stickers" data-pg="log" aria-label="貼紙冊">
     <div class="sh"><span class="ic" style="--ic:#ec6fa0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9l-6 7H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-4a2 2 0 0 0-2 2v5"/><path d="m10 7 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L7 9.3 9 9z"/></svg></span><div><h2><button id="stkFold" class="aname" aria-expanded="true">貼紙冊<span class="chev" aria-hidden="true">▾</span></button></h2></div><button id="chOpen" hidden aria-label="挑選貼紙任務"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3h6l-3 12h-6zM27 3h-6l3 12h6z" fill="#f4a3b8"/><path d="M16 3h2l-1.5 12h-2zM24 3h-2l1.5 12h2z" fill="#fff" opacity=".6"/><circle cx="20" cy="25" r="12" fill="#ffd66b" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="25" r="8.5" fill="#ffc53d"/><path d="m20 19.5 1.7 3.4 3.8.5-2.7 2.7.6 3.7-3.4-1.8-3.4 1.8.6-3.7-2.7-2.7 3.8-.5z" fill="#fff"/></svg><i id="chN" hidden></i></button></div><p class="stsave"><span class="save" id="saveSt" aria-live="polite"></span></p>
     <div id="stk"></div>
@@ -513,7 +515,7 @@ html.bmk4 #stickers{position:relative;z-index:1}
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-117</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-118</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1658,7 +1660,7 @@ const schLc=a=>{const n=[...new Set(schRefs(a).map(r=>r.c.name))];return n.lengt
 const schLogged=(d,c,k)=>S.clog.some(e=>e.d===d&&e.c===c.id&&(e.k||[]).includes(k));
 const schRowDone=(r,dn,d)=>dn.has(r.k)||(r.ln&&r.ln.length>0&&r.ln.every(l=>schLogged(d,l.c,l.k)));
 function renderSched(){const on=SCH_ON(),el=$('sched');
-  {const h=(on&&S.hide)||{};const R=document.documentElement;R.classList.toggle('hd-books',!!h.books);R.classList.toggle('hd-ach',!!h.ach);R.classList.toggle('hd-stk',!!h.stk)}
+  {const h=(on&&S.hide)||{};const R=document.documentElement;R.classList.toggle('hd-books',!!h.books);R.classList.toggle('hd-ach',!!h.ach);R.classList.toggle('hd-stk',!!h.stk)}try{chPlace()}catch(e){}
   {const w=$('schSet');if(w)w.hidden=!on;if(on)renderHide()}
   try{dlyMig()}catch(e){}
   try{if(on&&!S.sample&&!(S.mig||[]).includes('sched1')){S.mig=S.mig||[];S.mig.push('sched1');const td=todayS();
@@ -1726,6 +1728,7 @@ function schFld(t,o,wi,f){const id=wi+':'+f,R=schRefs(o[SCH_F[f][0]]);let h=`<di
   return h}
 const schNow=(it,sc)=>{if(!(it.every>0))return dlyNums(it,0)[0];const k=Math.floor(dlyCnt(it,todayS(),sc)/it.every);return dlyNums(it,k)[0]};
 const schInc=s=>String(s||'').replace(/\d+/g,m=>String(+m+1));
+function chPlace(){const h=(SCH_ON()&&S.hide)||{},b=$('chOpen'),card=$('chCard');if(!b||!card)return;const alt=!!h.stk&&!h.ach;card.hidden=!alt;card.style.display=alt?'':'none';const home=$('stkFold')&&$('stkFold').closest('.sh');const want=alt?$('chSlot'):home;if(want&&b.parentNode!==want)want.appendChild(b)}
 function renderHide(){const el=$('hideBox');if(!el)return;const h=S.hide||{};el.innerHTML=[['books','書櫃'],['ach','貼紙任務'],['stk','貼紙冊']].map(([k,n])=>`<label class="chk"><input type="checkbox" data-hide="${k}"${h[k]?'':' checked'}>${n}</label>`).join('')}
 (function(){const d=$('schDlg');if(!d)return;
   $('schX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{schPick=false;schOL=null;schPk=null;render()});
