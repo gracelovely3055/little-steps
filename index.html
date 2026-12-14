@@ -516,7 +516,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-141</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-142</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1226,7 +1226,7 @@ async function usShow(){const bx=$('usBox'),b=$('usGo');if(!bx.hidden){bx.hidden
       +(r.books30?`<p class="note" style="margin:6px 0 0">30 天內共讀 ${r.books30} 次</p>`:'')
       +`<h4>有打卡的人（${act.length}）</h4>`+(act.map(row).join('')||'<p class="note">還沒有</p>')
       +(idle.length?`<details><summary>還沒打卡的人（${idle.length}）</summary>${idle.map(u=>`<div class="usr"><span class="em">${esc(u.e||'')}${mb(u)}</span><span>${esc(md2(u.j))} 加入</span></div>`).join('')}</details>`:'')
-      +'<p class="note" style="margin:8px 0 0">不含你自己和測試帳號</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗</p>'}}
+      +'<p class="note" style="margin:8px 0 0">不含你自己和測試帳號</p>'+(isTry()?`<div class="usr"><span class="em">測試帳號${mb({id:'407730f1-0ca2-4e9b-a79f-0fd112af3ac7',e:'測試帳號'})}</span><span></span></div>`:'')}catch(e){bx.innerHTML='<p class="note">讀取失敗</p>'}}
 
 let MSG=null,msgTo=null;
 async function loadMsg(){if(!SB||!UID||isOwner())return;try{const{data,error}=await SB.from('dwe_msg').select('id,text,created_at').eq('to_uid',UID).is('replied_at',null).order('id',{ascending:true}).limit(1);if(error)throw error;MSG=(data&&data[0])||null}catch(e){MSG=null}
@@ -1235,16 +1235,17 @@ function msgRender(m){const b=$('msgBody');if(!b)return;
   if(msgTo){$('msgTi').textContent='傳訊息';b.innerHTML=`<p class="note" style="margin:0 0 8px">給 ${esc(msgTo.em)}</p><textarea id="msgIn" rows="4" maxlength="1000" placeholder="例如：最近用起來還順手嗎？有沒有哪裡不方便？"></textarea><p class="note" id="msgSt" style="margin:6px 0 0">${m?esc(m):''}</p><div class="row2" style="margin-top:10px"><button id="msgCancel">取消</button><button class="go" id="msgSend">送出</button></div>`;return}
   $('msgTi').textContent='小訊息';b.innerHTML=`<p style="white-space:pre-wrap;line-height:1.75;margin:4px 2px 12px;font-size:15.5px">${esc(MSG?MSG.text:'')}</p><textarea id="msgIn" rows="3" maxlength="1000" placeholder="寫下你的回覆"></textarea><p class="note" id="msgSt" style="margin:6px 0 0">${m?esc(m):''}</p><div class="row2" style="margin-top:10px"><button id="msgLater">稍後再回</button><button class="go" id="msgReply">回覆</button></div>`}
 async function msgList(){const bx=$('msgBox'),b=$('msgList');if(!bx.hidden){bx.hidden=true;b.textContent='看訊息和回覆';return}bx.hidden=false;b.textContent='收起來';bx.innerHTML='<p class="note">讀取中…</p>';
-  try{let em={};try{const{data:u}=await SB.rpc('dwe_usage');for(const x of (u&&u.users)||[])if(x.id)em[x.id]=x.e}catch(e){}
+  try{let em={};try{const{data:u}=await SB.rpc('dwe_usage');for(const x of (u&&u.users)||[])if(x.id)em[x.id]=x.e}catch(e){}em['407730f1-0ca2-4e9b-a79f-0fd112af3ac7']='測試帳號';
     const{data,error}=await SB.from('dwe_msg').select('id,to_uid,text,created_at,read_at,reply,replied_at').order('id',{ascending:false}).limit(100);if(error)throw error;
     const f=d=>d?String(d).slice(5,16).replace('-','/').replace('T',' '):'';
-    bx.innerHTML=(data||[]).length?data.map(x=>`<div class="msgi"><small>${esc(em[x.to_uid]||'')}・${esc(f(x.created_at))}・${x.replied_at?'已回覆':x.read_at?'已讀':'未讀'}</small><p>${esc(x.text)}</p>${x.reply?`<p class="msgr">${esc(x.reply)}<small> ${esc(f(x.replied_at))}</small></p>`:''}</div>`).join(''):'<p class="note">還沒有傳過訊息</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗：'+esc(e.message||'')+'</p>'}}
+    bx.innerHTML=(data||[]).length?data.map(x=>`<div class="msgi"><small>${esc(em[x.to_uid]||'')}・${esc(f(x.created_at))}・${x.replied_at?'已回覆':x.read_at?'已讀':'未讀'}${!x.read_at?` <button class="usm" data-msgdel="${x.id}">收回</button>`:''}</small><p>${esc(x.text)}</p>${x.reply?`<p class="msgr">${esc(x.reply)}<small> ${esc(f(x.replied_at))}</small></p>`:''}</div>`).join(''):'<p class="note">還沒有傳過訊息</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗：'+esc(e.message||'')+'</p>'}}
 {const d=$('msgDlg');if(d){$('msgX').addEventListener('click',()=>d.close());d.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='msgCancel'||b.id==='msgLater'){d.close();return}
   if(b.id==='msgSend'){const t=($('msgIn').value||'').trim();if(!t){$('msgSt').textContent='請先寫訊息內容';return}b.disabled=true;$('msgSt').textContent='傳送中…';try{const{error}=await SB.from('dwe_msg').insert({to_uid:msgTo.id,text:t});if(error)throw error;d.close();showToast('已傳給 '+msgTo.em,null)}catch(x){$('msgSt').textContent='傳送失敗：'+(x.message||'');b.disabled=false}return}
   if(b.id==='msgReply'){const t=($('msgIn').value||'').trim();if(!t){$('msgSt').textContent='請先寫回覆';return}b.disabled=true;$('msgSt').textContent='傳送中…';try{const{error}=await SB.rpc('dwe_msg_reply',{mid:MSG.id,t});if(error)throw error;d.close();showToast('謝謝你的回覆！',null);MSG=null;setTimeout(loadMsg,1500)}catch(x){$('msgSt').textContent='傳送失敗：'+(x.message||'');b.disabled=false}return}})}
   const ub=$('usBox');if(ub)ub.addEventListener('click',e=>{const b=e.target.closest('[data-msgto]');if(!b)return;msgTo={id:b.dataset.msgto,em:b.dataset.msgem};msgRender();$('msgDlg').showModal();setTimeout(()=>{const i=$('msgIn');if(i)i.focus()},50)});
-  const ml=$('msgList');if(ml)ml.addEventListener('click',msgList)}
+  const ml=$('msgList');if(ml)ml.addEventListener('click',msgList);
+  const mx=$('msgBox');if(mx)mx.addEventListener('click',async e=>{const b=e.target.closest('[data-msgdel]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='確定收回？';return}b.disabled=true;try{const{error}=await SB.from('dwe_msg').delete().eq('id',+b.dataset.msgdel).is('read_at',null);if(error)throw error;b.closest('.msgi').remove();showToast('已收回',null)}catch(x){b.textContent='收回失敗';}})}
 async function fbShow(){const bx=$('fbBox');if(!bx.hidden){bx.hidden=true;return}bx.hidden=false;bx.innerHTML='<p class="note">讀取中…</p>';
   try{const{data,error}=await SB.from('dwe_feedback').select('text,email,created_at').order('created_at',{ascending:false}).limit(200);if(error)throw error;
     bx.innerHTML=(data||[]).length?data.map(f=>`<div class="fbi"><small>${esc(String(f.created_at).slice(0,10).replace(/-/g,'/'))}・${esc(f.email||'')}</small>${esc(f.text)}</div>`).join(''):'<p class="note">還沒有回饋。</p>'}catch(e){bx.innerHTML='<p class="note">讀取失敗</p>'}}
