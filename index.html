@@ -516,7 +516,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div></div>
-    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-135</p>
+    <div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-136</p>
   </div></dialog>
 </div></main>
 <script>
@@ -829,7 +829,7 @@ function renderCal1(){
     h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}${plOn()&&PLS().some(x=>x.d===s)?' pl':''}" data-day="${s}" title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}${plOn()&&PLS().some(x=>x.d===s)?'<i class="pld"></i>':''}${calSk(s,t)}</button>`}
   $('cal').innerHTML=h;renderDay();
 }
-function calSk(s,t){if(!isTry()||calF||!S.sched)return'';let x=null;try{if(s>t)return schRows(S.sched,s).rows.length?'<i class="skb fu"></i>':'';x=schStat(S.sched,s)}catch(e){}if(!x)return'';return `<i class="skb ${x.n>=x.t?'f':x.n?'p':'n'}"></i>`}
+function calSk(s,t){if(!true||calF||!S.sched)return'';let x=null;try{if(s>t)return schRows(S.sched,s).rows.length?'<i class="skb fu"></i>':'';x=schStat(S.sched,s)}catch(e){}if(!x)return'';return `<i class="skb ${x.n>=x.t?'f':x.n?'p':'n'}"></i>`}
 function renderCalAll(){
   const PL=pfList().filter(p=>p.X),y=view.getFullYear(),m=view.getMonth();$('monT').textContent=`${y} 年 ${m+1} 月`;
   const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t=todayS();
@@ -847,7 +847,7 @@ function daySum(X,s){const rows=[],tl=[];
     tl.push(`${c.name} ${order.length} ${c.unit}`,...byT);rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byT.map(esc).join('<br>')}</li>`)}
   {const T=(X.log||[]).filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&X.days[s]&&X.days[s].note)T.unshift({note:X.days[s].note});for(const e of T){tl.push(`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li class="nrow"><span>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</span>${e.id?`<button class="undo" data-undo="${esc(e.id)}" data-src="b">撤回</button>`:`<button class="undo" data-dnote="${s}">撤回</button>`}</li>`)}}
   if(!calF&&X===S&&S.days[s]&&!dayActive(s)&&!S.days[s].note)rows.push(`<li class="nrow"><span>只有打卡、沒有內容</span><button class="undo" data-dday="${s}">撤回打卡</button></li>`);
-  if(isTry()&&!calF&&X.sched&&s<=todayS()){const keep=S;S=X;try{const{rows:R}=schRows(X.sched,s);if(R.length){const dn=new Set((X.sched.done||{})[s]||[]);const st=R.map(r=>[r,schRowDone(r,dn,s)]),n=st.filter(z=>z[1]).length;tl.push(`課表 ${n}/${R.length}`,...st.map(([r,ok])=>`${ok?'✓':'○'} ${r.t} ${r.x||''}`));rows.push(`<li class="skr"><b>課表</b> ${n} / ${R.length}<br>${st.map(([r,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(r.t)}${r.x?' '+esc(r.x):''}</span>`).join('<br>')}</li>`)}}catch(e){}finally{S=keep}}
+  if(true&&!calF&&X.sched&&s<=todayS()){const keep=S;S=X;try{const{rows:R}=schRows(X.sched,s);if(R.length){const dn=new Set((X.sched.done||{})[s]||[]);const st=R.map(r=>[r,schRowDone(r,dn,s)]),n=st.filter(z=>z[1]).length;tl.push(`課表 ${n}/${R.length}`,...st.map(([r,ok])=>`${ok?'✓':'○'} ${r.t} ${r.x||''}`));rows.push(`<li class="skr"><b>課表</b> ${n} / ${R.length}<br>${st.map(([r,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(r.t)}${r.x?' '+esc(r.x):''}</span>`).join('<br>')}</li>`)}}catch(e){}finally{S=keep}}
   if(cfBook()){const bt=bookSum(X,s);if(bt.length){tl.push(`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   return{rows,tl}}
 function renderDayAll(){
@@ -865,7 +865,7 @@ function renderDay(){
   if(calAllOn())return renderDayAll();
   const s=selDay,on=!!S.days[s],[y,m,d]=s.split('-').map(Number);
   const wk='日一二三四五六'[new Date(y,m-1,d).getDay()];
-  let h=`<h3 class="dh">${m} 月 ${d} 日（${wk}）${on||S.clog.some(e=>e.d===s)?`<button id="dayCopy" class="cpy" aria-label="複製打卡資料" title="複製">${cpyIco()}</button>`:''}</h3>${calF||(isTry()&&!on&&s>todayS())?'':`<p style="margin:0"><span class="st">${on?'★ 已打卡':'未打卡'}</span></p>`}`;
+  let h=`<h3 class="dh">${m} 月 ${d} 日（${wk}）${on||S.clog.some(e=>e.d===s)?`<button id="dayCopy" class="cpy" aria-label="複製打卡資料" title="複製">${cpyIco()}</button>`:''}</h3>${calF||(true&&!on&&s>todayS())?'':`<p style="margin:0"><span class="st">${on?'★ 已打卡':'未打卡'}</span></p>`}`;
   const rows=[],tl=[`${m}/${d}（${wk}）${on?'★ 已打卡':'未打卡'}`];
   for(const c of S.collections){if(!cfColl(S,c))continue;const cnt={},order=[];for(const e of S.clog)if(e.c===c.id&&e.d===s)for(const k of e.k){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
     if(!order.length)continue;
@@ -874,8 +874,8 @@ function renderDay(){
     tl.push('',`${c.name} ${order.length} ${c.unit}`,...byT);
     rows.push(`<li><b>${esc(c.name)}</b> ${order.length} ${esc(c.unit)}<br>${byG.join('<br>')}</li>`)}
   {const T=S.log.filter(e=>e.d===s&&!e.item&&(e.tag||e.note)&&(!calF||calF==='t:'+e.tag));if(!calF&&!T.some(e=>e.note)&&on&&S.days[s].note)T.unshift({note:S.days[s].note});for(const e of T){tl.push('',`${e.tag?'🏷 '+e.tag+(e.note?'：':''):''}${e.note||''}`);rows.push(`<li class="nrow"><span>${e.tag?`<span class="dtag" style="margin:0 6px 0 0">${esc(e.tag)}</span>`:''}${esc(e.note||'')}</span>${e.id?`<button class="undo" data-undo="${esc(e.id)}" data-src="b">撤回</button>`:`<button class="undo" data-dnote="${s}">撤回</button>`}</li>`)}}
-  if(isTry()&&!calF&&S.sched&&s>todayS()){try{const{rows:R}=schRows(S.sched,s);if(R.length){tl.push('','課表規劃',...R.map(r=>`${r.t} ${r.x||''}`));rows.unshift(`<li class="skr"><b>課表規劃</b><br>${R.map(r=>`<span>${esc(r.t)}${r.x?' '+esc(r.x):''}</span>`).join('<br>')}</li>`)}}catch(e){}}
-  if(isTry()&&!calF&&S.sched&&s<=todayS()){try{const{rows:R}=schRows(S.sched,s);if(R.length){const dn=new Set((S.sched.done||{})[s]||[]);const st=R.map(r=>[r,schRowDone(r,dn,s)]),n=st.filter(z=>z[1]).length;tl.push('',`課表 ${n}/${R.length}`,...st.map(([r,ok])=>`${ok?'✓':'○'} ${r.t} ${r.x||''}`));rows.unshift(`<li class="skr"><b>課表</b> ${n} / ${R.length}<br>${st.map(([r,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(r.t)}${r.x?' '+esc(r.x):''}</span>`).join('<br>')}</li>`)}}catch(e){}}
+  if(true&&!calF&&S.sched&&s>todayS()){try{const{rows:R}=schRows(S.sched,s);if(R.length){tl.push('','課表規劃',...R.map(r=>`${r.t} ${r.x||''}`));rows.unshift(`<li class="skr"><b>課表規劃</b><br>${R.map(r=>`<span>${esc(r.t)}${r.x?' '+esc(r.x):''}</span>`).join('<br>')}</li>`)}}catch(e){}}
+  if(true&&!calF&&S.sched&&s<=todayS()){try{const{rows:R}=schRows(S.sched,s);if(R.length){const dn=new Set((S.sched.done||{})[s]||[]);const st=R.map(r=>[r,schRowDone(r,dn,s)]),n=st.filter(z=>z[1]).length;tl.push('',`課表 ${n}/${R.length}`,...st.map(([r,ok])=>`${ok?'✓':'○'} ${r.t} ${r.x||''}`));rows.unshift(`<li class="skr"><b>課表</b> ${n} / ${R.length}<br>${st.map(([r,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(r.t)}${r.x?' '+esc(r.x):''}</span>`).join('<br>')}</li>`)}}catch(e){}}
   if(!calF&&on&&!dayActive(s)&&!(S.days[s].note))rows.push(`<li class="nrow"><span>只有打卡、沒有內容</span><button class="undo" data-dday="${s}">撤回打卡</button></li>`);
   if(cfBook()){const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   const sums={};if(!calF)for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
@@ -1775,7 +1775,7 @@ function renderHide(){const el=$('hideBox');if(!el)return;const h=S.hide||{};el.
 (function(){const d=$('schDlg');if(!d)return;
   $('schX').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{schPick=false;schOL=null;schPk=null;render()});
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.id==='schDayB'&&isTry()&&!SCHD){scOpen();return}if(b.id==='schDayB'){if(SCHD){SCHD='';renderSched();return}const i=$('schDay');if(i){try{i.showPicker()}catch(e){i.focus();i.click()}}return}
+    if(b.id==='schDayB'&&true&&!SCHD){scOpen();return}if(b.id==='schDayB'){if(SCHD){SCHD='';renderSched();return}const i=$('schDay');if(i){try{i.showPicker()}catch(e){i.focus();i.click()}}return}
     if(b.dataset.schk){if(b.dataset.kid&&b.dataset.kid!==PR.cur)kidToggle(b.dataset.kid,b.dataset.schk,SCHD);else schToggle(b.dataset.schk,SCHD);return}
     if(true&&(b.dataset.dlyedit||b.id==='dlyOpen')){if($('backup').open)$('backup').close();$('chOpen').click();chPg='mine';renderCh();return}
     if(b.dataset.schnewgo&&!b.dataset.kidok&&false){kidAsk('幫誰新增課表？',ids=>{const pr=ids.includes(PR.cur)?PR.cur:ids[0];if(pr!==PR.cur){loadPf(pr);showToast('已切換到 '+kidNm(pr),null)}setTimeout(()=>{const nb=document.querySelector('#chBody [data-schnewgo]');if(nb){nb.dataset.kidok=1;nb.click();schCopy=ids.filter(x=>x!==pr)}},60)});return}
