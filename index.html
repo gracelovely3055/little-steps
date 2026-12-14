@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Little Steps</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#dfe8ff">
+<meta name="theme-color" content="#dfe8ff"><meta name="color-scheme" content="only light">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,12 +20,12 @@
    PICTURE: a clean pastel dawn-sky header with the streak sticker; glossy bars; sticker tiles
    COLOUR and TYPE: milky lilac paper, periwinkle lead, rose pink accent, soft gold stickers; Fredoka numbers, Noto Sans TC text
    LAYOUT: header with stats and jump pills, cards stacked; calendar beside history on wide screens */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fbf9ff,#141833);--card:light-dark(#ffffff,#1d2247);--soft:light-dark(#f6f3fe,#181d3e);--ink:light-dark(#2b2d4f,#f1efff);--mute:light-dark(#7a7d9c,#b3b5d8);
 --line:light-dark(#ece7f8,#2f3566);--cob:light-dark(#7486ec,#8c9cff);--cob2:light-dark(#5d6fd6,#6474e0);--sun:#ffd66e;--tom:light-dark(#ec7aa6,#f591b8);--track:light-dark(#f0ecfb,#111533);--ok:#4fbf8f;
 --h1:light-dark(#dfe8ff,#1c2152);--h2:light-dark(#f1e5ff,#2f2462);--h3:light-dark(#ffe8f2,#432a63);
 --sh:0 1px 2px rgb(90 80 160/.05),0 10px 28px rgb(110 100 190/.08)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -519,7 +519,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-147</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-148</p>
   </div></dialog>
 </div></main>
 <script>
