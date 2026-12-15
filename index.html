@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-187</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-188</p>
   </div></dialog>
 </div></main>
 <script>
@@ -829,7 +829,7 @@ function renderCal1(){
   let h='日一二三四五六'.split('').map(d=>`<span class="dw">${d}</span>`).join('');
   for(let i=0;i<first;i++)h+='<span class="day pad"></span>';
   for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const on=dayHas(S,s);const fut=s>t&&!S.days[s];
-    const nt=on&&S.days[s].note?'：'+S.days[s].note:'';
+    const nt=on&&S.days[s]&&S.days[s].note?'：'+S.days[s].note:'';
     h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}${plOn()&&PLS().some(x=>x.d===s)?' pl':''}" data-day="${s}" title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}${calSk(s,t)}</button>`}
   $('cal').innerHTML=h;renderDay();
 }
