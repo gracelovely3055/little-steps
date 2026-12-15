@@ -126,7 +126,7 @@ textarea{padding:8px 12px;min-height:110px;resize:vertical}
 .s-shine{background-image:linear-gradient(180deg,rgb(255 255 255/.5) 0 40%,transparent 55%)!important}
 .s-wave{background-image:radial-gradient(circle at 50% 100%,rgb(255 255 255/.45) 6px,transparent 6.5px)!important;background-size:14px 15px!important}
 .s-rainbow{background-image:linear-gradient(90deg,#ffb3c6,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#a0c4ff,#d6b4ff)!important}
-.thm{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.thm button{display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:14px}.thm i{width:16px;height:16px;border-radius:50%;flex:none}.thm button[aria-pressed="true"]{border-color:var(--cob);box-shadow:inset 0 0 0 1.5px var(--cob)}
+.thm{display:block;margin-top:6px}.thm .thsel{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;font-size:15px}.thm .thsel span{flex:1;text-align:left}.thm .thsel b{color:var(--muted,#888);font-weight:400}.thgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thgrid h5{flex-basis:100%;margin:6px 0 0;font-size:13px;font-weight:600;color:var(--muted,#888)}.thm button{display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:14px}.thm i{width:16px;height:16px;border-radius:50%;flex:none}.thm button[aria-pressed="true"]{border-color:var(--cob);box-shadow:inset 0 0 0 1.5px var(--cob)}
 .stks{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 6px;padding:6px 2px;justify-items:center}@media(max-width:560px){.stks{grid-template-columns:repeat(4,1fr)}}.stks .stk{width:100%;max-width:76px;height:auto;aspect-ratio:1}.stks .stk.mot svg{width:100%;height:100%}
 .stk{width:74px;height:74px;min-width:0;position:relative;inset:auto;border-radius:50%;padding:0;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 3px 8px rgb(0 0 0/.16),inset 0 -4px 0 rgb(0 0 0/.12);transform:rotate(var(--r,0deg));transition:transform .2s}
 .stk svg{width:34px;height:34px;fill:#fff;filter:drop-shadow(0 1px 1px rgb(0 0 0/.2))}
@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-179</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-180</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1012,10 +1012,21 @@ const THEMES={def:['預設',null,'#7486ec','#ec7aa6'],
  cocoa:['可可棕',{cob:'#a5734f',cob2:'#8a5a38',tom:'#e98aa8',h1:'#f3e6da',h2:'#fbf1e6',h3:'#f6ebe1',bg:'#fdfaf7',soft:'#f7efe8',track:'#f0e5db',line:'#ebdfd4'}],
  morandi:['莫蘭迪灰',{cob:'#7d9596',cob2:'#647d7e',tom:'#c99a8b',h1:'#e6ecea',h2:'#efebe6',h3:'#ebe7ee',bg:'#f8f8f6',soft:'#f0f2f0',track:'#e6e9e7',line:'#e1e4e2'}],
  navy:['星夜藍',{cob:'#3c4f9a',cob2:'#2b3c80',tom:'#e8b84a',h1:'#dfe3f6',h2:'#e9e6f7',h3:'#fdf3dc',bg:'#f7f8fd',soft:'#eef0fa',track:'#e3e6f4',line:'#dde0ef'}],
+ oat:['燕麥奶茶',{cob:'#a08a6c',cob2:'#86704f',tom:'#7f9a8c',h1:'#f2ece3',h2:'#f6f1ea',h3:'#eef0ea',bg:'#fbf9f6',soft:'#f5f1eb',track:'#ede7de',line:'#e7e1d7'}],
+ stone:['石墨灰',{cob:'#6f7781',cob2:'#565e68',tom:'#b49a7a',h1:'#eceef0',h2:'#f2f1ee',h3:'#eef0f2',bg:'#f9f9f9',soft:'#f1f2f3',track:'#e7e9eb',line:'#e2e4e6'}],
+ sage:['鼠尾草綠',{cob:'#7f9a83',cob2:'#66816a',tom:'#c4a27a',h1:'#e8efe6',h2:'#f1f2ea',h3:'#eef0ea',bg:'#f8faf7',soft:'#eff3ee',track:'#e5ebe4',line:'#dfe6de'}],
+ mist:['霧藍灰',{cob:'#7891a6',cob2:'#5f788d',tom:'#c9a27e',h1:'#e6edf2',h2:'#eef1f2',h3:'#eceff4',bg:'#f7f9fa',soft:'#eef2f5',track:'#e4eaee',line:'#dee5ea'}],
+ linen:['亞麻米',{cob:'#9a8f80',cob2:'#7f7466',tom:'#8fa3b0',h1:'#f1eee9',h2:'#f5f3ef',h3:'#eef0f1',bg:'#fbfaf8',soft:'#f4f2ee',track:'#ebe8e2',line:'#e6e2dc'}],
+ olive:['橄欖綠',{cob:'#8c8f5a',cob2:'#727544',tom:'#b98a6a',h1:'#eeeedd',h2:'#f4f1e4',h3:'#ecefe2',bg:'#fafaf5',soft:'#f2f2e8',track:'#e9e9da',line:'#e3e3d3'}],
+ salt:['海鹽灰綠',{cob:'#6f9a9a',cob2:'#567f7f',tom:'#c7a17c',h1:'#e3eeee',h2:'#eef2ef',h3:'#e9eef0',bg:'#f7fafa',soft:'#edf3f3',track:'#e2ebeb',line:'#dce6e6'}],
  candy:['糖果彩虹',{cob:'#ef6fa0',cob2:'#d8558a',tom:'#36c2b4',h1:'#ffe0ef',h2:'#e0f7f4',h3:'#fff6d6',bg:'#fffafc',soft:'#fff0f6',track:'#fbe5ef',line:'#f6dfe9'}]};
 function applyTheme(){const r=document.documentElement.style,cur=THEMES[S.theme]?S.theme:'def',t=THEMES[cur][1];
   for(const k in DK)r.removeProperty('--'+k);if(t)for(const k in t)r.setProperty('--'+k,`light-dark(${t[k]},${DK[k]})`);
-  const el=$('thm');if(el)el.innerHTML=Object.entries(THEMES).map(([k,v])=>`<button data-thm="${k}" aria-pressed="${k===cur}"><i style="background:linear-gradient(135deg,${v[1]?v[1].cob:v[2]} 50%,${v[1]?v[1].tom:v[3]} 50%)"></i>${v[0]}</button>`).join('')}
+  const el=$('thm');if(!el)return;const sw=v=>`<i style="background:linear-gradient(135deg,${v[1]?v[1].cob:v[2]} 50%,${v[1]?v[1].tom:v[3]} 50%)"></i>`,bt=k=>`<button data-thm="${k}" aria-pressed="${k===cur}">${sw(THEMES[k])}${THEMES[k][0]}</button>`;
+  if(!isTry()){el.innerHTML=Object.keys(THEMES).filter(k=>!['oat','stone','sage','mist','linen','olive','salt'].includes(k)).map(bt).join('');el.style.display='flex';el.style.flexWrap='wrap';el.style.gap='8px';return}el.style.display='';
+  const NEU=['oat','stone','sage','mist','linen','olive','salt','morandi','cocoa'],COL=Object.keys(THEMES).filter(k=>k!=='def'&&!NEU.includes(k));
+  el.innerHTML=`<button class="thsel" data-thopen="1" aria-expanded="${thOpen}">${sw(THEMES[cur])}<span>${THEMES[cur][0]}</span><b>${thOpen?'▴':'▾'}</b></button>`+(thOpen?`<div class="thgrid">${bt('def')}<h5>中性</h5>${NEU.map(bt).join('')}<h5>繽紛</h5>${COL.map(bt).join('')}</div>`:'')}
+var thOpen=false;
 const BKC=['#7486ec','#ec7aa6','#3fae80','#e0a21a','#8a6fd6','#4fb3d9','#f08a5d','#5b6b8c'];
 let bkEd=null;
 const cvSt=x=>{const p=x.cp||[50,50],z=x.cz||1;return `object-position:${p[0]}% ${p[1]}%;${z>1?`transform:scale(${z});transform-origin:${p[0]}% ${p[1]}%`:''}`};
@@ -1499,7 +1510,8 @@ document.addEventListener('click',ev=>{
   if(d.schuse2!=null){const lib=S.schedSaved||[];const o=lib.splice(+d.schuse2,1)[0];if(o){if(S.sched)lib.unshift(S.sched);S.schedSaved=lib;S.sched=o;change();renderCh();showToast('改用「'+(o.name||'課表')+'」',null)}return}
   if(d.aarch||d.aunarch){const a=S.achievements.find(x=>x.id===(d.aarch||d.aunarch));if(a){if(d.aarch)a.arch=1;else delete a.arch;editing=null;chEdit=false;change();renderCh();showToast(d.aarch?'已封存':'已取回')}return}
   if(d.astart){const a=S.achievements.find(x=>x.id===d.astart);if(a){delete a.todo;a.start=todayS();if(editing===a.id)editing=null;ruleOpen.add(a.id);change();if($('chDlg').open)showToast(`已開始「${a.name}」`,null)}return}
-  if(b.dataset.thm){S.theme=b.dataset.thm;for(const p of PR.list){if(p.id===PR.cur)continue;try{const k=lsKey(p.id),X=JSON.parse(localStorage.getItem(k)||'null');if(X&&X.theme!==S.theme){X.theme=S.theme;localStorage.setItem(k,JSON.stringify(X))}}catch(e){}}change();return}
+  if(b.dataset.thopen){thOpen=!thOpen;applyTheme();return}
+  if(b.dataset.thm){S.theme=b.dataset.thm;thOpen=false;for(const p of PR.list){if(p.id===PR.cur)continue;try{const k=lsKey(p.id),X=JSON.parse(localStorage.getItem(k)||'null');if(X&&X.theme!==S.theme){X.theme=S.theme;localStorage.setItem(k,JSON.stringify(X))}}catch(e){}}change();return}
   if(bookClick(b))return;
   if(b.id==='bkDl'){const AB=allBk();(canZ?encZ(AB).catch(()=>enc(AB)):Promise.resolve(enc(AB))).then(code=>dlSave('LittleSteps-backup-'+todayS().replace(/-/g,'')+'.txt',code)).then(e=>bkNote(e||`已下載全部 ${AB.list.length} 份進度 ✓`));return}
   if(b.id==='bkUp'){$('bkFile').click();return}
