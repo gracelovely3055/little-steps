@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-184</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-185</p>
   </div></dialog>
 </div></main>
 <script>
@@ -830,7 +830,7 @@ function renderCal1(){
   for(let i=0;i<first;i++)h+='<span class="day pad"></span>';
   for(let d=1;d<=n;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;const on=dayHas(S,s);const fut=s>t&&!S.days[s];
     const nt=on&&S.days[s].note?'：'+S.days[s].note:'';
-    h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}${plOn()&&PLS().some(x=>x.d===s)?' pl':''}" data-day="${s}" title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}${plOn()&&PLS().some(x=>x.d===s)?'<i class="pld"></i>':''}${calSk(s,t)}</button>`}
+    h+=`<button class="day${on?' on':''}${s===t?' today':''}${s===selDay?' sel':''}${fut?' fut':''}${plOn()&&PLS().some(x=>x.d===s)?' pl':''}" data-day="${s}" title="${esc(s+(on?' 已打卡'+nt:''))}" aria-label="${m+1}月${d}日${on?'，已打卡':''}">${d}${calSk(s,t)}</button>`}
   $('cal').innerHTML=h;renderDay();
 }
 function schHistUpd(){const sc=S.sched;if(schSwap||!sc||!sc.start)return false;const t=todayS(),H=S.schHist||(S.schHist={});let ch=false;if(!sc.sid){sc.sid='s'+uid();ch=true}for(const o of S.schedSaved||[])if(o.sid===sc.sid){o.sid='s'+uid();ch=true}
@@ -879,7 +879,7 @@ function renderDayAll(){
     if(calF){if(!r.rows.length)continue;shown++;h+=`<h4 class="pfh"><i style="background:${pfCol(p)}"></i>${esc(p.name)}</h4><ul style="margin:4px 0 0">${r.rows.join('')}</ul>`;tl.push('',`【${p.name}】`,...r.tl);continue}
     h+=`<h4 class="pfh"><i style="background:${pfCol(p)}"></i>${esc(p.name)}<span>${on?'★ 已打卡':'未打卡'}</span></h4>`+(r.rows.length?`<ul style="margin:4px 0 0">${r.rows.join('')}</ul>`:'');
     tl.push('',`【${p.name}】${on?'★ 已打卡':'未打卡'}`,...r.tl)}
-  if(calF&&!shown)h+=`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':esc(calF.slice(2))+' '}紀錄。</p>`;
+  if(calF&&!shown)h+=`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':'「'+esc(calF.slice(2))+'」'}紀錄。</p>`;
   dayTxt=tl.join('\n');$('dayDet').innerHTML=h;
 }
 function renderDay(){
@@ -902,7 +902,7 @@ function renderDay(){
   if(cfBook()){const bt=bookSum(S,s);if(bt.length){tl.push('',`共讀 ${bt.length} 本`,bt.join('、'));rows.push(`<li><b>共讀</b> ${bt.length} 本<br>${esc(bt.join('、'))}</li>`)}}
   const sums={};if(!calF)for(const e of S.log)if(e.d===s&&e.item)sums[e.item]=(sums[e.item]||0)+e.n;
   for(const [id,n] of Object.entries(sums)){const it=S.items.find(i=>i.id===id);if(n&&it)tl.push('',`${it.name} ${n>0?'+':''}${fmtN(n)} ${it.unit}`),rows.push(`<li><b>${esc(it?it.name:'（已刪除的項目）')}</b> ${n>0?'+':''}${fmtN(n)} ${esc(it?it.unit:'')}</li>`)}
-  h+=rows.length?`<ul style="margin-bottom:0">${rows.join('')}</ul>`:`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':calF?esc(calF.slice(2))+' ':'教材打卡'}紀錄。</p>`;
+  h+=rows.length?`<ul style="margin-bottom:0">${rows.join('')}</ul>`:(calF&&calF.startsWith('t:')&&PLS().some(x=>x.d===s&&x.tag===calF.slice(2))?'':`<p class="note" style="margin:6px 0 0">這天沒有${calF==='book'?'共讀':calF?'「'+esc(calF.slice(2))+'」':'教材打卡'}紀錄。</p>`);
   dayTxt=tl.join('\n');
   const ents=[...S.clog.filter(e=>e.d===s).map(e=>({...e,src:'c'})),...(S.blog||[]).filter(e=>e.d===s).map(e=>({...e,src:'k'})),...S.log.filter(e=>e.d===s&&!e.item).map(e=>({...e,src:'b'}))].filter(e=>!calF||(calF==='book'?e.src==='k':calF.startsWith('t:')?e.src==='b'&&e.tag===calF.slice(2):e.src==='c'&&(coll(e.c)||{}).name===calF.slice(2))).sort((x,y)=>(x.ts||0)-(y.ts||0)||String(x.t).localeCompare(String(y.t)));
   const hx=!calF&&true&&schHistLi(S,s)?S.schHist[s]:null;
@@ -911,7 +911,7 @@ function renderDay(){
     else if(e.src==='k'){const x=(S.books||[]).find(y=>y.id===e.b);what=`共讀《${esc(x?x.title:'已刪除的書')}》`}
     else what=`${e.t==='補'?'補打卡':e.t==='規劃'?'規劃':'打卡'}${e.note?'：'+esc(e.note):''}${e.tag?`<span class="dtag">${esc(e.tag)}</span>`:''}`;
     return `<li><span class="when num">${esc(e.t||'')}</span><span class="what">${what}</span><button class="undo" data-undo="${esc(e.id)}" data-src="${e.src}">撤回</button></li>`}).join('')}${hx?`<li class="hxr"><div class="what">舊課表紀錄：${esc(hx.n)}<small>月曆上這份課表的所有日子</small></div><div class="hxa"><button class="undo" data-schhx="${esc(s)}">刪除</button></div></li>`:''}</ul>`;
-  if(plOn()){const P=PLS().filter(x=>x.d===s);if(P.length){dayTxt+=(dayTxt?'\n\n':'')+'規劃：'+P.map(x=>(x.tag?'🏷'+x.tag+' ':'')+plTxt(x)).join('、')}
+  if(plOn()){const P=PLS().filter(x=>x.d===s&&(!calF||(calF.startsWith('t:')&&x.tag===calF.slice(2))));if(P.length){dayTxt+=(dayTxt?'\n\n':'')+'規劃：'+P.map(x=>(x.tag?'🏷'+x.tag+' ':'')+plTxt(x)).join('、')}
     h=h.replace('</h3>','</h3><div class="plan">'+(P.length?'<ul>'+P.map(x=>plEd===x.id?plEdLi(x):`<li class="${plDone(x)?'pdone':''}${plSel===x.id?' psel':''}"><button class="plt" data-plsel="${esc(x.id)}" aria-expanded="${plSel===x.id}">${!x.c?(x.done?'<span class="dtag pltag">✓</span>':''):`<span class="dtag pltag">${plDone(x)?'✓ 規劃':'規劃'}</span>`}${x.tag?`<span class="dtag">${esc(x.tag)}</span>`:''}${esc(plTxt(x))}</button>${plSel===x.id?`${!x.c&&true?`<button class="plx" data-pledit="${esc(x.id)}">修改</button>`:''}<button class="plx" data-pldel="${esc(x.id)}">刪除</button>`+plDoRow(x,s):''}</li>`).join('')+'</ul>':'')+(plForm===s?`<div class="plf"><textarea id="plIn" rows="3" maxlength="300" placeholder="要記錄些什麼嗎"></textarea><input id="plTag" maxlength="20" list="tagList" placeholder="標籤（選填）" autocomplete="off"><label>連續到（選填）<input id="plTo" type="date" min="${s}" value=""></label><div class="plr"><button class="go" id="plGo">加入</button><button data-plx="1">取消</button></div></div>`:`<div class="pla">${P.some(x=>x.c&&!plDone(x)&&coll(x.c))&&s<=todayS()?`<button class="plall" data-plall="${s}">全部打卡</button>`:''}</div>`)+'</div>')}
   $('dayDet').innerHTML=h;
 }
