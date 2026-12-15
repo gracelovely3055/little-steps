@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-151</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-152</p>
   </div></dialog>
 </div></main>
 <script>
@@ -834,7 +834,7 @@ function renderCal1(){
   $('cal').innerHTML=h;renderDay();
 }
 function schHistUpd(){const sc=S.sched;if(schSwap||!sc||!sc.start)return false;const t=todayS(),H=S.schHist||(S.schHist={});let ch=false;
-  for(let d=sc.start,g=0;d<=t&&g<800;d=schAdd(d,1),g++){const q=schRows(sc,d);if(q.at&&q.at.after)break;if(!q.rows.length&&!(q.info||[]).length)continue;const dn=new Set((sc.done||{})[d]||[]);const v={n:sc.name||'課表',r:q.rows.map(x=>[x.t,x.x||'',schRowDone(x,dn,d)?1:0]),i:(q.info||[]).map(x=>[x.t,x.x||''])};if(JSON.stringify(H[d])!==JSON.stringify(v)){H[d]=v;ch=true}}
+  for(let d=sc.start,g=0;d<=t&&g<800;d=schAdd(d,1),g++){const q=schRows(sc,d);if(q.at&&q.at.after)break;if(!q.rows.length&&!(q.info||[]).length)continue;const dn=new Set((sc.done||{})[d]||[]);const v={n:sc.name||'課表',r:q.rows.map(x=>[x.t,x.x||'',schRowDone(x,dn,d)?1:0]),i:(q.info||[]).map(x=>[x.t,x.x||''])};if(!v.r.some(x=>x[2])){if(H[d]){delete H[d];ch=true}continue}if(JSON.stringify(H[d])!==JSON.stringify(v)){H[d]=v;ch=true}}
   if(ch&&!S.schHist)S.schHist=H;return ch}
 let schHT=null;function schHistAll(){clearTimeout(schHT);schHT=setTimeout(()=>{try{if(schHistUpd()){dirty=true;clearTimeout(timer);timer=setTimeout(save,800)}for(const p of PR.list){if(p.id===PR.cur)continue;let ch=false;onKid(p.id,()=>{ch=schHistUpd()},false);if(ch)onKid(p.id,()=>schHistUpd(),true)}}catch(e){}},2000)}
 function schHistLi(X,s){if(s>todayS())return null;const h=X.schHist&&X.schHist[s];if(!h)return null;if(X.sched){const keep=S;S=X;let cov=false;try{const q=schRows(X.sched,s);cov=!!(q.rows.length||(q.info||[]).length)}catch(e){}S=keep;if(cov)return null}
