@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-171</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-172</p>
   </div></dialog>
 </div></main>
 <script>
@@ -721,7 +721,7 @@ function collEd(c){return editing==='c:'+c.id?`<div class="editor" style="margin
 let mtNF=false,chNF=false,lastDay={d:'',t:0};
 const visC=()=>S.collections.filter(c=>!c.arch);
 function renderTabs(){
-  {const v=visC();if(!v.some(c=>c.id===tab))tab=v[0]?v[0].id:null}
+  {const v=visC(),ct=coll(tab);if(!v.some(c=>c.id===tab)&&!(mEdit&&ct&&ct.draft))tab=v[0]?v[0].id:null}
   $('tabs').innerHTML=visC().map(c=>`<button role="tab" data-tab="${c.id}" aria-selected="${c.id===tab}">${esc(c.name)}</button>`).join('');
   {const o=true;document.documentElement.classList.toggle('tpill',o);if(o){const el=$('tabs'),b=el.querySelector('[aria-selected=true]');if(b){const l=b.offsetLeft-12;if(l<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth)el.scrollLeft=Math.max(0,l)}}}
 }
@@ -1234,11 +1234,13 @@ function mtInfo(c){const gs=(c&&c.groups)||[],t=gs.reduce((a,g)=>a+(+g.count||0)
 function renderMt(){const el=$('mtBody');let h='';const own=isOwner();
   if(mEdit){const c=coll(tab);if(c&&editing==='c:'+c.id){let gs='';if(manyG(c)){const cur=gvOf(c);gs='<div class="viewbar"><label>'+esc(c.unit==='步'?'課程':'分組')+'<select id="gEdSel">'+c.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===cur.id?' selected':'')+'>'+esc((g.sec?g.sec+' · ':'')+g.name)+'</option>').join('')+'</select></label></div>'}
     el.innerHTML='<button class="mtback" data-mback="1">← 返回教材庫</button>'+gs+collEd(c);return}mEdit=false}
-  const mine=S.collections.filter(c=>!c.arch),arc=S.collections.filter(c=>c.arch);
-  const so=mtSort;h+='<h3 class="mth">我的教材'+(mine.length>1?`<button class="mtsort" data-mtsort="1">${so?'完成':'排序'}</button>`:'')+'</h3>'+(mine.length?mine.map((c,ix)=>{const p=own&&mtPubOf(c.id);return so?`<div class="chi"><div><b>${esc(c.name)}</b></div><button data-mmv="-1" data-id="${esc(c.id)}"${ix?'':' disabled'} aria-label="上移">↑</button><button data-mmv="1" data-id="${esc(c.id)}"${ix<mine.length-1?'':' disabled'} aria-label="下移">↓</button></div>`:`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button><button data-march="${esc(c.id)}">封存</button>${own?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
+  const mine=S.collections.filter(c=>!c.arch),arc=S.collections.filter(c=>c.arch&&!c.draft);
+  const so=mtSort;h+='<h3 class="mth">我的教材'+(mine.length>1?`<button class="mtsort" data-mtsort="1">${so?'完成':'排序'}</button>`:'')+'</h3>'+(mine.length?mine.map((c,ix)=>{const p=own&&mtPubOf(c.id);return so?`<div class="chi"><div><b>${esc(c.name)}</b></div><button data-mmv="-1" data-id="${esc(c.id)}"${ix?'':' disabled'} aria-label="上移">↑</button><button data-mmv="1" data-id="${esc(c.id)}"${ix<mine.length-1?'':' disabled'} aria-label="下移">↓</button></div>`:`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}</small></div><button data-medit="${esc(c.id)}">編輯</button><button data-march="${esc(c.id)}">封存</button>${own&&!isTry()?`<button data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有教材。</p>')
     +(mtNF?'<div class="nwf"><input id="mtNm" maxlength="30" placeholder="教材名稱" aria-label="教材名稱"><button class="go" data-mtnok="1">建立</button><button data-mtncl="1">取消</button></div>':'<button class="mtnew" data-addcoll="1">＋ 新增教材</button>');
   if(arc.length)h+='<h3>已封存</h3>'+arc.map(c=>`<div class="chi"><div><b>${esc(c.name)}</b><small>${esc(mtInfo(c))}・紀錄都還在</small></div><button class="go" data-munarch="${esc(c.id)}">取回</button></div>`).join('');
   h+='<h3>可以加入的教材</h3>'+(MT.length?MT.map(x=>{const d=x.data||{},c=d.coll||{},had=mtHas(d);return `<div class="chi"><div><b>${esc(c.name||'教材')}</b>${d.desc?`<small style="display:block;color:var(--ink)">${esc(d.desc)}</small>`:''}<small>${esc(mtInfo(c))}</small></div>${had?(had.arch?`<button class="go" data-munarch="${esc(had.id)}">取回</button>`:mtNew(x)?`<button class="go" data-mtupd="${esc(x.id)}">有新版本，更新</button>`:'<button disabled>已加入</button>'):`<button class="go" data-mtadd="${esc(x.id)}">加入</button>`}${own?`<button class="danger" data-mtdel="${esc(x.id)}">下架</button>`:''}</div>`}).join(''):'<p class="empty">目前沒有。</p>');
+  if(own&&isTry()){const dr=S.collections.filter(c=>c.draft);const row=(c,dft)=>{const p=mtPubOf(c.id);return `<div class="chi"><div><b>${esc(c.name)}</b><small>${dft?'草稿':p?'已發布':'未發布'}・${esc(mtInfo(c))}</small></div><div class="chacts">${dft?`<button data-medit="${esc(c.id)}">編輯</button>`:''}<button class="go" data-mtpub="${esc(c.id)}">${p?'更新':'發布'}</button>${dft?`<button class="danger" data-mtdrdel="${esc(c.id)}">刪除</button>`:''}</div></div>`};
+    h+='<h3>發布區</h3>'+dr.map(c=>row(c,true)).join('')+mine.map(c=>row(c,false)).join('')+'<button class="mtnew" data-mtdrnew="1">＋ 新增草稿</button>'}
   el.innerHTML=h}
 function mtAdd(id){const x=MT.find(y=>y.id===id);if(!x||mtHas(x.data))return;const c=clone(x.data.coll);if(!c||!Array.isArray(c.groups))return;S.collections.push(c);const aj=chAutoJoin(c);change();renderMt();renderMtBtn();renderChBtn();showToast(aj.length?`已加入「${c.name}」，也幫你開始了 ${aj.length} 個任務：${aj.map(a=>a.name).join('、')}`:`已加入「${c.name}」`,null)}
 async function mtPub(cid){if(!isOwner())return;const c=coll(cid);if(!c)return;const p=mtPubOf(cid);const cc=clone(c);delete cc.noDay;delete cc.hideCnt;const d={kind:'coll',name:c.name,coll:cc};if(c.desc)d.desc=c.desc;
@@ -1327,7 +1329,9 @@ function render(){applyTheme();try{renderSched()}catch(e){}try{schHistAll()}catc
   if(b.dataset.mtncl){mtNF=false;renderMt();return}
   if(b.dataset.mtnok){const i=$('mtNm'),n=i?i.value.trim():'';if(!n){if(i)i.focus();return}mtNF=false;const id='c'+uid();S.collections.push({id,name:n,unit:'項',groups:[{id:'g'+uid(),name:'全部',count:20,names:[]}]});tab=id;editing='c:'+id;mEdit=true;change();renderMt();el0.scrollTop=0;return}
   if(b.dataset.addcoll){mEdit=true;return}
-  if(b.dataset.mback){editing=null;mEdit=false;uiSave();render();renderMt();return}
+  if(b.dataset.mback){editing=null;mEdit=false;{const c=coll(tab);if(c&&c.draft){const v=S.collections.find(x=>!x.arch);if(v)tab=v.id}}uiSave();render();renderMt();return}
+  if(b.dataset.mtdrnew){const id='c'+uid();S.collections.push({id,name:'新教材',unit:'項',groups:[{id:'g'+uid(),name:'全部',count:20,names:[]}],arch:true,draft:1});tab=id;editing='c:'+id;mEdit=true;change();renderMt();el0.scrollTop=0;return}
+  if(b.dataset.mtdrdel){if(!b.dataset.sure){armDel(b,'確定刪除？');return}S.collections=S.collections.filter(c=>c.id!==b.dataset.mtdrdel);change();renderMt();return}
   if(b.dataset.medit){const id=b.dataset.medit;tab=id;editing='c:'+id;mEdit=true;pick.clear();lastK=null;uiSave();render();el0.scrollTop=0;return}
   if(b.dataset.march){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定封存？';return}const c=coll(b.dataset.march);if(c){c.arch=true;if(editing==='c:'+c.id)editing=null;change();renderMt();showToast(`已封存「${c.name}」，紀錄都保留著`,null)}return}
   if(b.dataset.munarch){const c=coll(b.dataset.munarch);if(c){delete c.arch;tab=c.id;change();renderMt();showToast(`已取回「${c.name}」`,null)}return}
