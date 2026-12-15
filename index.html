@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-180</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-181</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1023,7 +1023,7 @@ const THEMES={def:['預設',null,'#7486ec','#ec7aa6'],
 function applyTheme(){const r=document.documentElement.style,cur=THEMES[S.theme]?S.theme:'def',t=THEMES[cur][1];
   for(const k in DK)r.removeProperty('--'+k);if(t)for(const k in t)r.setProperty('--'+k,`light-dark(${t[k]},${DK[k]})`);
   const el=$('thm');if(!el)return;const sw=v=>`<i style="background:linear-gradient(135deg,${v[1]?v[1].cob:v[2]} 50%,${v[1]?v[1].tom:v[3]} 50%)"></i>`,bt=k=>`<button data-thm="${k}" aria-pressed="${k===cur}">${sw(THEMES[k])}${THEMES[k][0]}</button>`;
-  if(!isTry()){el.innerHTML=Object.keys(THEMES).filter(k=>!['oat','stone','sage','mist','linen','olive','salt'].includes(k)).map(bt).join('');el.style.display='flex';el.style.flexWrap='wrap';el.style.gap='8px';return}el.style.display='';
+  if(!true){el.innerHTML=Object.keys(THEMES).filter(k=>!['oat','stone','sage','mist','linen','olive','salt'].includes(k)).map(bt).join('');el.style.display='flex';el.style.flexWrap='wrap';el.style.gap='8px';return}el.style.display='';
   const NEU=['oat','stone','sage','mist','linen','olive','salt','morandi','cocoa'],COL=Object.keys(THEMES).filter(k=>k!=='def'&&!NEU.includes(k));
   el.innerHTML=`<button class="thsel" data-thopen="1" aria-expanded="${thOpen}">${sw(THEMES[cur])}<span>${THEMES[cur][0]}</span><b>${thOpen?'▴':'▾'}</b></button>`+(thOpen?`<div class="thgrid">${bt('def')}<h5>中性</h5>${NEU.map(bt).join('')}<h5>繽紛</h5>${COL.map(bt).join('')}</div>`:'')}
 var thOpen=false;
