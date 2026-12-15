@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-181</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-182</p>
   </div></dialog>
 </div></main>
 <script>
@@ -651,7 +651,7 @@ function streaks(){
   for(const s of all){const t=parse(s);run=(prev&&(t-prev)/864e5<1.5)?run+1:1;best=Math.max(best,run);prev=t}
   return{cur,best,total:set.size};
 }
-function dayTags(){const c={};for(const p of pfList())for(const e of (p.X&&p.X.log)||[])if(e.tag)c[e.tag]=(c[e.tag]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a])}
+function dayTags(){const c={};for(const p of pfList())for(const e of [...((p.X&&p.X.log)||[]),...((p.X&&p.X.plans)||[])])if(e.tag)c[e.tag]=(c[e.tag]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a])}
 function renderStats(){{const dl=$('tagList');if(dl)dl.innerHTML=dayTags().map(t=>`<option value="${esc(t)}">`).join('')}
   $('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
   const s=streaks();const live=S.achievements.filter(a=>!a.todo&&!(a.arch&&!a.won)),got=live.filter(a=>a.won).length;
@@ -798,7 +798,7 @@ document.addEventListener('change',e=>{if(e.target.id==='schDay'){const v=e.targ
 let calF=(()=>{try{return localStorage.getItem('dwe-cal-f')||''}catch(e){return ''}})();
 const cfColl=(X,c)=>calF==='book'?false:!calF||calF==='c:'+c.name;
 const cfBook=()=>!calF||calF==='book';
-function dayHas(X,s){if(!calF)return !!X.days[s];if(calF.startsWith('t:'))return (X.log||[]).some(e=>e.d===s&&e.tag===calF.slice(2));if(calF==='book')return (X.blog||[]).some(e=>e.d===s);const c=(X.collections||[]).find(c=>'c:'+c.name===calF);return !!c&&(X.clog||[]).some(e=>e.c===c.id&&e.d===s)}
+function dayHas(X,s){if(!calF)return !!X.days[s];if(calF.startsWith('t:'))return [...(X.log||[]),...(X.plans||[])].some(e=>e.d===s&&e.tag===calF.slice(2));if(calF==='book')return (X.blog||[]).some(e=>e.d===s);const c=(X.collections||[]).find(c=>'c:'+c.name===calF);return !!c&&(X.clog||[]).some(e=>e.c===c.id&&e.d===s)}
 function renderCalF(){const el=$('calF');if(!el)return;const names=[...new Set((S.collections||[]).map(c=>c.name))];const hasB=(S.books||[]).length||(S.blog||[]).length;
   const opts=[['','全部'],...(hasB?[['book','共讀']]:[]),...names.map(n=>['c:'+n,n]),...dayTags().map(t=>['t:'+t,'🏷 '+t])];if(calF&&!opts.some(o=>o[0]===calF))opts.push([calF,calF==='book'?'共讀':(calF[0]==='t'?'🏷 ':'')+calF.slice(2)]);
   const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate();const XS=calAllOn()?pfList().filter(p=>p.X).map(p=>p.X):[S];let dn=0;for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`;if(XS.some(X=>dayHas(X,k)))dn++}
