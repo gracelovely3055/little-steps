@@ -192,6 +192,8 @@ textarea{padding:8px 12px;min-height:110px;resize:vertical}
 .pickbar{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin-top:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--tom);box-shadow:var(--sh)}
 .pickbar b{margin-right:auto}
 .pickbar .brk{flex-basis:100%;height:0}
+#pickbar .pickbar .pkdb.on{background:color-mix(in srgb,var(--tom) 14%,#fff);border-color:color-mix(in srgb,var(--tom) 45%,#fff);color:inherit;font-weight:600}
+#pickbar .pickbar .pkdb+.pkdb{margin-left:-2px}
 #pickbar .pickbar .pkdb{flex:0 0 auto;width:auto;min-height:30px!important;height:30px;padding:0 12px;font-size:13px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--mute);box-shadow:none}
 #pkDate,#pkEnd{width:auto;min-width:0;flex:1 1 0;padding:0 8px}
 .pkd{display:flex;align-items:center;gap:6px;flex:1 1 100%}.pkd>span{color:var(--mute)}
@@ -526,7 +528,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-200</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-201</p>
   </div></dialog>
 </div></main>
 <script>
@@ -741,7 +743,7 @@ function itemDet(c,k){
 }
 function renderPick(){
   const el=$('pickbar'),c=coll(tab);if(!el||!c)return;
-  const ho=!!lastK&&histK===lastK;let nt='',pkN='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(c.tapName&&g&&g.names&&g.names[+i-1])pkN=`<div class="pkname">${esc(i+'. '+label(g,+i))}</div>`;if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+((pick.size||(pkDO=false)),pick.size?`<div class="pickbar" role="region" aria-label="已選項目">${pkN}${whoHTML()}<b>已選 ${pick.size} ${esc(c.unit)}</b>${isTry()&&!pkDO&&ckDate===todayS()&&!ckEnd?'<button class="pkdb" id="pkDOpen">改日期</button>':`<span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span>`}<i class="brk"></i><button class="go" id="pkGo">打卡</button>${plOn()&&!true?'<button id="pkPlan">規劃</button>':''}${lastK?`<button id="pkHist" aria-pressed="${ho}">${plOn()?'紀錄':'打卡紀錄'}</button>`:''}<button id="pkClr">返回</button></div>`:'');
+  const ho=!!lastK&&histK===lastK;let nt='',pkN='';if(lastK&&pick.has(lastK)){const[gid,i]=lastK.split(':');const g=c.groups.find(x=>x.id===gid);const n=noteOf(g,+i);if(c.tapName&&g&&g.names&&g.names[+i-1])pkN=`<div class="pkname">${esc(i+'. '+label(g,+i))}</div>`;if(n)nt=`<div class="inote"><b>${esc(numLb(g,+i))}</b>${esc(n.replace(/\s*＊/g,'\n＊').trim())}</div>`}{const nb=$('noteBox');if(nb)nb.innerHTML=nt}el.innerHTML=(ho?itemDet(c,lastK):'')+((pick.size||(pkDO=false)),pick.size?`<div class="pickbar" role="region" aria-label="已選項目">${pkN}${whoHTML()}<b>已選 ${pick.size} ${esc(c.unit)}</b>${isTry()&&!pkDO?(ckDate===todayS()&&!ckEnd?'<button class="pkdb" id="pkDOpen">改日期</button>':`<button class="pkdb on" id="pkDOpen">${esc(md(ckDate)+(ckEnd?'～'+md(ckEnd):''))}</button><button class="pkdb" id="pkDRst" aria-label="改回今天">改回今天</button>`):`<span class="pkd"><input type="date" id="pkDate" value="${esc(ckDate)}" aria-label="開始日期"><span>～</span><input type="date" id="pkEnd" value="${esc(ckEnd)}" min="${esc(ckDate)}" aria-label="結束日期"></span>`}<i class="brk"></i><button class="go" id="pkGo">${isTry()&&(ckDate!==todayS()||ckEnd)?esc(md(ckDate)+(ckEnd?'～'+md(ckEnd):''))+' 打卡':'打卡'}</button>${plOn()&&!true?'<button id="pkPlan">規劃</button>':''}${lastK?`<button id="pkHist" aria-pressed="${ho}">${plOn()?'紀錄':'打卡紀錄'}</button>`:''}<button id="pkClr">返回</button></div>`:'');
 }
 function dlyAchs(c){try{if(!SCH_ON()||!S.daily)return[]}catch(e){return[]}return (S.daily.items||[]).filter(it=>it.c===c.id&&!(it.until&&it.until<todayS())).map((it,i,A)=>{const a={id:'dly:'+it.id,name:'每日任務'+(A.length>1?' '+(i+1):''),c:c.id,g:it.gs?'gs:'+it.gs.join(','):'*',n:1,mode:'days',start:it.since||todayS(),color:'#8cc9ae',virt:1};if((it.lo||it.hi||isRec(it))){if(isRec(it))a.n=Math.max(1,+it.every||1);const inf={};dlyRec({...it,per:1},c,todayS(),inf);const N=new Set(inf.C||[]),ks=[];let off=0;for(const g of c.groups){if(it.gs&&!it.gs.includes(g.id))continue;for(let j=1;j<=g.count;j++)if(N.has(off+j))ks.push(g.id+':'+j);off+=g.count}a.ks=ks;if(isRec(it)&&inf.rs){a.start=inf.rs.d;a.sinceTs=inf.rs.ts+1}}return a})}
 const achsOf=c=>dlyAchs(c).concat(S.achievements.filter(x=>x.c===c.id&&!x.todo&&!x.won&&!x.arch));
@@ -1591,6 +1593,7 @@ document.addEventListener('click',ev=>{
   if(d.irm&&c&&lastK){const t=lastK+'|'+d.irm;if(irm!==t){irm=t;renderPick();return}irm=null;cRemoveOn(c,lastK,d.irm);return}
   if(b.dataset.calf!==undefined){calF=b.dataset.calf;try{localStorage.setItem('dwe-cal-f',calF)}catch(e){}renderCal();return}
   if(b.id==='logFold'){logFolded=!logFolded;try{localStorage.setItem('dwe-log-fold',logFolded?'1':'0')}catch(e){}renderCal();return}
+  if(b.id==='pkDRst'){ckDate=todayS();ckEnd='';pkDO=false;renderColl();return}
   if(b.id==='pkDOpen'){pkDO=true;renderColl();try{const i=$('pkDate');if(i)i.showPicker()}catch(e){}return}
   if(b.id==='cFold'){cFolded=!cFolded;try{localStorage.setItem('dwe-c-fold',cFolded?'1':'0')}catch(e){}if(cFolded){try{pick.clear();lastK=null}catch(e){}renderColl()}applyFold();return}
   if(b.id==='stkFold'){stkFolded=!stkFolded;try{localStorage.setItem('dwe-stk-fold',stkFolded?'1':'0')}catch(e){}applyFold();return}
@@ -1628,8 +1631,8 @@ document.addEventListener('change',ev=>{
   if(ev.target.id==='pfRen'){const p=PR.list.find(x=>x.id===PR.cur),v=ev.target.value.trim();if(p&&v){p.name=v;prSave()}renderPf();return}
   const el=ev.target,dd=el.dataset;
   if(el.id==='lens'){lens[tab]=el.value;uiSave();renderColl();return}
-  if(el.id==='pkEnd'){ckEnd=el.value&&el.value>ckDate?el.value:'';el.value=ckEnd;return}
-  if(el.id==='qDate'||el.id==='pkDate'){ckDate=el.value||todayS();for(const x of ['qDate','pkDate'])if($(x))$(x).value=ckDate;if($('pkEnd')){$('pkEnd').min=ckDate;if(ckEnd&&ckEnd<=ckDate){ckEnd='';$('pkEnd').value=''}}return}
+  if(el.id==='pkEnd'){ckEnd=el.value&&el.value>ckDate?el.value:'';el.value=ckEnd;if(isTry())renderColl();return}
+  if(el.id==='qDate'||el.id==='pkDate'){ckDate=el.value||todayS();for(const x of ['qDate','pkDate'])if($(x))$(x).value=ckDate;if($('pkEnd')){$('pkEnd').min=ckDate;if(ckEnd&&ckEnd<=ckDate){ckEnd='';$('pkEnd').value=''}}if(isTry()&&el.id==='pkDate')renderColl();return}
   if(el.id==='qGroup'){ss.qg=el.value;return}
   if(el.id==='gEdSel'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}renderColl();renderMt()}return}
   if(el.id==='gView'){const c=coll(tab);if(c){GV[c.id]=el.value;try{localStorage.setItem('dwe-gv',JSON.stringify(GV))}catch(x){}pick.clear();lastK=null;renderColl()}return}
