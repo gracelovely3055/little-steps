@@ -525,7 +525,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-198</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-199</p>
   </div></dialog>
 </div></main>
 <script>
@@ -1802,7 +1802,7 @@ function renderSched(){const on=SCH_ON(),el=$('sched');
   const list=(rows,dn,kind,msg,kid,dd)=>{const D=r=>schRowDone(r,dn,dd||t);const all=rows.length&&rows.every(D);const ka=kid?` data-kid="${esc(kid)}"`:'';return '<ul class="schl">'+rows.map(r=>{const on2=D(r),lk=r.lc?r.lc.name:'';return `<li><button class="schr${on2?' on':''}" data-schk="${esc(kind+r.k)}"${ka} aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${esc(r.t)}</small>${r.x?esc(r.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`}).join('')+'</ul>'+(all?`<p class="schok">${msg}</p>`:'')};
   const show=(e,v)=>{if(!e)return false;e.hidden=!v;e.style.display=v?'':'none';return v};
   try{if(on)dly2ach()}catch(e){}
-  const MG=isTry();
+  const MG=false;
   const mBody=(r,kid)=>{const ka=kid?` data-kid="${esc(kid)}"`:'';const tg=w=>w?'<b class="schtag">課表</b>':'<b class="schtag tk">任務</b>';
     const li=(r2,dn,kind,dd)=>{const on2=schRowDone(r2,dn,dd),lk=r2.lc?r2.lc.name:'';return `<li><button class="schr${on2?' on':''}" data-schk="${esc(kind+r2.k)}"${ka} aria-pressed="${on2}"><i aria-hidden="true">${on2?'✓':''}</i><span><small>${tg(kind==='w')}${esc(r2.t)}</small>${r2.x?esc(r2.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></button></li>`};
     const inf=x=>{const lk=x.lc?x.lc.name:'';return `<li><div class="schr schi"><span><small>${tg(1)}${esc(x.t)}</small>${x.x?esc(x.x):''}${lk?`<em class="schlk">→ ${esc(lk)}</em>`:''}</span></div></li>`};
