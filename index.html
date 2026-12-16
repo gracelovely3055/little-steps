@@ -75,7 +75,7 @@ main{margin-top:clamp(-70px,-6vw,-46px);position:relative}
 .shauto{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}.shauto button{min-height:34px;padding:0 14px;border-radius:999px;font-size:14px}
 .bk{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.bk.lp .cv{transform:scale(.94);transition:transform .45s}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:997;background:var(--ink);color:var(--card);border-radius:999px;padding:10px 10px 10px 18px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:var(--sh);max-width:calc(100vw - 32px)}
-#toast[hidden]{display:none}#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{min-height:32px;padding:0 12px;border-radius:999px;font-size:14px;background:transparent;color:var(--sun);border:1px solid color-mix(in srgb,var(--sun) 60%,transparent)}
+#toast[hidden]{display:none}#toast span{white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}#toast button{flex:none;white-space:nowrap;min-height:32px;padding:0 12px;border-radius:999px;font-size:14px;background:transparent;color:var(--sun);border:1px solid color-mix(in srgb,var(--sun) 60%,transparent)}
 .tagc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tagc button{min-height:30px;padding:0 10px;border-radius:999px;font-size:13px}.tagc button[aria-pressed="true"]{background:var(--cob);color:#fff;border-color:var(--cob)}
 .bk.new .cv{background:none;box-shadow:none;border:2px dashed color-mix(in srgb,var(--cob) 45%,var(--line));display:grid;place-items:center;color:var(--cob);font-size:30px;font-weight:300;box-sizing:border-box}
 .bkf{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}.bkf .cvb{all:unset;cursor:pointer;display:block}.bkf label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}.bkf input{display:block;width:100%;margin-top:4px;color:var(--ink)}
@@ -315,7 +315,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #tabbar svg{width:24px;height:24px}
 #tabbar button[aria-current=page]{color:var(--cob2);background:color-mix(in srgb,var(--cob) 12%,transparent)}
 html.gated #tabbar{display:none}
-#toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+#toast{bottom:auto;top:calc(12px + env(safe-area-inset-top));border-radius:18px;width:max-content}
 #todaybox .ck{margin-bottom:0;padding:0;background:none;border-radius:0}
 /* ---- 淡色 ---- */
 .go{background:color-mix(in srgb,var(--cob) 62%,#fff);box-shadow:0 3px 0 color-mix(in srgb,var(--cob) 40%,#fff)}
@@ -520,7 +520,7 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
     <div class="fb"><h3 style="margin:18px 0 8px;font-size:16px">意見回饋</h3><textarea id="fbIn" rows="3" maxlength="1000" placeholder="想要新增或改善的功能，都可以寫在這裡"></textarea><div class="row2" style="margin-top:8px"><button id="fbGo" class="go">送出</button><button id="fbList" hidden>看大家的回饋</button></div><p id="fbMsg" class="note" aria-live="polite" style="margin:6px 0 0"></p><div id="fbBox" hidden></div></div>
     <div id="anWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">發布公告</h3><div id="anCur"></div><textarea id="anIn" rows="3" maxlength="500" placeholder="想跟大家說的話" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);resize:vertical"></textarea><div class="row2" style="margin-top:8px"><button id="anGo" class="go">發布給大家</button></div><p id="anMsg" class="note" aria-live="polite"></p></div>
     <div id="usWrap" hidden><h3 style="margin:18px 0 8px;font-size:16px">使用狀況</h3><button id="usGo">看使用狀況</button><div id="usBox" hidden></div><button id="msgList" hidden style="margin-top:8px">看訊息和回覆</button><div id="msgBox" hidden></div></div>
-    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-191</p>
+    <button id="msgMine" hidden class="go" style="width:100%;margin:14px 0 0">有一則小訊息，點這裡回覆</button><div class="acct"><span id="acctEm"></span><button id="acctOut">登出</button></div><p class="ver" style="margin:8px 0 0;text-align:center;font-size:12px;color:var(--mute)">版本 1212-192</p>
   </div></dialog>
 </div></main>
 <script>
