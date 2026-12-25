@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Little Steps</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#dfe8ff"><meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#eee7d0"><meta name="color-scheme" content="only light">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,10 +21,10 @@
    COLOUR and TYPE: milky lilac paper, periwinkle lead, rose pink accent, soft gold stickers; Fredoka numbers, Noto Sans TC text
    LAYOUT: header with stats and jump pills, cards stacked; calendar beside history on wide screens */
 :root{color-scheme:light;
---bg:light-dark(#fbf9ff,#141833);--card:light-dark(#ffffff,#1d2247);--soft:light-dark(#f6f3fe,#181d3e);--ink:light-dark(#2b2d4f,#f1efff);--mute:light-dark(#7a7d9c,#b3b5d8);
---line:light-dark(#ece7f8,#2f3566);--cob:light-dark(#7486ec,#8c9cff);--cob2:light-dark(#5d6fd6,#6474e0);--sun:#ffd66e;--tom:light-dark(#ec7aa6,#f591b8);--track:light-dark(#f0ecfb,#111533);--ok:#4fbf8f;
---h1:light-dark(#dfe8ff,#1c2152);--h2:light-dark(#f1e5ff,#2f2462);--h3:light-dark(#ffe8f2,#432a63);
---sh:0 1px 2px rgb(90 80 160/.05),0 10px 28px rgb(110 100 190/.08)}
+--bg:light-dark(#fbf8ef,#141833);--card:light-dark(#fffdf7,#1d2247);--soft:light-dark(#f7f1e4,#181d3e);--ink:light-dark(#343e30,#f1efff);--mute:light-dark(#6e7163,#b3b5d8);
+--line:light-dark(#e8deca,#2f3566);--cob:light-dark(#627b53,#8c9cff);--cob2:light-dark(#465d3a,#6474e0);--sun:#eec76d;--tom:light-dark(#ad5945,#f591b8);--track:light-dark(#f0e8d7,#111533);--ok:#4fbf8f;
+--h1:light-dark(#e0ead5,#1c2152);--h2:light-dark(#f8f0d9,#2f2462);--h3:light-dark(#f3dcca,#432a63);
+--sh:0 1px 2px rgb(88 65 37/.05),0 8px 24px rgb(88 65 37/.08)}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
@@ -34,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC"
 .band{padding:clamp(18px,3.5vw,40px) max(4.5vw,14px)}
 header.band{position:relative;overflow:hidden;background:linear-gradient(170deg,var(--h1) 0,var(--h2) 55%,var(--h3) 100%);color:var(--ink);padding-bottom:clamp(64px,8vw,92px);border-radius:0 0 28px 28px}
 .deco{position:absolute;right:max(2vw,8px);bottom:clamp(40px,5.5vw,66px);width:min(460px,46vw);height:auto;pointer-events:none}
-.cas-w{fill:light-dark(#ffffff,#3b3f78)}.cas-s{fill:light-dark(#e9e2fb,#2f3266)}.cas-r{fill:light-dark(#b9aaf3,#8a7be0)}.cas-p{fill:light-dark(#f6b3cf,#d77aa8)}.cas-d{fill:light-dark(#c9bff3,#1c1f4a)}
+.cas-w{fill:var(--card)}.cas-s{fill:color-mix(in srgb,var(--h2) 88%,var(--ink))}.cas-r{fill:color-mix(in srgb,var(--cob) 54%,var(--h1))}.cas-p{fill:color-mix(in srgb,var(--tom) 48%,var(--h3))}.cas-d{fill:color-mix(in srgb,var(--h1) 68%,var(--cob))}
 .top{position:relative;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
 h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:900;letter-spacing:.02em;text-wrap:balance}
 h1 .tag{display:inline-block;font:700 .5em/1 Fredoka,sans-serif;background:var(--tom);color:#fff;border-radius:10px;padding:6px 9px;vertical-align:.45em;margin-right:8px;transform:rotate(-6deg);box-shadow:0 3px 0 rgb(0 0 0/.18)}
@@ -421,6 +421,18 @@ html.bmk4 #stickers{position:relative;z-index:1}
 .schdb{margin-left:auto;width:auto;min-height:30px;padding:0 12px;border-radius:999px;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line)}.schdb.on{color:var(--ink);background:color-mix(in srgb,var(--cob) 14%,#fff);border-color:color-mix(in srgb,var(--cob) 35%,#fff)}#schDay{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#sched .schh{position:relative;align-items:center}
 html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-top:14px;padding-bottom:14px}#chSlot{margin-left:auto}
 .schF{grid-template-columns:4.6em 1fr!important}.schF>span{white-space:nowrap}
+/* Storybook artwork: visual overrides only; theme presets keep their existing behavior. */
+#stickers{background:linear-gradient(130deg,color-mix(in srgb,var(--soft) 48%,transparent),transparent 55%),var(--card);border-color:var(--line)}
+#stickers .stks{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:15px 7px;padding:10px 2px 8px}
+#stickers .stks .stk{max-width:92px}
+#stickers .stk.mot svg{overflow:hidden;filter:drop-shadow(0 2px 2px rgb(80 52 26/.13))}
+#stickers .stk.mot[aria-pressed="true"]{outline:2px dashed color-mix(in srgb,var(--cob) 80%,var(--card));outline-offset:2px;transform:rotate(0) scale(1.07) translateY(-2px)}
+#stickers .stk.mot[aria-pressed="true"] svg{filter:drop-shadow(0 3px 3px rgb(80 52 26/.18))}
+#stickers .stk.mot:focus-visible{outline:2px solid var(--cob2);outline-offset:3px}
+#stickers .stk.blank{border-color:color-mix(in srgb,var(--line) 75%,var(--mute));border-radius:28%;opacity:.65}
+#stickers .stkd{background:var(--soft);border:1px solid var(--line);border-radius:16px}
+@media(max-width:560px){#stickers .stks{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px}#stickers .stks .stk{max-width:82px}}
+@media(prefers-reduced-motion:reduce){#stickers .stk{transition:none}}
 </style>
 </head>
 <body>
@@ -967,7 +979,13 @@ let cvN=0;
 function cuteSvg(k,m){const id='kc'+(++cvN),f=FACE[k];
   return `<svg viewBox="-5 -5 74 74" aria-hidden="true"><defs><clipPath id="${id}">${m.replace(/fill="[^"]*"/g,'')}</clipPath></defs><g class="ol">${m}</g>${sparkle(m)}${f?faceSvg(...f):''}<g clip-path="url(#${id})"><ellipse cx="20" cy="16" rx="15" ry="7" transform="rotate(-28 20 16)" fill="#fff" opacity=".38"/><circle cx="44" cy="12" r="2.2" fill="#fff" opacity=".55"/></g></svg>`}
 
-function motSvg(a){const k=motOf(a);return cuteSvg(k,MOT[k])}
+function motSvg(a){const k=motOf(a);
+  const artOrder=["cat","bunny","bear","chick","mug","coffee","cake","flower","tulip","icecream","cupcake","balloon","dog","panda","fox","penguin","whale","frog","pig","donut","teapot","book","pencil","umbrella","sock","gift","boba","music","cloud","rainbow","star","moon","leaf","sunflower","mushroom","cherry","sun","heart","xmastree","snowman","stocking","redenvelope","lantern","orange","sakura","carnation","zongzi","watermelon","shaveice","mooncake","pumpkin","ghost","strawberry","apple","dino","owl","hamster","koala","elephant","turtle","octopus","snail","bee","ladybug","rocket","car","crown","lollipop","macaron","milk","toast","planet","pudding","onigiri"];
+  const i=artOrder.indexOf(k);
+  // Visual rendering only: use each existing motif's matching artwork. Legendary art is deferred.
+  if(+a.tier===3||i<0)return cuteSvg(k,MOT[k]);
+  const sheet=Math.floor(i/20),cell=i%20,x=(cell%5)*192,y=Math.floor(cell/5)*192;
+  return `<svg viewBox="${x} ${y} 192 192" aria-hidden="true"><image href="assets/stickers/storybook-${sheet}.webp" x="0" y="0" width="960" height="${sheet===3?576:768}" /></svg>`}
 const TIERS=[
  {k:'普通',c:'#8a94a6',p:["認真的","開心的","好奇的","活力","勇敢的","努力的"],s:["單字學徒","小小讀者","字母見習生","歌唱新手","卡片收集者","對話練習生"]},
  {k:'稀有',c:'#3b82f6',p:["閃耀的","疾風","晨星","堅持的","機靈的","清脆的"],s:["單字獵人","故事旅人","節奏騎士","句型工匠","發音射手","問答偵探"]},
@@ -1017,7 +1035,7 @@ function streakAward(){const t=todayS(),all=Object.keys(S.days).filter(d=>d<=t).
     S.stks.push({id,n:run,won:d,tier:run>=100?3:run>=30?2:run>=14?1:0,motif:pickMot(d),color:SCOL[k],title:P[Math.floor(Math.random()*P.length)]});stkSel=id;ch=true}
   return ch}
 const DK={bg:'#141833',soft:'#181d3e',line:'#2f3566',cob:'#8c9cff',cob2:'#6474e0',tom:'#f591b8',track:'#111533',h1:'#1c2152',h2:'#2f2462',h3:'#432a63'};
-const THEMES={def:['預設',null,'#7486ec','#ec7aa6'],
+const THEMES={def:['預設',null,'#627b53','#ad5945'],
  sakura:['櫻花粉',{cob:'#e98aa8',cob2:'#d06d8d',tom:'#9b8cf0',h1:'#ffe3ec',h2:'#fff0e0',h3:'#f3e8ff',bg:'#fff8fa',soft:'#fff1f5',track:'#fde9f0',line:'#f7e1ea'}],
  mint:['薄荷綠',{cob:'#5fbf9b',cob2:'#3fa37f',tom:'#f08aa0',h1:'#dff6ec',h2:'#e8f7ff',h3:'#fff4e0',bg:'#f7fcfa',soft:'#eef9f4',track:'#e6f5ee',line:'#dff0e8'}],
  butter:['奶油黃',{cob:'#e7a93c',cob2:'#cf8f22',tom:'#ec7aa6',h1:'#fff3d6',h2:'#ffe9e0',h3:'#fff8e6',bg:'#fffcf5',soft:'#fff7e6',track:'#fbf0dc',line:'#f4e8cf'}],
