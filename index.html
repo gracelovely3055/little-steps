@@ -15,16 +15,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,700&family=Noto+Serif+TC:wght@600;700&display=swap");
+
 /* VOICE: gentle, dreamy and tidy; a parent's daily tool for a child's English routine
    IDEA: a storybook sticker chart under a fairy-tale sky
    PICTURE: a clean pastel dawn-sky header with the streak sticker; glossy bars; sticker tiles
    COLOUR and TYPE: milky lilac paper, periwinkle lead, rose pink accent, soft gold stickers; Fredoka numbers, Noto Sans TC text
    LAYOUT: header with stats and jump pills, cards stacked; calendar beside history on wide screens */
 :root{color-scheme:light;
---bg:light-dark(#fbf8ef,#141833);--card:light-dark(#fffdf7,#1d2247);--soft:light-dark(#f7f1e4,#181d3e);--ink:light-dark(#343e30,#f1efff);--mute:light-dark(#6e7163,#b3b5d8);
---line:light-dark(#e8deca,#2f3566);--cob:light-dark(#627b53,#8c9cff);--cob2:light-dark(#465d3a,#6474e0);--sun:#eec76d;--tom:light-dark(#ad5945,#f591b8);--track:light-dark(#f0e8d7,#111533);--ok:#4fbf8f;
---h1:light-dark(#e0ead5,#1c2152);--h2:light-dark(#f8f0d9,#2f2462);--h3:light-dark(#f3dcca,#432a63);
---sh:0 1px 2px rgb(88 65 37/.05),0 8px 24px rgb(88 65 37/.08)}
+--bg:light-dark(#fcf8f3,#141833);--card:light-dark(#fffdfa,#1d2247);--soft:light-dark(#fbeee4,#181d3e);--ink:light-dark(#4d3025,#f1efff);--mute:light-dark(#7a6256,#b3b5d8);
+--line:light-dark(#eed9cb,#2f3566);--cob:light-dark(#ad5b40,#8c9cff);--cob2:light-dark(#873f28,#6474e0);--sun:#eac479;--tom:light-dark(#b36248,#f591b8);--track:light-dark(#f6e7dd,#111533);--ok:#71875b;
+--h1:light-dark(#f8e4d5,#1c2152);--h2:light-dark(#fbf0e5,#2f2462);--h3:light-dark(#f7eee2,#432a63);
+--sh:0 2px 12px rgb(95 61 37/.045);
+--ls-serif:"Lora",Georgia,"Noto Serif", "Times New Roman",serif;
+--ls-serif-tc:"Noto Serif TC","Songti TC","PMingLiU",serif;
+--ls-sage:#65764c;
+--ls-active-ink:var(--ls-sage);
+--ls-tint:color-mix(in srgb,var(--cob) 12%,var(--card));
+--ls-tint-strong:color-mix(in srgb,var(--cob) 20%,var(--card))}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
@@ -433,6 +441,87 @@ html.hd-stk .pfwrap{display:none!important}#chCard .sh{margin:0}#chCard{padding-
 #stickers .stkd{background:var(--soft);border:1px solid var(--line);border-radius:16px}
 @media(max-width:560px){#stickers .stks{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px}#stickers .stks .stk{max-width:82px}}
 @media(prefers-reduced-motion:reduce){#stickers .stk{transition:none}}
+
+/* Little Steps B+A: warm minimal journal, classic serif headings.
+   Only visual rules; tab visibility, calendar ordering, themes and reward logic are unchanged. */
+:root[style*="--cob:"]{--ls-active-ink:var(--cob2)}
+body{background:var(--bg)}
+header.band{background:var(--bg);border-radius:0;padding-top:clamp(18px,3.7vw,32px);padding-bottom:18px}
+header.band .top{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px}
+header.band .top>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%;gap:8px 14px}
+header.band h1,#gate h1{font-family:var(--ls-serif);font-weight:700;font-style:italic;line-height:1.14;letter-spacing:-.035em;color:var(--cob2)}
+header.band h1{font-size:clamp(29px,7vw,43px);text-align:left;margin:0;white-space:nowrap}
+header.band h1::after{content:none}
+header.band .sub{margin:0;font-size:clamp(11px,2.8vw,13px);font-weight:600;line-height:1.45;color:var(--cob2);opacity:1;background:var(--ls-tint);border-radius:999px;padding:6px 10px;max-width:100%;text-align:right}
+main{margin-top:0}
+.card,dialog.sheet{border-radius:20px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line)}
+.card h2,.sheet h2{font-family:var(--ls-serif-tc);font-weight:700;color:var(--cob2);letter-spacing:.02em;line-height:1.4}
+.card h2 .aname{color:inherit;line-height:inherit}
+.card .sh{gap:10px}
+.ic{background:var(--ls-tint);color:var(--cob2);border:1px solid var(--line);border-radius:12px}
+#gate{background:var(--bg)}
+/* A quiet single statistics card; keep original statistic labels and tab rules. */
+.stats{width:100%;gap:0;padding:5px 0;background:var(--ls-tint);border:1px solid color-mix(in srgb,var(--cob) 9%,var(--line));border-radius:18px}
+.stat,.stat.hot{background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;backdrop-filter:none;color:var(--cob2);padding:9px 4px}
+.stat+.stat{border-inline-start:1px solid color-mix(in srgb,var(--cob) 19%,var(--line))}
+.stat b{font-family:var(--ls-serif);font-size:clamp(21px,5.2vw,30px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.stat span{font-size:clamp(10px,2.7vw,12.5px);white-space:normal;color:var(--ink);line-height:1.35;display:block;margin-top:4px}
+.num{font-family:var(--ls-serif),"Noto Sans TC",serif;font-variant-numeric:tabular-nums}
+/* Calm, legible controls, maintaining the existing success and disabled states. */
+button,input,select,textarea{border-radius:12px}
+.go{background:color-mix(in srgb,var(--cob) 23%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--cob) 25%,var(--line));box-shadow:none}
+.go:hover{filter:none;background:var(--ls-tint-strong)}
+.go:active{box-shadow:none;transform:translateY(1px)}
+.go.done{background:color-mix(in srgb,var(--ok) 22%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--ok) 35%,var(--line));box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cob2);outline-offset:2px}
+/* Calendar: dates and tiny check-in dots, not sticker imagery or star ornaments.
+   The schedule completion bars, planned marks, and per-child dots remain visible. */
+#calendar .calh h2{font-family:var(--ls-serif),var(--ls-serif-tc);color:var(--cob2);font-weight:700}
+#calendar .calh button,#calendar .calh #toToday{background:var(--ls-tint)!important;color:var(--cob2)!important}
+#cal{gap:0;background:transparent;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0}
+#cal .dw{color:var(--cob2);background:var(--ls-tint);padding:7px 0;font-size:12px;line-height:1.5}
+#cal .day{aspect-ratio:1;min-height:40px;background:transparent;color:var(--ink);font-family:var(--ls-serif);font-size:clamp(15px,4vw,19px);font-weight:600;line-height:1.2;padding:0 0 6px;border:0;border-right:1px solid color-mix(in srgb,var(--line) 77%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 77%,transparent);border-radius:0;box-shadow:none}
+#cal .day:nth-child(7n){border-right:0}
+#cal .day.on{background:transparent;color:var(--ink);box-shadow:none}
+#cal .day.on::after{content:"";width:5px;height:5px;top:auto;bottom:5px;left:50%;right:auto;transform:translateX(-50%);border-radius:50%;background:var(--cob);box-shadow:none}
+#cal .day.on:has(.skb)::after{left:32%}
+#cal .day.on .skb{left:48%;right:18%}
+#cal .day.today{box-shadow:inset 0 0 0 1.5px var(--cob);border-radius:9px}
+#cal .day.sel{background:var(--ls-tint-strong);color:var(--cob2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cob) 30%,var(--line));border-radius:9px}
+#cal .day.sel.today{box-shadow:inset 0 0 0 1.5px var(--cob)}
+#cal .day.sel.on::after{background:var(--cob2)}
+#cal .day.fut{opacity:.65}
+#cal .day .dots{bottom:5px}
+#cal .day .dots i{width:5px;height:5px}
+#cal .day .skb{bottom:6px;height:3px}
+#cal .day .skb.f{background:var(--ls-sage)}
+#cal .day .skb.p{background:linear-gradient(90deg,var(--ls-sage) 50%,color-mix(in srgb,var(--ls-sage) 24%,var(--card)) 50%)}
+#cal .day .skb.fu{height:3px}
+/* Sticker artwork stays in a neat collection, with simple ivory tiles. */
+#stickers{background:var(--card);border-color:var(--line)}
+#stickers .stks{gap:10px;padding:4px 0 8px}
+#stickers .stks .stk{max-width:100px}
+#stickers .stks .stk.mot{background:color-mix(in srgb,var(--soft) 40%,var(--card));border:1px solid var(--line);border-radius:15px;box-shadow:none;padding:3px;transform:none}
+#stickers .stks .stk.mot svg{filter:drop-shadow(0 1px 1px rgb(80 52 26/.09))}
+#stickers .stks .stk.mot[aria-pressed="true"]{outline:2px solid var(--cob);outline-offset:2px;transform:translateY(-1px)}
+#stickers .stks .stk.mot:focus-visible{outline:2px solid var(--cob2);outline-offset:2px}
+#stickers .stks .stk.blank{border-radius:15px;background:transparent}
+#stickers .stkd{background:var(--soft);border-color:var(--line)}
+#tabbar{background:var(--card);border-top:1px solid var(--line);backdrop-filter:none;gap:4px}
+#tabbar button{color:var(--ink);border-radius:14px;padding:6px 2px;min-height:44px;box-sizing:border-box}
+#tabbar button[aria-current=page]{background:var(--ls-tint-strong);color:var(--ls-active-ink)}
+#tabbar button:focus-visible{outline:2px solid var(--cob2);outline-offset:-2px}
+/* Match the existing default-theme swatch without modifying the theme data. */
+#thm [data-thm="def"] i,#thm .thsel i[style*="#627b53"]{background:linear-gradient(135deg,#ad5b40 50%,#71875b 50%)!important}
+@media(max-width:560px){
+  header.band .top{gap:12px}
+  header.band .sub{padding:5px 8px}
+  .card{border-radius:18px}
+  #stickers .stks{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #stickers .stks .stk{max-width:86px}
+}
+@media(prefers-reduced-motion:reduce){#stickers .stks .stk{transition:none}}
 </style>
 </head>
 <body>
