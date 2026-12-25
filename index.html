@@ -972,10 +972,10 @@ const CLAY_ON=()=>isOwner();
 function motSvg(a){const k=motOf(a);
   const artOrder=["cat","bunny","bear","chick","mug","coffee","cake","flower","tulip","icecream","cupcake","balloon","dog","panda","fox","penguin","whale","frog","pig","donut","teapot","book","pencil","umbrella","sock","gift","boba","music","cloud","rainbow","star","moon","leaf","sunflower","mushroom","cherry","sun","heart","xmastree","snowman","stocking","redenvelope","lantern","orange","sakura","carnation","zongzi","watermelon","shaveice","mooncake","pumpkin","ghost","strawberry","apple","dino","owl","hamster","koala","elephant","turtle","octopus","snail","bee","ladybug","rocket","car","crown","lollipop","macaron","milk","toast","planet","pudding","onigiri"];
   const i=artOrder.indexOf(k);
-  // Visual rendering only: matching miniature clay artwork for each existing motif.
+  // Visual rendering only: matching modern colored-line artwork for each existing motif.
   if(!CLAY_ON()||i<0)return cuteSvg(k,MOT[k]);
   const sheet=Math.floor(i/20),cell=i%20,x=(cell%5)*192,y=Math.floor(cell/5)*192;
-  return `<svg viewBox="${x} ${y} 192 192" aria-hidden="true"><image href="assets/stickers/clay-${sheet}.webp" x="0" y="0" width="960" height="${sheet===3?576:768}" /></svg>`}
+  return `<svg viewBox="${x} ${y} 192 192" aria-hidden="true"><image href="assets/stickers/lineart-${sheet}.webp" x="0" y="0" width="960" height="${sheet===3?576:768}" /></svg>`}
 const TIERS=[
  {k:'普通',c:'#8a94a6',p:["認真的","開心的","好奇的","活力","勇敢的","努力的"],s:["單字學徒","小小讀者","字母見習生","歌唱新手","卡片收集者","對話練習生"]},
  {k:'稀有',c:'#3b82f6',p:["閃耀的","疾風","晨星","堅持的","機靈的","清脆的"],s:["單字獵人","故事旅人","節奏騎士","句型工匠","發音射手","問答偵探"]},
